@@ -54,7 +54,7 @@ img { max-width: 100%; display: block; }
   object-position: center center;
 }
 
-.neon-wash, .lamp-dust, .clerk-breath, .plaque-glint, .fx-canvas, .cartridge-glow {
+.neon-wash, .lamp-dust, .clerk-stage, .plaque-glint, .fx-canvas, .cartridge-glow {
   position: absolute;
   pointer-events: none;
 }
@@ -79,17 +79,43 @@ img { max-width: 100%; display: block; }
   animation: dustDrift 11s ease-in-out infinite alternate;
 }
 
-.clerk-breath {
-  left: 72.5%;
-  top: 28%;
-  width: 9%;
-  height: 28%;
-  border-radius: 46% 46% 40% 40%;
-  background: radial-gradient(ellipse at 50% 30%, rgba(190, 210, 220, 0.08), transparent 70%);
-  filter: blur(1px);
-  animation: clerkBreath 4.8s ease-in-out infinite;
-  transform-origin: 50% 80%;
+.clerk-stage {
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  /* Allée du fond : le robot reste derrière le rayon de gauche et les bacs. */
+  clip-path: polygon(
+    63.5% 16%,
+    100% 16%,
+    100% 45.2%,
+    93% 45.8%,
+    84% 46.6%,
+    74% 47.4%,
+    63.5% 47.8%
+  );
 }
+.clerk-mover {
+  position: absolute;
+  left: 76%;
+  bottom: 45.2%;
+  height: 20.5%;
+  width: auto;
+  opacity: 0;
+  transform: translateX(-50%);
+  will-change: left, opacity;
+}
+.clerk-mover.is-flipped { transform: translateX(-50%) scaleX(-1); }
+.clerk-mover img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  filter: blur(2.5px) brightness(0.58) saturate(0.72) contrast(0.96) sepia(0.12) hue-rotate(6deg);
+}
+.clerk-mover.is-walking img {
+  animation: clerkWalk 0.72s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.clerk-mover.is-peek { clip-path: inset(0 48% 0 0); }
 
 .plaque-glint {
   left: 2.2%;
@@ -360,8 +386,9 @@ img { max-width: 100%; display: block; }
 .track-list button {
   width: 100%;
   display: grid;
-  grid-template-columns: 1.6em 1fr;
+  grid-template-columns: 1.6em 1fr auto;
   gap: 0.35em;
+  align-items: center;
   text-align: left;
   padding: 0.12em 0;
   color: #d5f6ff;
@@ -372,6 +399,34 @@ img { max-width: 100%; display: block; }
 }
 .track-list button.is-active,
 .track-list button:hover { color: #fff; text-shadow: 0 0 10px rgba(180, 245, 255, 0.95); }
+.track-list button.no-audio { opacity: 0.48; }
+.audio-ico {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  color: #b9f3ff;
+  filter: drop-shadow(0 0 4px rgba(150, 235, 255, 0.95));
+}
+.audio-ico svg { width: 14px; height: 14px; }
+.song-glyphs button .audio-ico,
+.catalog-track .audio-ico { margin-left: 0.25em; vertical-align: -2px; }
+.catalog-tracks {
+  list-style: none;
+  margin: 0.25em 0 0.6em;
+  max-height: 9em;
+  overflow: auto;
+}
+.catalog-track {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  width: 100%;
+  text-align: left;
+  font-size: 12px;
+  color: #d5f6ff;
+  padding: 0.08em 0;
+}
+.catalog-track.no-audio { opacity: 0.48; }
 .wave-canvas { width: 100%; height: 42px; }
 .suno-link {
   align-self: flex-start;
@@ -382,6 +437,7 @@ img { max-width: 100%; display: block; }
   text-shadow: 0 0 8px rgba(228, 192, 122, 0.45);
 }
 .suno-link:hover { color: #ffe7b0; }
+.suno-link[hidden] { display: none; }
 
 .projection {
   position: absolute;
@@ -539,11 +595,13 @@ img { max-width: 100%; display: block; }
   overflow: auto;
   align-content: flex-start;
 }
+.catalog-card { width: 168px; }
 .catalog-grid button {
-  width: 132px;
+  width: 100%;
   text-align: left;
   color: #e7f8ff;
 }
+.song-glyphs button.no-audio { opacity: 0.48; }
 .catalog-grid img {
   width: 132px;
   height: 132px;
@@ -607,9 +665,9 @@ img { max-width: 100%; display: block; }
   from { transform: translate3d(0, 0, 0); opacity: 0.7; }
   to { transform: translate3d(0, -8px, 0); opacity: 1; }
 }
-@keyframes clerkBreath {
-  0%, 100% { transform: translateY(0) scale(1); opacity: 0.55; }
-  50% { transform: translateY(-3px) scale(1.015); opacity: 0.85; }
+@keyframes clerkWalk {
+  0%, 100% { transform: translateY(0) rotate(-1.1deg); }
+  50% { transform: translateY(-3.5%) rotate(1.1deg); }
 }
 @keyframes plaqueSweep {
   0%, 62% { transform: translateX(0) skewX(-18deg); opacity: 0; }
@@ -693,6 +751,7 @@ img { max-width: 100%; display: block; }
   }
   .hotspot-knob, .hotspot-up, .hotspot-down { z-index: 9; }
   .holo-toast { position: fixed; top: 8vh; }
+  .clerk-stage { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -700,5 +759,6 @@ img { max-width: 100%; display: block; }
     animation: none !important;
     transition: none !important;
   }
-  .clerk-breath, .plaque-glint, .lamp-dust, .neon-wash { opacity: 0.7; }
+  .clerk-stage, .plaque-glint, .lamp-dust, .neon-wash { opacity: 0.7; }
+  .clerk-stage { display: none; }
 }

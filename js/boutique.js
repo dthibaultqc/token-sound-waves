@@ -67,17 +67,74 @@
     return m + ":" + s;
   }
 
-  function audioCandidates(track) {
-    const urls = [];
-    if (track.audio_url) urls.push(track.audio_url);
-    const mp3 = "https://cdn1.suno.ai/" + track.id + ".mp3";
-    if (!urls.includes(mp3)) urls.push(mp3);
-    if (track.audio_fallback && !urls.includes(track.audio_fallback)) urls.push(track.audio_fallback);
-    return urls;
+  function hasAudio(track) {
+    return Boolean(track && typeof track.audio_url === "string" && track.audio_url.trim());
+  }
+
+  function isManual(track) {
+    return Boolean(track && track.source === "manuel");
+  }
+
+  function missingAudioMessage(track) {
+    if (isManual(track)) return "« " + track.title + " » n'a pas encore de fichier audio.";
+    return "« " + track.title + " » n'a pas encore de fichier audio. Écouter sur Suno.";
+  }
+
+  function unreadableMessage(track) {
+    if (isManual(track)) return "« " + track.title + " » n'a pas pu être lue.";
+    return "« " + track.title + " » n'a pas pu être lue. Écouter sur Suno.";
+  }
+
+  function mergeAlbumTracks(album) {
+    const suno = (album.tracks || []).map((track) => Object.assign({ source: "suno" }, track));
+    const extra = (album.extra_tracks || []).map((track) => Object.assign({ source: "manuel", prompt: "", ideation: "" }, track));
+    const combined = suno.slice();
+    const placed = extra.filter((track) => Number.isInteger(Number(track.position)) && Number(track.position) >= 1)
+      .sort((a, b) => Number(a.position) - Number(b.position));
+    const tail = extra.filter((track) => !(Number.isInteger(Number(track.position)) && Number(track.position) >= 1));
+    placed.forEach((track) => {
+      const index = Math.min(Number(track.position) - 1, combined.length);
+      combined.splice(index, 0, track);
+    });
+    return combined.concat(tail);
+  }
+
+  function audioCount(album) {
+    return (album.tracks || []).filter(hasAudio).length;
+  }
+
+  function visibleAlbums(list, hideWithoutAudio) {
+    const prepared = list.map((album) => {
+      album.extra_tracks = Array.isArray(album.extra_tracks) ? album.extra_tracks : [];
+      album.tracks = mergeAlbumTracks(album);
+      return album;
+    });
+    if (!hideWithoutAudio) return prepared;
+    return prepared
+      .map((album) => {
+        album.tracks = album.tracks.filter(hasAudio);
+        return album;
+      })
+      .filter((album) => album.tracks.length > 0);
+  }
+
+  function audioIcon() {
+    return '<span class="audio-ico" title="Audio disponible" aria-label="Audio disponible"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h1.4l1.2-3.2L6.4 12l1.6-6.4L9.6 10l1.2-2H14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  }
+
+  function nextPlayableIndex(fromIndex, direction) {
+    const album = currentAlbum();
+    if (!album) return -1;
+    const n = album.tracks.length;
+    for (let step = 1; step <= n; step += 1) {
+      const index = wrap(fromIndex + direction * step, n);
+      if (hasAudio(album.tracks[index])) return index;
+    }
+    return -1;
   }
 
   function ensureAnalyser() {
-    if (analyser || reduceMotion) return analyser;
+    if (analyser) return analyser;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     try {
@@ -103,8 +160,11 @@
     stack.innerHTML = "";
     if (!albums.length) return;
     const slots = [-2, -1, 0, 1, 2];
+    const shown = new Set();
     slots.forEach((slot) => {
       const index = wrap(albumIndex + slot, albums.length);
+      if (shown.has(index)) return;
+      shown.add(index);
       const album = albums[index];
       const card = document.createElement("div");
       card.className = "holo-card" + (slot === 0 ? " is-active" : "");
@@ -119,7 +179,7 @@
         '<img src="' + escapeHtml(album.cover) + '" alt="" />' +
         '<span class="scan" aria-hidden="true"></span>' +
         '<span class="card-caption"><strong>' + escapeHtml(album.title) + "</strong><span>" +
-        album.tracks.length + " PISTES</span></span></button>";
+        album.tracks.length + " PISTES · " + audioCount(album) + "/" + album.tracks.length + " audio</span></span></button>";
       card.querySelector("button").addEventListener("click", () => {
         if (slot === 0) openDetail();
         else changeAlbum(index - albumIndex > albums.length / 2 ? index - albumIndex - albums.length : index - albumIndex);
@@ -137,8 +197,8 @@
       const li = document.createElement("li");
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = i === trackIndex ? "is-active" : "";
-      btn.innerHTML = "<span>" + String(i + 1).padStart(2, "0") + "</span><span>" + escapeHtml(track.title) + "</span>";
+      btn.className = (i === trackIndex ? "is-active" : "") + (hasAudio(track) ? " has-audio" : " no-audio");
+      btn.innerHTML = "<span>" + String(i + 1).padStart(2, "0") + "</span><span>" + escapeHtml(track.title) + "</span>" + (hasAudio(track) ? audioIcon() : "");
       btn.addEventListener("click", () => playTrack(i, true));
       li.appendChild(btn);
       trackList.appendChild(li);
@@ -154,7 +214,13 @@
     document.getElementById("nowTitle").textContent = track ? track.title : "Choisis une piste";
     document.getElementById("timeDuration").textContent = track ? (track.duration || formatTime(track.seconds)) : "0:00";
     const link = document.getElementById("sunoLink");
-    link.href = track ? (track.sunoUrl || ("https://suno.com/song/" + track.id)) : (album && album.sunoAlbumUrl) || "https://suno.com/@tokensoundwaves";
+    if (track && isManual(track)) {
+      link.hidden = true;
+      link.removeAttribute("href");
+    } else {
+      link.hidden = false;
+      link.href = track ? (track.sunoUrl || ("https://suno.com/song/" + track.id)) : (album && album.sunoAlbumUrl) || "https://suno.com/@tokensoundwaves";
+    }
   }
 
   function pulseCartridge() {
@@ -180,7 +246,10 @@
     renderStack();
     renderTracks();
     stopPlayback(false);
-    if (wasPlaying) playTrack(0, true);
+    if (wasPlaying) {
+      const first = hasAudio(currentAlbum().tracks[0]) ? 0 : nextPlayableIndex(-1, 1);
+      if (first >= 0) playTrack(first, true);
+    }
     setTimeout(() => { spinning = false; }, reduceMotion ? 40 : 720);
   }
 
@@ -197,28 +266,24 @@
     const track = album.tracks[trackIndex];
     if (!fromSkip) failSkips = 0;
     renderTracks();
-    loadCandidate(track, 0, autoplay);
-  }
-
-  function loadCandidate(track, attempt, autoplay) {
-    const urls = audioCandidates(track);
-    if (attempt >= urls.length) {
-      showToast("« " + track.title + " » est indisponible. Passage à la piste suivante.");
-      failSkips += 1;
-      if (failSkips >= currentAlbum().tracks.length) {
-        showToast("Aucune piste de cet album n'a pu être lue. Le lien Écouter sur Suno reste disponible.");
-        setPlayingUi(false);
-        return;
+    if (!hasAudio(track)) {
+      stopPlayback(true);
+      updateNowPlaying();
+      showToast(missingAudioMessage(track));
+      if (fromSkip) {
+        const next = nextPlayableIndex(trackIndex, 1);
+        if (next >= 0 && next !== trackIndex) playTrack(next, true, true);
       }
-      const nextIndex = trackIndex + 1;
-      setTimeout(() => playTrack(nextIndex, true, true), reduceMotion ? 80 : 900);
       return;
     }
+    loadLocalAudio(track, autoplay);
+  }
+
+  function loadLocalAudio(track, autoplay) {
     const token = ++loadToken;
     wantPlay = Boolean(autoplay);
     player.dataset.token = String(token);
-    player.src = urls[attempt];
-    player.dataset.attempt = String(attempt);
+    player.src = track.audio_url;
     player.dataset.track = track.id;
     if (!autoplay) {
       setPlayingUi(false);
@@ -237,22 +302,32 @@
         return;
       }
       if (error && error.name === "AbortError") return;
-      loadCandidate(track, attempt + 1, true);
+      showToast(unreadableMessage(track));
+      setPlayingUi(false);
     });
   }
 
   function togglePlay() {
     if (detailOpen || catalogOpen || addOpen) return;
-    if (!player.getAttribute("src")) {
-      playTrack(trackIndex, true);
+    const track = currentTrack();
+    if (!track || !hasAudio(track) || !player.getAttribute("src") || player.dataset.track !== track.id) {
+      const start = track && hasAudio(track) ? trackIndex : nextPlayableIndex(trackIndex - 1, 1);
+      if (start < 0) {
+        const album = currentAlbum();
+        const manualOnly = Boolean(album && album.tracks.length && album.tracks.every(isManual));
+        showToast(manualOnly
+          ? "Aucune piste de cet album n'a encore de fichier audio."
+          : "Aucune piste de cet album n'a encore de fichier audio. Écouter sur Suno.");
+        return;
+      }
+      playTrack(start, true);
       return;
     }
     if (player.paused) {
       ensureAnalyser();
       if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
       player.play().then(() => setPlayingUi(true)).catch(() => {
-        const track = currentTrack();
-        if (track) loadCandidate(track, Number(player.dataset.attempt || 0) + 1, true);
+        showToast("La lecture n'a pas pu reprendre.");
       });
     } else {
       player.pause();
@@ -287,8 +362,8 @@
     album.tracks.forEach((item, i) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = i === detailTrack ? "is-on" : "";
-      btn.textContent = String(i + 1).padStart(2, "0") + " " + item.title;
+      btn.className = (i === detailTrack ? "is-on" : "") + (hasAudio(item) ? " has-audio" : " no-audio");
+      btn.innerHTML = escapeHtml(String(i + 1).padStart(2, "0") + " " + item.title) + (hasAudio(item) ? audioIcon() : "");
       btn.addEventListener("click", () => {
         detailTrack = i;
         renderDetail();
@@ -350,15 +425,41 @@
     const grid = document.getElementById("catalogGrid");
     grid.innerHTML = "";
     albums.forEach((album, index) => {
+      const card = document.createElement("div");
+      card.className = "catalog-card";
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.innerHTML = '<img src="' + escapeHtml(album.cover) + '" alt="" /><span>' + escapeHtml(album.title) + "</span>";
+      btn.innerHTML = '<img src="' + escapeHtml(album.cover) + '" alt="" /><span>' + escapeHtml(album.title) + " · " + audioCount(album) + "/" + album.tracks.length + " audio</span>";
       btn.addEventListener("click", () => {
         closeCatalog();
         const delta = index - albumIndex;
         if (delta) changeAlbum(delta);
       });
-      grid.appendChild(btn);
+      const list = document.createElement("ul");
+      list.className = "catalog-tracks";
+      album.tracks.forEach((track, trackIdx) => {
+        const li = document.createElement("li");
+        const trackBtn = document.createElement("button");
+        trackBtn.type = "button";
+        trackBtn.className = "catalog-track" + (hasAudio(track) ? " has-audio" : " no-audio");
+        trackBtn.innerHTML = "<span>" + String(trackIdx + 1).padStart(2, "0") + " " + escapeHtml(track.title) + "</span>" + (hasAudio(track) ? audioIcon() : "");
+        trackBtn.addEventListener("click", () => {
+          closeCatalog();
+          const delta = index - albumIndex;
+          if (delta) {
+            albumIndex = index;
+            trackIndex = trackIdx;
+            renderStack();
+            renderTracks();
+          }
+          playTrack(trackIdx, true);
+        });
+        li.appendChild(trackBtn);
+        list.appendChild(li);
+      });
+      card.appendChild(btn);
+      card.appendChild(list);
+      grid.appendChild(card);
     });
   }
 
@@ -566,13 +667,16 @@
     layoutShift();
     seedParticles();
     try {
-      const [catalogRes, sourceRes] = await Promise.all([
+      const [catalogRes, sourceRes, siteRes] = await Promise.all([
         fetch("data/albums.json", { cache: "no-store" }),
         fetch("data/albums-source.json", { cache: "no-store" }),
+        fetch("data/site.json", { cache: "no-store" }),
       ]);
       if (!catalogRes.ok) throw new Error("catalogue");
       const catalog = await catalogRes.json();
-      albums = Array.isArray(catalog.albums) ? catalog.albums : [];
+      const site = siteRes.ok ? await siteRes.json() : {};
+      const hideWithoutAudio = site.hide_without_audio === true;
+      albums = visibleAlbums(Array.isArray(catalog.albums) ? catalog.albums : [], hideWithoutAudio);
       if (sourceRes.ok) {
         const source = await sourceRes.json();
         sources = Array.isArray(source.albums) ? source.albums : [];
@@ -603,15 +707,17 @@
   player.addEventListener("ended", () => {
     const album = currentAlbum();
     if (!album) return;
-    playTrack(trackIndex + 1, true);
+    const next = nextPlayableIndex(trackIndex, 1);
+    if (next >= 0) playTrack(next, true, true);
+    else setPlayingUi(false);
   });
   player.addEventListener("error", () => {
     if (!player.getAttribute("src")) return;
     const track = currentTrack();
     if (!track || player.dataset.track !== track.id) return;
     if (player.dataset.token !== String(loadToken)) return;
-    const attempt = Number(player.dataset.attempt || 0);
-    loadCandidate(track, attempt + 1, wantPlay);
+    showToast(unreadableMessage(track));
+    setPlayingUi(false);
   });
 
   document.getElementById("btnPlay").addEventListener("click", togglePlay);
@@ -676,5 +782,87 @@
     else if (!reduceMotion) raf = requestAnimationFrame(loop);
   });
 
+  function clerkAllowed() {
+    return !reduceMotion && !window.matchMedia("(max-width: 820px), (max-aspect-ratio: 3/4)").matches;
+  }
+
+  function wait(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  function setClerk(mover, x, facingRight, peek) {
+    mover.style.left = x + "%";
+    mover.classList.toggle("is-flipped", facingRight);
+    mover.classList.toggle("is-peek", Boolean(peek));
+  }
+
+  function walkClerk(mover, fromX, toX) {
+    const facingRight = toX > fromX;
+    const distance = Math.abs(toX - fromX);
+    const duration = Math.max(5200, distance * 380);
+    mover.classList.add("is-walking");
+    mover.style.opacity = "1";
+    setClerk(mover, fromX, facingRight, false);
+    const started = performance.now();
+    return new Promise((resolve) => {
+      function frame(now) {
+        const t = Math.min(1, (now - started) / duration);
+        setClerk(mover, fromX + (toX - fromX) * t, facingRight, false);
+        if (t < 1) requestAnimationFrame(frame);
+        else {
+          mover.classList.remove("is-walking");
+          resolve();
+        }
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  async function runClerkSequence(mover) {
+    const kind = Math.floor(Math.random() * 4);
+    const right = 102;
+    const left = 61;
+    if (kind === 0) {
+      mover.style.opacity = "1";
+      await walkClerk(mover, right, left);
+    } else if (kind === 1) {
+      mover.style.opacity = "1";
+      await walkClerk(mover, left, right);
+    } else if (kind === 2) {
+      const stopAt = 72 + Math.random() * 10;
+      const fromRight = Math.random() < 0.5;
+      mover.style.opacity = "1";
+      await walkClerk(mover, fromRight ? right : left, stopAt);
+      await wait(3000 + Math.random() * 5000);
+      await walkClerk(mover, stopAt, fromRight ? left : right);
+    } else {
+      const shelf = 68 + Math.random() * 4;
+      mover.style.opacity = "1";
+      setClerk(mover, shelf, false, true);
+      await wait(2800 + Math.random() * 2200);
+      await walkClerk(mover, shelf, left);
+    }
+    mover.style.opacity = "0";
+    mover.classList.remove("is-walking", "is-peek");
+  }
+
+  function startClerk() {
+    const mover = document.getElementById("clerkMover");
+    if (!mover || !clerkAllowed()) return;
+    const loop = () => {
+      const delay = 20000 + Math.random() * 40000;
+      setTimeout(async () => {
+        if (!clerkAllowed() || document.hidden) {
+          loop();
+          return;
+        }
+        await runClerkSequence(mover);
+        loop();
+      }, delay);
+    };
+    loop();
+  }
+
   init();
+  startClerk();
 })();
