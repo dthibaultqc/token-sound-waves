@@ -1,8 +1,8 @@
 # TOKEN SOUND WAVES — Record Company
 
-Site officiel du label de David Thibault. Les albums et les chansons sont créés avec Suno, profil [@tokensoundwaves](https://suno.com/@tokensoundwaves).
+Site officiel du label de David Thibault. La page d'accueil est la scène de la boutique : on se tient au comptoir, devant la machine de l'an 2500. L'hologramme projette la pochette, et le panneau TRACK LIST lance la lecture des fichiers hébergés sur le site.
 
-L'interface est en français québécois. La page d'accueil est la scène photoréaliste de la boutique : on se tient au comptoir, devant la machine de l'an 2500. L'hologramme projette les vraies pochettes, et le panneau TRACK LIST lance la lecture.
+Pour l'instant, le seul album publié est **Don't Unplug Me**.
 
 ## Voir le site en local
 
@@ -28,63 +28,47 @@ Vercel sert alors `index.html`, `data/`, `assets/`, `public/`, `css/` et `js/`. 
 
 ## Catalogue
 
-Les données affichées vivent dans [`data/albums.json`](data/albums.json). Ce fichier reste complet : la synchro Suno y conserve tous les albums et toutes les pistes.
+Les données affichées vivent dans [`data/albums.json`](data/albums.json). Ce fichier est la source de vérité, éditée à la main. Il contient les titres, les textes « À propos », les prompts et les idéations.
 
-Le réglage temporaire [`data/site.json`](data/site.json) contient `"hide_without_audio": true`. Tant qu'il est actif, le site masque tout album sans aucune piste audio, et masque dans les albums visibles les pistes sans fichier. Rien n'est supprimé des données. Dès qu'un album reçoit un fichier audio, il réapparaît. La numérotation, l'indicateur « x/y audio » et le catalogue suivent alors les pistes visibles. Pour tout réafficher, passe `hide_without_audio` à `false`.
+Le réglage [`data/site.json`](data/site.json) contient `"hide_without_audio": true`. Tant qu'il est actif, le site masque tout album sans aucune piste audio, et masque dans les albums visibles les pistes sans fichier. Rien n'est supprimé des données. Dès qu'une piste reçoit un fichier audio, elle réapparaît. Pour tout réafficher, passe `hide_without_audio` à `false`. Une piste sans fichier affiche alors « Bientôt disponible ».
 
-La liste des albums Suno à synchroniser vit dans [`data/albums-source.json`](data/albums-source.json). Pour ajouter un album :
+Les pochettes sont dans [`public/covers`](public/covers), en AVIF, WebP et JPEG.
 
-1. Publie l'album sur Suno.
-2. Ajoute son URL (`https://suno.com/album/...`) dans `data/albums-source.json`.
-3. Lance la synchro à la main, ou attends le passage hebdomadaire.
+## Ajouter des fichiers audio
 
-```bash
-node scripts/sync-suno.mjs
-```
-
-Le script relit uniquement les albums listés. Il ignore toute chanson hors album, même si elle est publique. Il met à jour les titres, pochettes, pistes et tags Suno. Il ne touche jamais aux textes écrits à la main : `about` (album), `prompt` éditorial, `ideation` et `story` (pistes). Il ne touche jamais non plus à `audio_url`.
-
-## Fichiers audio
-
-Suno bloque l'accès direct à ses fichiers. Les pistes jouables sont hébergées dans [`public/audio`](public/audio), sous la forme `<uuid>.m4a` ou `<uuid>.mp3`. L'uuid est celui de la chanson Suno, aussi présent dans le tag comment `id=...`.
-
-Pour ajouter d'autres fichiers :
-
-1. Dépose `<uuid>.m4a` ou `<uuid>.mp3` dans `public/audio`.
-2. Lance :
+Dépose les MP3 dans un dossier, puis lance :
 
 ```bash
-node scripts/attach-audio.mjs
+node scripts/import-audio.mjs --album "Don't Unplug Me" --dir ./mp3
 ```
 
-Le script remplit `audio_url` avec `/audio/<fichier>` pour chaque fichier présent. Le lecteur holographique joue ce fichier avec l'élément `<audio>` caché. Les pistes sans fichier restent visibles, sans icône, et l'enchaînement les saute. Le lien « Écouter sur Suno » reste disponible.
+Le script lit chaque fichier. Si le tag comment contient `id=<uuid>` et que cet identifiant correspond à une piste de l'album, le fichier est copié dans `public/audio` et `audio_url` est rempli. Sinon, une piste manuelle est créée : le titre vient du nom du fichier. Les fichiers sont copiés sans réencodage.
 
-Une chanson hors album Suno public se dépose aussi dans `public/audio`. Son tag comment peut contenir un id Suno privé : si cet id n'est dans aucun album du catalogue, le fichier devient une piste manuelle. Il faut indiquer l'album, et l'ordre des fichiers si plusieurs pistes sont ajoutées :
+Pour créer un album :
 
 ```bash
-node scripts/attach-audio.mjs --album "Don't Unplug Me" metropolis.mp3 under-optimus-law.mp3
+node scripts/import-audio.mjs --album "Nouvel album" --dir ./mp3 --cover ./pochette.jpg --create
 ```
 
-Le titre vient du nom du fichier : extension retirée, tirets et soulignés remplacés par des espaces, puis chaque mot est capitalisé sauf `the`, `of`, `and`, `a` et `in`. Le fichier est rangé sous `public/audio/manual/<album>/<slug>.mp3`, sans réencodage. La piste est enregistrée dans `albums[].extra_tracks` avec `source: "manuel"`, un id en slug, `audio_url`, et un prompt et une idéation vides. Elle s'ajoute à la fin, sauf si `position` est renseignée. La synchro Suno ne la supprime pas, ne la réordonne pas et ne la modifie pas. Ces pistes n'ont pas de lien « Écouter sur Suno », et elles comptent dans le total de l'album. Don't Unplug Me a 39 pistes dans les données, dont 28 avec audio. Avec `hide_without_audio`, le site en affiche 28.
+La pochette est écrite dans `public/covers` en JPEG, WebP et AVIF. `ffmpeg` et Pillow doivent être disponibles.
+
+## Albums retirés
+
+Les albums 2300, Morning Grace, String Theory, Surround Horizon et Lantern Hours ne sont plus sur le site. Une copie de leurs titres, textes, pistes, prompts et idéations est dans [`archive/albums-retires.json`](archive/albums-retires.json). Ce fichier n'est pas chargé par le site.
 
 ## Textes éditoriaux
 
 Dans `data/albums.json` :
 
 - `albums[].about` : texte « À propos de l'album », environ 100 à 150 mots, rédigé à la main.
-- `albums[].tracks[].prompt` : prompt de style final de Richie, affiché dans l'onglet Prompt
-- `albums[].tracks[].style` et `styleTags` : tags Suno, affichés dans Style musical
-- `albums[].tracks[].ideation` : idée derrière la chanson, rédigée par Richie
+- `albums[].tracks[].prompt` : prompt de style final, affiché dans l'onglet Prompt
+- `albums[].tracks[].ideation` : idée derrière la chanson
 - `albums[].tracks[].story` : histoire de la pièce, si un texte distinct existe
 
 L'onglet Histoire reste masqué tant que `story` est vide.
 
-## Mise à jour automatique
-
-La GitHub Action [`Sync albums Suno`](.github/workflows/sync-suno.yml) tourne chaque lundi et peut aussi être lancée à la main. Elle commit seulement s'il y a un changement.
-
 ## Crédits
 
-Musique et pochettes : Token Sound Waves / Suno.  
-Décor : scène de la boutique, sans hologramme ni robot figé, agrandie en Lanczos (`assets/scene-decor-*`). Le commis marche parfois dans l'allée du fond (`assets/robot-marche.png`), derrière les bacs. Il est absent si `prefers-reduced-motion` est actif, et sur mobile.
+Musique et pochette : Token Sound Waves.  
+Décor : scène de la boutique, sans hologramme ni robot figé, agrandie en Lanczos (`assets/scene-decor-*`). Le commis marche parfois dans l'allée du fond (`assets/robot-marche.png`), derrière les bacs. Il est absent si `prefers-reduced-motion` est actif, et sur mobile.  
 Lecture : fichiers hébergés dans `public/audio`, joués par le lecteur holographique du site.

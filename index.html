@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>TOKEN SOUND WAVES — Record Company</title>
-  <meta name="description" content="Boutique officielle de Token Sound Waves, le label de David Thibault. Albums et chansons créés avec Suno, profil @tokensoundwaves." />
+  <meta name="description" content="Boutique officielle de Token Sound Waves, le label de David Thibault. Écoute Don't Unplug Me depuis le comptoir de la boutique." />
   <meta name="theme-color" content="#07090e" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_CA" />
   <meta property="og:site_name" content="TOKEN SOUND WAVES — Record Company" />
   <meta property="og:title" content="TOKEN SOUND WAVES — Record Company" />
-  <meta property="og:description" content="Au comptoir de la boutique, la machine de l'an 2500 projette les albums Suno de Token Sound Waves." />
+  <meta property="og:description" content="Au comptoir de la boutique, la machine de l'an 2500 projette Don't Unplug Me." />
   <meta property="og:image" content="/og.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
@@ -18,14 +18,14 @@
   <meta property="og:image:alt" content="Logo TOKEN SOUND WAVES" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="TOKEN SOUND WAVES — Record Company" />
-  <meta name="twitter:description" content="Le label de David Thibault. Albums Suno projetés en hologramme." />
+  <meta name="twitter:description" content="Le label de David Thibault. Don't Unplug Me, projeté en hologramme." />
   <meta name="twitter:image" content="/og.jpg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Rajdhani:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/scene-decor-1920.avif" type="image/avif" />
   <link rel="stylesheet" href="css/boutique.css" />
 </head>
@@ -73,7 +73,6 @@
         </div>
         <ol class="track-list" id="trackList"></ol>
         <canvas class="wave-canvas" id="waveCanvas" width="320" height="54" aria-hidden="true"></canvas>
-        <a class="suno-link" id="sunoLink" href="https://suno.com/@tokensoundwaves" target="_blank" rel="noopener">Écouter sur Suno</a>
       </aside>
     </div>
 
@@ -82,7 +81,11 @@
       <article class="holo-panel detail-panel" id="detailPanel">
         <div class="panel-scan" aria-hidden="true"></div>
         <header class="detail-head">
-          <img id="detailCover" alt="" />
+          <picture class="detail-cover">
+            <source id="detailCoverAvif" type="image/avif" />
+            <source id="detailCoverWebp" type="image/webp" />
+            <img id="detailCover" alt="" />
+          </picture>
           <div>
             <p class="panel-kicker" id="detailSlot">ALBUM</p>
             <h2 id="detailTitle">Album</h2>
@@ -103,7 +106,6 @@
             <div class="tab-glyphs" role="tablist" aria-label="Notes de la chanson">
               <button class="glyph tab-glyph is-on" data-tab="prompt" type="button" role="tab" aria-selected="true">△ Prompt</button>
               <button class="glyph tab-glyph" data-tab="ideation" type="button" role="tab" aria-selected="false">▽ Idéation</button>
-              <button class="glyph tab-glyph" data-tab="style" type="button" role="tab" aria-selected="false">○ Style</button>
             </div>
             <div class="tab-readout" id="tabReadout" role="tabpanel"></div>
           </section>
@@ -126,32 +128,8 @@
       </article>
     </div>
 
-    <div class="projection" id="addProjection" hidden>
-      <div class="projection-beam" aria-hidden="true"></div>
-      <article class="holo-panel add-panel">
-        <div class="panel-scan" aria-hidden="true"></div>
-        <header class="detail-head">
-          <div>
-            <p class="panel-kicker">SYNCHRO SUNO</p>
-            <h2>Ajouter un album</h2>
-          </div>
-          <button class="glyph glyph-close" id="btnCloseAdd" type="button" aria-label="Dissoudre le panneau">◇</button>
-        </header>
-        <div class="detail-scroll">
-          <p>Publie l'album sur Suno, puis ajoute son adresse dans <span class="gold">data/albums-source.json</span>. La synchro hebdomadaire relit uniquement ces albums et conserve les textes déjà écrits.</p>
-          <label class="holo-field">
-            <span>Adresse de l'album</span>
-            <input id="albumUrlInput" type="url" inputmode="url" placeholder="https://suno.com/album/…" autocomplete="off" />
-          </label>
-          <button class="glyph glyph-action" id="btnCopyAlbumUrl" type="button">Copier l'adresse</button>
-          <ol class="source-list" id="sourceList"></ol>
-        </div>
-      </article>
-    </div>
-
     <div class="scene-glyphs">
       <button class="glyph" id="btnCatalog" type="button">Tous les albums</button>
-      <button class="glyph" id="btnAdd" type="button">Ajouter un album</button>
       <button class="glyph" id="btnAmbience" type="button" aria-pressed="false">Ambiance : off</button>
     </div>
 
