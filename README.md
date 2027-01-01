@@ -24,7 +24,7 @@ Le site est statique. Sur le compte Vercel de David :
 4. Laisse le répertoire de sortie sur la racine (`./`).
 5. Déploie.
 
-Vercel sert alors `index.html`, `data/`, `assets/`, `css/` et `js/` sans configuration spéciale. Chaque push sur `main` redéploie le site.
+Vercel sert alors `index.html`, `data/`, `assets/`, `public/`, `css/` et `js/`. [`vercel.json`](vercel.json) expose `/audio/*` et met ces fichiers en cache longue durée. Chaque push sur `main` redéploie le site.
 
 ## Catalogue
 
@@ -40,9 +40,30 @@ La liste des albums Suno à synchroniser vit dans [`data/albums-source.json`](da
 node scripts/sync-suno.mjs
 ```
 
-Le script relit uniquement les albums listés. Il ignore toute chanson hors album, même si elle est publique. Il met à jour les titres, pochettes, pistes, tags Suno et `audio_url` (`https://cdn1.suno.ai/<id>.mp3`). Il vérifie si cette adresse répond. Il ne touche jamais aux textes écrits à la main : `about` (album), `prompt` éditorial, `ideation` et `story` (pistes).
+Le script relit uniquement les albums listés. Il ignore toute chanson hors album, même si elle est publique. Il met à jour les titres, pochettes, pistes et tags Suno. Il ne touche jamais aux textes écrits à la main : `about` (album), `prompt` éditorial, `ideation` et `story` (pistes). Il ne touche jamais non plus à `audio_url`.
 
-Le lecteur du site est un élément `<audio>` caché. Aucun lecteur Suno n'est affiché. Si une adresse audio échoue, la piste suivante s'enchaîne et un message holographique l'indique. Le lien discret « Écouter sur Suno » reste disponible.
+## Fichiers audio
+
+Suno bloque l'accès direct à ses fichiers. Les pistes jouables sont hébergées dans [`public/audio`](public/audio), sous la forme `<uuid>.m4a` ou `<uuid>.mp3`. L'uuid est celui de la chanson Suno, aussi présent dans le tag comment `id=...`.
+
+Pour ajouter d'autres fichiers :
+
+1. Dépose `<uuid>.m4a` ou `<uuid>.mp3` dans `public/audio`.
+2. Lance :
+
+```bash
+node scripts/attach-audio.mjs
+```
+
+Le script remplit `audio_url` avec `/audio/<fichier>` pour chaque fichier présent. Le lecteur holographique joue ce fichier avec l'élément `<audio>` caché. Les pistes sans fichier restent visibles, sans icône, et l'enchaînement les saute. Le lien « Écouter sur Suno » reste disponible.
+
+Une chanson qui n'est pas dans l'album Suno se dépose aussi dans `public/audio`, sans uuid. Il faut alors indiquer l'album :
+
+```bash
+node scripts/attach-audio.mjs --album "Don't Unplug Me"
+```
+
+Le titre vient du nom du fichier. La piste est enregistrée dans `albums[].extra_tracks` avec `source: "manuel"`, un id en slug, et `audio_url`. Elle s'ajoute à la fin, sauf si `position` est renseignée. La synchro Suno ne la supprime pas, ne la réordonne pas et ne la modifie pas. Ces pistes n'ont pas de lien « Écouter sur Suno », et elles comptent dans le total de l'album.
 
 ## Textes éditoriaux
 
@@ -64,4 +85,4 @@ La GitHub Action [`Sync albums Suno`](.github/workflows/sync-suno.yml) tourne ch
 
 Musique et pochettes : Token Sound Waves / Suno.  
 Décor : scène de la boutique, sans hologramme, agrandie en Lanczos (`assets/scene-decor-*`).  
-Lecture : fichier audio public de chaque piste, dans le lecteur holographique du site.
+Lecture : fichiers hébergés dans `public/audio`, joués par le lecteur holographique du site.

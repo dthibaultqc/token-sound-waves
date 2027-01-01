@@ -6,6 +6,7 @@
  * Règles :
  * - uniquement les pistes présentes dans chaque album (jamais le catalogue hors album) ;
  * - ne touche jamais aux textes écrits à la main : à propos de l'album, prompt final, idéation, histoire ;
+ * - ne touche jamais à audio_url, qui pointe vers un fichier hébergé dans public/audio ;
  * - n'écrit les fichiers que s'il y a un changement réel.
  */
 
@@ -152,29 +153,6 @@ function handwritten(value, fallback) {
   return fallback;
 }
 
-function publicMp3Url(clipId) {
-  return "https://cdn1.suno.ai/" + clipId + ".mp3";
-}
-
-function mediaFallbackUrl(clip) {
-  const media = Array.isArray(clip.media_urls) ? clip.media_urls : [];
-  const progressive = media.find((item) => item && item.url && item.delivery === "progressive");
-  return (progressive && progressive.url) || (media[0] && media[0].url) || "";
-}
-
-async function urlResponds(url) {
-  try {
-    const response = await fetch(url, {
-      method: "GET",
-      headers: { Range: "bytes=0-1", "User-Agent": USER_AGENT },
-    });
-    const type = response.headers.get("content-type") || "";
-    return response.ok && !type.includes("text/xml") && !type.includes("application/json");
-  } catch {
-    return false;
-  }
-}
-
 function stableStringify(value) {
   return JSON.stringify(value, null, 2) + "\n";
 }
@@ -212,15 +190,13 @@ async function main() {
         const tags = (clip.metadata && clip.metadata.tags) || "";
         const seconds = Math.round(Number(clip.metadata && clip.metadata.duration) || 0);
         const keepPrompt = typeof old.prompt === "string" && old.prompt.trim();
-        return {
+        const track = {
           id: clip.id,
           title: clip.title || old.title || "Piste sans titre",
           duration: formatDuration(seconds),
           seconds,
           sunoUrl: "https://suno.com/song/" + clip.id,
           embedUrl: "https://suno.com/embed/" + clip.id,
-          audio_url: publicMp3Url(clip.id),
-          audio_fallback: mediaFallbackUrl(clip),
           style: tags,
           styleTags: splitStyleTags(tags),
           prompt: keepPrompt ? old.prompt : tags,
@@ -229,6 +205,11 @@ async function main() {
           ideation: handwritten(old.ideation, PROVISIONAL_IDEATION),
           story: typeof old.story === "string" ? old.story : PROVISIONAL_STORY,
         };
+        // audio_url est écrit à la main : la synchro ne l'écrase jamais et ne l'efface jamais.
+        if (typeof old.audio_url === "string" && old.audio_url.trim()) {
+          track.audio_url = old.audio_url;
+        }
+        return track;
       });
 
     let cover = prev?.cover || "assets/logo-token-sound-waves-512.jpg";
@@ -249,18 +230,6 @@ async function main() {
       || prev?.description
       || ("Album officiel de @tokensoundwaves sur Suno (" + tracks.length + " pistes).");
 
-    if (!DRY_RUN && tracks[0]) {
-      const mp3Ok = await urlResponds(tracks[0].audio_url);
-      console.log(
-        (meta.name || albumId) +
-          " : MP3 public " +
-          (mp3Ok ? "disponible" : "indisponible") +
-          " (" +
-          tracks[0].audio_url +
-          ")"
-      );
-    }
-
     nextAlbums.push({
       id: albumId,
       slot: "ALBUM " + String(index + 1).padStart(2, "0"),
@@ -272,6 +241,8 @@ async function main() {
       description,
       about: handwritten(prev?.about, PROVISIONAL_ABOUT),
       tracks,
+      // Pistes manuelles : la synchro ne les supprime pas, ne les réordonne pas et ne les modifie pas.
+      extra_tracks: Array.isArray(prev?.extra_tracks) ? prev.extra_tracks : [],
     });
   }
 

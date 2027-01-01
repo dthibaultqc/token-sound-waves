@@ -360,8 +360,9 @@ img { max-width: 100%; display: block; }
 .track-list button {
   width: 100%;
   display: grid;
-  grid-template-columns: 1.6em 1fr;
+  grid-template-columns: 1.6em 1fr auto;
   gap: 0.35em;
+  align-items: center;
   text-align: left;
   padding: 0.12em 0;
   color: #d5f6ff;
@@ -372,6 +373,34 @@ img { max-width: 100%; display: block; }
 }
 .track-list button.is-active,
 .track-list button:hover { color: #fff; text-shadow: 0 0 10px rgba(180, 245, 255, 0.95); }
+.track-list button.no-audio { opacity: 0.48; }
+.audio-ico {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  color: #b9f3ff;
+  filter: drop-shadow(0 0 4px rgba(150, 235, 255, 0.95));
+}
+.audio-ico svg { width: 14px; height: 14px; }
+.song-glyphs button .audio-ico,
+.catalog-track .audio-ico { margin-left: 0.25em; vertical-align: -2px; }
+.catalog-tracks {
+  list-style: none;
+  margin: 0.25em 0 0.6em;
+  max-height: 9em;
+  overflow: auto;
+}
+.catalog-track {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  width: 100%;
+  text-align: left;
+  font-size: 12px;
+  color: #d5f6ff;
+  padding: 0.08em 0;
+}
+.catalog-track.no-audio { opacity: 0.48; }
 .wave-canvas { width: 100%; height: 42px; }
 .suno-link {
   align-self: flex-start;
@@ -539,11 +568,13 @@ img { max-width: 100%; display: block; }
   overflow: auto;
   align-content: flex-start;
 }
+.catalog-card { width: 168px; }
 .catalog-grid button {
-  width: 132px;
+  width: 100%;
   text-align: left;
   color: #e7f8ff;
 }
+.song-glyphs button.no-audio { opacity: 0.48; }
 .catalog-grid img {
   width: 132px;
   height: 132px;
