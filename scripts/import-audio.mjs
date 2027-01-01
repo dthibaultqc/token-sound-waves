@@ -7,14 +7,14 @@
  *
  * Chaque fichier est relu. Si le tag comment contient id=<uuid> et que cet
  * identifiant correspond à une piste déjà présente dans l'album, le fichier
- * est copié dans public/audio et audio_url est mis à jour.
+ * est copié dans audio/ et audio_url est mis à jour.
  * Sinon, une piste manuelle est créée : le titre vient du nom de fichier
  * (extension retirée, tirets et soulignés remplacés par des espaces, casse
  * de titre). the, of, and, a et in restent en minuscules s'ils ne sont pas
  * en tête.
  *
  * --create crée l'album s'il n'existe pas. --cover fournit la pochette :
- * JPEG, WebP et AVIF sont écrits dans public/covers.
+ * JPEG, WebP et AVIF sont écrits dans covers/.
  * Les fichiers sont copiés sans réencodage.
  */
 
@@ -24,8 +24,8 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const AUDIO_DIR = join(ROOT, "public", "audio");
-const COVER_DIR = join(ROOT, "public", "covers");
+const AUDIO_DIR = join(ROOT, "audio");
+const COVER_DIR = join(ROOT, "covers");
 const CATALOG_PATH = join(ROOT, "data", "albums.json");
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SMALL_WORDS = new Set(["the", "of", "and", "a", "in"]);
@@ -145,9 +145,9 @@ im.save(base + ".avif", format="AVIF", quality=55)
     throw new Error((result.stderr || result.stdout || "Impossible d'écrire la pochette.").trim());
   }
   return {
-    cover: "public/covers/" + slug + ".jpg",
-    coverWebp: "public/covers/" + slug + ".webp",
-    coverAvif: "public/covers/" + slug + ".avif",
+    cover: "covers/" + slug + ".jpg",
+    coverWebp: "covers/" + slug + ".webp",
+    coverAvif: "covers/" + slug + ".avif",
   };
 }
 
