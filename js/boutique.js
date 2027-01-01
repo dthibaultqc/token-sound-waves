@@ -17,7 +17,6 @@
   let spinning = false;
   let detailOpen = false;
   let catalogOpen = false;
-  let addOpen = false;
   let toastTimer = null;
   let failSkips = 0;
   let loadToken = 0;
@@ -241,7 +240,7 @@
   }
 
   function changeAlbum(delta) {
-    if (!albums.length || spinning || detailOpen || catalogOpen || addOpen) return;
+    if (!albums.length || spinning || detailOpen || catalogOpen) return;
     if (albums.length < 2) {
       endOfStack();
       return;
@@ -318,7 +317,7 @@
   }
 
   function togglePlay() {
-    if (detailOpen || catalogOpen || addOpen) return;
+    if (detailOpen || catalogOpen) return;
     const track = currentTrack();
     if (!track || !hasAudio(track) || !player.getAttribute("src") || player.dataset.track !== track.id) {
       const start = track && hasAudio(track) ? trackIndex : nextPlayableIndex(trackIndex - 1, 1);
@@ -398,7 +397,7 @@
     const panel = el.querySelector(".holo-panel");
     if (!panel || reduceMotion) {
       el.hidden = true;
-      if (!detailOpen && !catalogOpen && !addOpen) scene.classList.remove("is-projecting");
+      if (!detailOpen && !catalogOpen) scene.classList.remove("is-projecting");
       if (done) done();
       return;
     }
@@ -406,7 +405,7 @@
     setTimeout(() => {
       panel.classList.remove("is-leaving");
       el.hidden = true;
-      if (!detailOpen && !catalogOpen && !addOpen) scene.classList.remove("is-projecting");
+      if (!detailOpen && !catalogOpen) scene.classList.remove("is-projecting");
       if (done) done();
     }, 520);
   }
@@ -414,7 +413,6 @@
   function openDetail() {
     if (!albums.length) return;
     closeCatalog(true);
-    closeAdd(true);
     detailOpen = true;
     detailTrack = trackIndex;
     activeTab = "prompt";
@@ -472,7 +470,6 @@
 
   function openCatalog() {
     closeDetail();
-    closeAdd(true);
     catalogOpen = true;
     renderCatalog();
     openProjection(document.getElementById("catalogProjection"));
@@ -486,25 +483,9 @@
     else closeProjection(el);
   }
 
-  function openAdd() {
-    closeDetail();
-    closeCatalog(true);
-    addOpen = true;
-    openProjection(document.getElementById("addProjection"));
-  }
-
-  function closeAdd(immediate) {
-    if (!addOpen && !immediate) return;
-    addOpen = false;
-    const el = document.getElementById("addProjection");
-    if (immediate) el.hidden = true;
-    else closeProjection(el);
-  }
-
   function closeTop() {
     if (detailOpen) closeDetail();
     else if (catalogOpen) closeCatalog();
-    else if (addOpen) closeAdd();
   }
 
   function resizeCanvas(canvas) {
@@ -780,8 +761,6 @@
   document.getElementById("btnCloseDetail").addEventListener("click", closeDetail);
   document.getElementById("btnCatalog").addEventListener("click", () => (catalogOpen ? closeCatalog() : openCatalog()));
   document.getElementById("btnCloseCatalog").addEventListener("click", () => closeCatalog());
-  document.getElementById("btnAdd").addEventListener("click", () => (addOpen ? closeAdd() : openAdd()));
-  document.getElementById("btnCloseAdd").addEventListener("click", () => closeAdd());
   document.getElementById("btnAmbience").addEventListener("click", () => setAmbience(!ambienceOn));
   document.querySelectorAll(".tab-glyph").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -794,7 +773,7 @@
       closeTop();
       return;
     }
-    if (detailOpen || catalogOpen || addOpen) return;
+    if (detailOpen || catalogOpen) return;
     if (event.key === "ArrowUp") { event.preventDefault(); changeAlbum(-1); }
     else if (event.key === "ArrowDown") { event.preventDefault(); changeAlbum(1); }
     else if (event.key === " " || event.key === "Enter") {
