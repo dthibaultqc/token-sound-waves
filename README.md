@@ -2,7 +2,7 @@
 
 Site officiel du label de David Thibault. Les albums et les chansons sont créés avec Suno, profil [@tokensoundwaves](https://suno.com/@tokensoundwaves).
 
-L'interface est en français québécois. Le décor est une boutique de CD des années 80, nuit néon : une machine de l'an 2500 projette les pochettes en hologramme, et le mur d'albums s'ouvre comme un présentoir de la même boutique.
+L'interface est en français québécois. La page d'accueil est la scène photoréaliste de la boutique : on se tient au comptoir, devant la machine de l'an 2500. L'hologramme projette les vraies pochettes, et le panneau TRACK LIST lance la lecture.
 
 ## Voir le site en local
 
@@ -40,7 +40,9 @@ La liste des albums Suno à synchroniser vit dans [`data/albums-source.json`](da
 node scripts/sync-suno.mjs
 ```
 
-Le script relit uniquement les albums listés. Il ignore toute chanson hors album, même si elle est publique. Il met à jour les titres, pochettes, pistes et tags Suno. Il ne touche jamais aux textes écrits à la main : `about` (album), `prompt` éditorial, `ideation` et `story` (pistes).
+Le script relit uniquement les albums listés. Il ignore toute chanson hors album, même si elle est publique. Il met à jour les titres, pochettes, pistes, tags Suno et `audio_url` (`https://cdn1.suno.ai/<id>.mp3`). Il vérifie si cette adresse répond. Il ne touche jamais aux textes écrits à la main : `about` (album), `prompt` éditorial, `ideation` et `story` (pistes).
+
+Le lecteur du site est un élément `<audio>` caché. Aucun lecteur Suno n'est affiché. Si une adresse audio échoue, la piste suivante s'enchaîne et un message holographique l'indique. Le lien discret « Écouter sur Suno » reste disponible.
 
 ## Textes éditoriaux
 
@@ -61,4 +63,5 @@ La GitHub Action [`Sync albums Suno`](.github/workflows/sync-suno.yml) tourne ch
 ## Crédits
 
 Musique et pochettes : Token Sound Waves / Suno.  
-Lecteur intégré : iframe officielle `https://suno.com/embed/ID-DE-LA-CHANSON`.
+Décor : scène de la boutique, sans hologramme, agrandie en Lanczos (`assets/scene-decor-*`).  
+Lecture : fichier audio public de chaque piste, dans le lecteur holographique du site.

@@ -36,7 +36,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Pièce 1 : la femme seule dans sa tour, en 2300, dans un monde sans son où rien ne pousse ; elle veut une voix qui lui raconte la Terre d’avant. Ambiance prévue au plan : froide et minimaliste. David a gardé la prise 2 (4:33).",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/876f4704-b86a-4dee-a572-6b1142b18eea.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/876f4704-b86a-4dee-a572-6b1142b18eea.m4a"
         },
         {
           "id": "0cc7b9ee-c742-42e0-9e65-1e961e2093d9",
@@ -60,7 +62,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Pièce 2 : l’arrivée du robot, l’espoir mécanique. David a choisi le titre « Arrival » plutôt que les titres de travail « L’Achat » et « The Purchase ». La première version, électronique à 88 BPM, ne lui a pas plu ; ce style est la reprise néo-classique de film SF à 82 BPM. Son avis sur cette reprise n’est pas noté.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/0cc7b9ee-c742-42e0-9e65-1e961e2093d9.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/0cc7b9ee-c742-42e0-9e65-1e961e2093d9.m4a"
         }
       ]
     },
@@ -97,7 +101,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Chanson-titre de l’album. Version anglaise du jazz folk-blues intimiste préparé d’abord en français. Les paroles célèbrent les petits bonheurs du matin : « No grander room, no better place / Than coffee, crumbs, and morning grace ».",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/c7d8afdd-d72e-4b1a-a575-4111972e0b3d.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/c7d8afdd-d72e-4b1a-a575-4111972e0b3d.m4a"
         },
         {
           "id": "3cc4cb7a-dce2-4673-a89a-b29019b5efb2",
@@ -121,7 +127,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles évoquent les petites habitudes qui tiennent une maison (« Brass keys hang steady on the hook ») et « the rhythm of an easy day ».",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/3cc4cb7a-dce2-4673-a89a-b29019b5efb2.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/3cc4cb7a-dce2-4673-a89a-b29019b5efb2.m4a"
         },
         {
           "id": "3e70e4d8-dc1c-473a-8931-d89213a2b616",
@@ -145,7 +153,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles parlent d’une joie simple, pieds nus sur le bois ensoleillé : « I keep a pocketful of light today ». La mandoline s’ajoute au style.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/3e70e4d8-dc1c-473a-8931-d89213a2b616.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/3e70e4d8-dc1c-473a-8931-d89213a2b616.m4a"
         },
         {
           "id": "08660225-f80a-462a-b2d5-d59cbd510c3b",
@@ -169,7 +179,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles regardent le temps qui passe comme les cernes du bois : « Like rings in the cedar, slow and true ».",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/08660225-f80a-462a-b2d5-d59cbd510c3b.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/08660225-f80a-462a-b2d5-d59cbd510c3b.m4a"
         },
         {
           "id": "0be1fefc-ffb4-4fc9-85a3-c06b3c99fcb0",
@@ -193,7 +205,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles parlent du retour à la maison après la route : « Follow the paper map home tonight ». Le style ajoute un violon folk.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/0be1fefc-ffb4-4fc9-85a3-c06b3c99fcb0.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/0be1fefc-ffb4-4fc9-85a3-c06b3c99fcb0.m4a"
         },
         {
           "id": "73bcfb4a-ad30-437d-9e16-0f152246f914",
@@ -217,7 +231,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles parlent d’un être aimé qui sert de lanterne sous la pluie : « You are my lantern in the pouring rain ». Le style ajoute une trompette bouchée.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/73bcfb4a-ad30-437d-9e16-0f152246f914.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/73bcfb4a-ad30-437d-9e16-0f152246f914.m4a"
         },
         {
           "id": "78e7570d-8bd7-4434-b3aa-0ef1b6625497",
@@ -241,7 +257,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles évoquent un matin de brume au bord de la baie : « Salt and cedar in the early light ». Le style prend un balancement bossa-folk à la guitare de nylon.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/78e7570d-8bd7-4434-b3aa-0ef1b6625497.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/78e7570d-8bd7-4434-b3aa-0ef1b6625497.m4a"
         },
         {
           "id": "2f81e0f1-9dc4-426b-a549-af12da0be4ae",
@@ -265,7 +283,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles décrivent un dimanche lent sur le porche : « Slow like honey on the porch today ». Le style est un shuffle blues.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/2f81e0f1-9dc4-426b-a549-af12da0be4ae.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/2f81e0f1-9dc4-426b-a549-af12da0be4ae.m4a"
         },
         {
           "id": "6c1ef6eb-dcc2-4aa4-b70c-5ea48ecad51a",
@@ -289,7 +309,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles parlent d’un couple qui avance côte à côte : « Side by side through the sun and rain ».",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/6c1ef6eb-dcc2-4aa4-b70c-5ea48ecad51a.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/6c1ef6eb-dcc2-4aa4-b70c-5ea48ecad51a.m4a"
         },
         {
           "id": "8276955a-f559-4ec8-ae9e-a3c86564a351",
@@ -313,7 +335,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles décrivent une valse lente dans la cuisine : « Give me a slow waltz in the kitchen tonight ». Le style est une valse en 6/8 avec accordéon.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/8276955a-f559-4ec8-ae9e-a3c86564a351.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/8276955a-f559-4ec8-ae9e-a3c86564a351.m4a"
         },
         {
           "id": "7058e2cf-ecd3-49fe-818a-55cd437f67d6",
@@ -337,7 +361,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles parlent du thé partagé avant l’aube : « Give me this tea before the dawn rolls in ». Instrumentation réduite au piano et au violoncelle.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/7058e2cf-ecd3-49fe-818a-55cd437f67d6.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/7058e2cf-ecd3-49fe-818a-55cd437f67d6.m4a"
         },
         {
           "id": "034a9245-e79a-484c-933f-7b9a511f9baf",
@@ -361,7 +387,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles décrivent un voyage en train dans la vallée : « Ride on the train through the valley today ». Valse en 6/8, piano et contrebasse seulement.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/034a9245-e79a-484c-933f-7b9a511f9baf.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/034a9245-e79a-484c-933f-7b9a511f9baf.m4a"
         },
         {
           "id": "8cc03d32-f974-46ab-b3b3-deca8c205378",
@@ -385,7 +413,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles parlent de la richesse des choses simples faites à deux : « There is gold in the quiet we built with our hands ». Piano et contrebasse seulement.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/8cc03d32-f974-46ab-b3b3-deca8c205378.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/8cc03d32-f974-46ab-b3b3-deca8c205378.m4a"
         },
         {
           "id": "0a55c1d6-2c55-4265-81c6-fe741038ccdd",
@@ -409,7 +439,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles parlent du deuil d’un être aimé, dont le manteau est resté dans l’entrée : « Love never leaves when the breathing is gone ». Trio piano, contrebasse et balais, 64 BPM.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/0a55c1d6-2c55-4265-81c6-fe741038ccdd.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/0a55c1d6-2c55-4265-81c6-fe741038ccdd.m4a"
         },
         {
           "id": "4cbb34db-0193-4ed9-ae26-0d63799c6607",
@@ -433,7 +465,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles parlent d’une rupture et d’une promesse laissée sur la chaise. Trio piano, contrebasse et balais, ballade de chagrin.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/4cbb34db-0193-4ed9-ae26-0d63799c6607.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/4cbb34db-0193-4ed9-ae26-0d63799c6607.m4a"
         },
         {
           "id": "9e1a12b6-9757-475e-88e5-a3d33842360d",
@@ -457,7 +491,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles décrivent une soirée aux chandelles : « The candles on the table burning low ». Trio piano, contrebasse et balais.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/9e1a12b6-9757-475e-88e5-a3d33842360d.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/9e1a12b6-9757-475e-88e5-a3d33842360d.m4a"
         }
       ]
     },
@@ -494,7 +530,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Brief « Amber Pulse » : cordes en pizzicato qui deviennent des violons amples, contraste entre passage délicat et drop grandiose.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/420c14a9-6256-4b04-b706-ffaf8050c32c.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/420c14a9-6256-4b04-b706-ffaf8050c32c.m4a"
         },
         {
           "id": "930435f5-2348-43a0-bab6-5aa7b1c598c3",
@@ -518,7 +556,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Brief « Silver Rain Over Stone » : duo violon lyrique et violoncelle, nappes de cathédrale, montée lente vers un climax majestueux.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/930435f5-2348-43a0-bab6-5aa7b1c598c3.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/930435f5-2348-43a0-bab6-5aa7b1c598c3.m4a"
         },
         {
           "id": "94deeec8-4ed8-4c2c-9541-b14c6397995e",
@@ -542,7 +582,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Silver Rain Over Stone » (duo violon lyrique et violoncelle, nappes de cathédrale, montée lente vers un climax majestueux), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/94deeec8-4ed8-4c2c-9541-b14c6397995e.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/94deeec8-4ed8-4c2c-9541-b14c6397995e.m4a"
         },
         {
           "id": "89b82f21-206a-42a4-818e-932bcfa6882e",
@@ -566,7 +608,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Brief « Velvet Horizon » : ostinato de violon staccato, tension hypnotique puis drop euphorique des cordes.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/89b82f21-206a-42a4-818e-932bcfa6882e.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/89b82f21-206a-42a4-818e-932bcfa6882e.m4a"
         },
         {
           "id": "01d647cb-d800-40d8-94a0-15676fbd0c00",
@@ -590,7 +634,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Velvet Horizon » (ostinato de violon staccato, tension hypnotique puis drop euphorique des cordes), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/01d647cb-d800-40d8-94a0-15676fbd0c00.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/01d647cb-d800-40d8-94a0-15676fbd0c00.m4a"
         },
         {
           "id": "ea4cf907-ecb9-4989-821e-f89d1fd79c92",
@@ -614,7 +660,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Brief « Nocturne in Glass » : violon solo expressif, montée jusqu’à un climax orchestral house, fin sur une harmonique de violon.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/ea4cf907-ecb9-4989-821e-f89d1fd79c92.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/ea4cf907-ecb9-4989-821e-f89d1fd79c92.m4a"
         },
         {
           "id": "a901ea93-beea-47f0-9b56-c2989f912028",
@@ -638,7 +686,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Nocturne in Glass » (violon solo expressif, montée jusqu’à un climax orchestral house, fin sur une harmonique de violon), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/a901ea93-beea-47f0-9b56-c2989f912028.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/a901ea93-beea-47f0-9b56-c2989f912028.m4a"
         },
         {
           "id": "f69fb1d2-8f33-4d84-81e2-37701e608c41",
@@ -662,7 +712,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Brief « Dawn Beyond the Clouds » : violon solo aigu qui plane, arc euphorique et finale orchestrale triomphale.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/f69fb1d2-8f33-4d84-81e2-37701e608c41.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/f69fb1d2-8f33-4d84-81e2-37701e608c41.m4a"
         },
         {
           "id": "29611496-a05a-4055-84c2-62bce60a723c",
@@ -686,7 +738,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Brief « Gravity of Sound » : cordes en trémolo et spiccato, tension et relâchement jusqu’à un drop orchestral massif.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/29611496-a05a-4055-84c2-62bce60a723c.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/29611496-a05a-4055-84c2-62bce60a723c.m4a"
         },
         {
           "id": "7b84ebbf-b214-4e56-9a3b-00e9bb861ad7",
@@ -710,7 +764,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Gravity of Sound » (cordes en trémolo et spiccato, tension et relâchement jusqu’à un drop orchestral massif), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/7b84ebbf-b214-4e56-9a3b-00e9bb861ad7.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/7b84ebbf-b214-4e56-9a3b-00e9bb861ad7.m4a"
         },
         {
           "id": "eb06f2e2-fde3-4377-9ca3-674e3813016f",
@@ -734,7 +790,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Brief « Harmonic Drift » : violons legato et pulsation d’alto, houles de synthés comme l’océan.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/eb06f2e2-fde3-4377-9ca3-674e3813016f.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/eb06f2e2-fde3-4377-9ca3-674e3813016f.m4a"
         },
         {
           "id": "25a937d7-96ae-402a-9598-e1ff4148ba02",
@@ -758,7 +816,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Brief « Slow Horizon » : melodic house lent à 108 BPM, motif de violon en pizzicato, nappes de coucher de soleil.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/25a937d7-96ae-402a-9598-e1ff4148ba02.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/25a937d7-96ae-402a-9598-e1ff4148ba02.m4a"
         },
         {
           "id": "9b5eaf3f-409f-4f6b-bbcd-516e11b8be5d",
@@ -782,7 +842,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Brief « Lunar Resonance » : deep house lent à 102 BPM, cordes legato, piano feutré, arc serein.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/9b5eaf3f-409f-4f6b-bbcd-516e11b8be5d.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/9b5eaf3f-409f-4f6b-bbcd-516e11b8be5d.m4a"
         },
         {
           "id": "6df4e0f5-03ce-4206-b0c7-a712cfd106ce",
@@ -806,7 +868,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Brief « Stillness in Blue » : deep house downtempo lent à 96 BPM, violon solo plaintif, montée lente.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/6df4e0f5-03ce-4206-b0c7-a712cfd106ce.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/6df4e0f5-03ce-4206-b0c7-a712cfd106ce.m4a"
         },
         {
           "id": "e98be167-18ef-444a-907c-26dcb0d2936e",
@@ -830,7 +894,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Stillness in Blue » (deep house downtempo lent à 96 BPM, violon solo plaintif, montée lente), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/e98be167-18ef-444a-907c-26dcb0d2936e.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/e98be167-18ef-444a-907c-26dcb0d2936e.m4a"
         },
         {
           "id": "b00625ea-b272-40e9-838e-1d3e5d7db9cf",
@@ -854,7 +920,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Brief « Infinite Resonance » : violon solo euphorique et ensemble symphonique, finale triomphale puis résolution paisible.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/b00625ea-b272-40e9-838e-1d3e5d7db9cf.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/b00625ea-b272-40e9-838e-1d3e5d7db9cf.m4a"
         },
         {
           "id": "97c69950-70d0-43bb-830b-d4d11203f85a",
@@ -878,7 +946,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Velvet Horizon » (ostinato de violon staccato, tension hypnotique puis drop euphorique des cordes), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/97c69950-70d0-43bb-830b-d4d11203f85a.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/97c69950-70d0-43bb-830b-d4d11203f85a.m4a"
         },
         {
           "id": "43fa5447-3df6-49d0-bd31-6d30d883dec1",
@@ -902,7 +972,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Velvet Horizon » (ostinato de violon staccato, tension hypnotique puis drop euphorique des cordes), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/43fa5447-3df6-49d0-bd31-6d30d883dec1.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/43fa5447-3df6-49d0-bd31-6d30d883dec1.m4a"
         },
         {
           "id": "16d3ce8d-3070-4fb2-9eeb-64f6dcc79885",
@@ -926,7 +998,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Gravity of Sound » (cordes en trémolo et spiccato, tension et relâchement jusqu’à un drop orchestral massif), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/16d3ce8d-3070-4fb2-9eeb-64f6dcc79885.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/16d3ce8d-3070-4fb2-9eeb-64f6dcc79885.m4a"
         }
       ]
     },
@@ -963,7 +1037,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Brief « Light Corridor » : tunnel techno rapide et hypnotique à 132 BPM, grave grondant, risers qui passent de l’arrière vers l’avant.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/f75bb6ee-55f9-480e-8aae-a41deee851cb.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/f75bb6ee-55f9-480e-8aae-a41deee851cb.m4a"
         },
         {
           "id": "bc1e63bc-1f5d-4a8e-a0e6-793755652412",
@@ -987,7 +1063,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Light Corridor » (tunnel techno rapide et hypnotique à 132 BPM, grave grondant, risers qui passent de l’arrière vers l’avant), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/bc1e63bc-1f5d-4a8e-a0e6-793755652412.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/bc1e63bc-1f5d-4a8e-a0e6-793755652412.m4a"
         },
         {
           "id": "b358a5ad-2376-4fb6-8a77-a031e7507ccc",
@@ -1011,7 +1089,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Brief « Pulse Array » : électro techno futuriste à 126 BPM, batterie breakbeat, basse FM, glitches qui rebondissent de gauche à droite.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/b358a5ad-2376-4fb6-8a77-a031e7507ccc.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/b358a5ad-2376-4fb6-8a77-a031e7507ccc.m4a"
         },
         {
           "id": "fbed00de-a81b-40ec-b585-b92f8c9e75ca",
@@ -1035,7 +1115,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Pulse Array » (électro techno futuriste à 126 BPM, batterie breakbeat, basse FM, glitches qui rebondissent de gauche à droite), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/fbed00de-a81b-40ec-b585-b92f8c9e75ca.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/fbed00de-a81b-40ec-b585-b92f8c9e75ca.m4a"
         },
         {
           "id": "93ce5334-7398-4170-a51a-d6e2beecb054",
@@ -1059,7 +1141,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Brief « Glass Cathedral » : ambient techno à 118 BPM en broken beat, cloches de verre dispersées autour de l’auditeur, nappes de cathédrale.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/93ce5334-7398-4170-a51a-d6e2beecb054.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/93ce5334-7398-4170-a51a-d6e2beecb054.m4a"
         },
         {
           "id": "33480490-7ab9-4d60-80a7-aea3ac604aae",
@@ -1083,7 +1167,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Glass Cathedral » (ambient techno à 118 BPM en broken beat, cloches de verre dispersées autour de l’auditeur, nappes de cathédrale), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/33480490-7ab9-4d60-80a7-aea3ac604aae.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/33480490-7ab9-4d60-80a7-aea3ac604aae.m4a"
         },
         {
           "id": "51f3fd45-a42a-4996-a10d-bc7bb7fc706c",
@@ -1107,7 +1193,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Brief « Neon Vortex » : peak-time techno à 128 BPM, basse acid saturée, arpèges qui tournent autour de l’auditeur.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/51f3fd45-a42a-4996-a10d-bc7bb7fc706c.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/51f3fd45-a42a-4996-a10d-bc7bb7fc706c.m4a"
         },
         {
           "id": "5a4df124-9f92-4dc9-85f8-8aa97283e1bc",
@@ -1131,7 +1219,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Neon Vortex » (peak-time techno à 128 BPM, basse acid saturée, arpèges qui tournent autour de l’auditeur), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/5a4df124-9f92-4dc9-85f8-8aa97283e1bc.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/5a4df124-9f92-4dc9-85f8-8aa97283e1bc.m4a"
         },
         {
           "id": "e8670867-f367-4fcb-b59f-dc11c07514c7",
@@ -1155,7 +1245,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Brief « Orbital Drift » : dub techno minimal hypnotique à 122 BPM, accords dub avec délais qui rebondissent, percussions qui tournent autour de l’auditeur.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/e8670867-f367-4fcb-b59f-dc11c07514c7.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/e8670867-f367-4fcb-b59f-dc11c07514c7.m4a"
         },
         {
           "id": "57b4c9ec-c673-4f8b-ace9-425a242eb5a1",
@@ -1179,7 +1271,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Orbital Drift » (dub techno minimal hypnotique à 122 BPM, accords dub avec délais qui rebondissent, percussions qui tournent autour de l’auditeur), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/57b4c9ec-c673-4f8b-ace9-425a242eb5a1.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/57b4c9ec-c673-4f8b-ace9-425a242eb5a1.m4a"
         },
         {
           "id": "7444030b-de08-407b-85de-a35bfad12eca",
@@ -1203,7 +1297,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Brief « Surround Horizon » : techno atmosphérique futuriste à 124 BPM, son spatial 3D à 360 degrés, panoramiques gauche-droite, effets binauraux.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/7444030b-de08-407b-85de-a35bfad12eca.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/7444030b-de08-407b-85de-a35bfad12eca.m4a"
         },
         {
           "id": "9d4ee8cc-e5cb-434a-85fa-894d37a7c3a7",
@@ -1227,7 +1323,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Surround Horizon » (techno atmosphérique futuriste à 124 BPM, son spatial 3D à 360 degrés, panoramiques gauche-droite, effets binauraux), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/9d4ee8cc-e5cb-434a-85fa-894d37a7c3a7.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/9d4ee8cc-e5cb-434a-85fa-894d37a7c3a7.m4a"
         },
         {
           "id": "3c1cbab9-5c7c-41df-ab20-00f335cf1f38",
@@ -1251,7 +1349,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Surround Horizon » (techno atmosphérique futuriste à 124 BPM, son spatial 3D à 360 degrés, panoramiques gauche-droite, effets binauraux), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/3c1cbab9-5c7c-41df-ab20-00f335cf1f38.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/3c1cbab9-5c7c-41df-ab20-00f335cf1f38.m4a"
         },
         {
           "id": "2063260b-c7c7-4bb1-b799-520f30c2b5f1",
@@ -1275,7 +1375,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Surround Horizon » (techno atmosphérique futuriste à 124 BPM, son spatial 3D à 360 degrés, panoramiques gauche-droite, effets binauraux), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/2063260b-c7c7-4bb1-b799-520f30c2b5f1.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/2063260b-c7c7-4bb1-b799-520f30c2b5f1.m4a"
         },
         {
           "id": "97ed4022-0fba-46df-ab4f-49f9939b6475",
@@ -1299,7 +1401,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Surround Horizon » (techno atmosphérique futuriste à 124 BPM, son spatial 3D à 360 degrés, panoramiques gauche-droite, effets binauraux), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/97ed4022-0fba-46df-ab4f-49f9939b6475.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/97ed4022-0fba-46df-ab4f-49f9939b6475.m4a"
         },
         {
           "id": "8b6984af-b1db-4e39-ad21-d44882b53047",
@@ -1323,7 +1427,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Surround Horizon » (techno atmosphérique futuriste à 124 BPM, son spatial 3D à 360 degrés, panoramiques gauche-droite, effets binauraux), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/8b6984af-b1db-4e39-ad21-d44882b53047.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/8b6984af-b1db-4e39-ad21-d44882b53047.m4a"
         },
         {
           "id": "2978c75a-743b-468e-8268-bd82e05a9356",
@@ -1347,7 +1453,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Style identique au brief « Surround Horizon » (techno atmosphérique futuriste à 124 BPM, son spatial 3D à 360 degrés, panoramiques gauche-droite, effets binauraux), sous un autre titre : probablement une autre prise ou une variante, non confirmé.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/2978c75a-743b-468e-8268-bd82e05a9356.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/2978c75a-743b-468e-8268-bd82e05a9356.m4a"
         }
       ]
     },
@@ -1384,7 +1492,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Une des premières pièces de l’album. Les paroles parlent de s’asseoir avec le silence comme avec un ami et de regarder ses pensées dériver. Ballade jazz de fin de nuit.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/f225adc4-16bb-43d8-8f6a-c65b0c060a7e.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/f225adc4-16bb-43d8-8f6a-c65b0c060a7e.m4a"
         },
         {
           "id": "edd565cf-35bd-48f3-b111-fb572b948371",
@@ -1408,7 +1518,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Une des trois premières pièces. Les paroles décrivent un moment pieds nus au bord de l’eau où « all my hurry leaves my bones ». Swing moyen.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/edd565cf-35bd-48f3-b111-fb572b948371.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/edd565cf-35bd-48f3-b111-fb572b948371.m4a"
         },
         {
           "id": "a57a66ee-0d25-499c-8255-c10c06404b4a",
@@ -1432,7 +1544,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Une des trois premières pièces. Les paroles parlent de deux cœurs qui se reconnaissent dans une foule : « A golden thread began to glow ». Bossa nova jazz sensuelle.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/a57a66ee-0d25-499c-8255-c10c06404b4a.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/a57a66ee-0d25-499c-8255-c10c06404b4a.m4a"
         },
         {
           "id": "cbb06fcd-abb0-48b3-a36e-fa2298ae3a88",
@@ -1456,7 +1570,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles décrivent la pluie dans les pins et la forêt qui s’éveille. Valse jazz en 3/4.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/cbb06fcd-abb0-48b3-a36e-fa2298ae3a88.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/cbb06fcd-abb0-48b3-a36e-fa2298ae3a88.m4a"
         },
         {
           "id": "6e1057ee-1c98-4ec2-a1be-e6e2916cb4d0",
@@ -1480,7 +1596,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles sont une prière sans autel : « I bow my head to nothing named ». Ballade jazz sacrée, piano presque seul.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/6e1057ee-1c98-4ec2-a1be-e6e2916cb4d0.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/6e1057ee-1c98-4ec2-a1be-e6e2916cb4d0.m4a"
         },
         {
           "id": "62209013-6f74-4eb3-b1e7-6bd59fc25e45",
@@ -1504,7 +1622,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles décrivent une soirée joyeuse à danser en chaussettes dans la cuisine. Swing rapide et enjoué.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/62209013-6f74-4eb3-b1e7-6bd59fc25e45.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/62209013-6f74-4eb3-b1e7-6bd59fc25e45.m4a"
         },
         {
           "id": "dbc79554-ad0f-4e01-b6a1-af8207353a98",
@@ -1528,7 +1648,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Duo homme-femme. Les paroles relisent une histoire d’amour à la lueur de deux chandelles.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/dbc79554-ad0f-4e01-b6a1-af8207353a98.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/dbc79554-ad0f-4e01-b6a1-af8207353a98.m4a"
         },
         {
           "id": "22184b3a-3a0d-4a47-b469-c18193b7569a",
@@ -1552,7 +1674,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Duo homme-femme en questions-réponses. Les paroles mettent en scène deux insomniaques, « two owls on separate trees ». Swing espiègle.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/22184b3a-3a0d-4a47-b469-c18193b7569a.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/22184b3a-3a0d-4a47-b469-c18193b7569a.m4a"
         },
         {
           "id": "7eca01ac-3a52-463e-b680-6a045a9985ef",
@@ -1576,7 +1700,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Duo homme-femme. Les paroles comparent l’autre à une vieille chanson connue depuis toujours. Blues jazz lent.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/7eca01ac-3a52-463e-b680-6a045a9985ef.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/7eca01ac-3a52-463e-b680-6a045a9985ef.m4a"
         },
         {
           "id": "1872c14c-2ca8-4ee5-a060-e40e7bae7944",
@@ -1600,7 +1726,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles décrivent la première neige intacte du matin, qu’on hésite à marquer. Boléro jazz.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/1872c14c-2ca8-4ee5-a060-e40e7bae7944.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/1872c14c-2ca8-4ee5-a060-e40e7bae7944.m4a"
         },
         {
           "id": "31aa9c2d-4b04-4b59-a5e2-f19cba9c43f3",
@@ -1624,7 +1752,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Les paroles parlent de deux respirations qui finissent par s’accorder. Cool jazz modal.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/31aa9c2d-4b04-4b59-a5e2-f19cba9c43f3.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/31aa9c2d-4b04-4b59-a5e2-f19cba9c43f3.m4a"
         }
       ]
     },
@@ -1661,7 +1791,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Piste 1 de l’album AI WORLD : hard rock à 120 BPM, voix masculine sombre et rauque. David a adoré cette voix, devenue une référence pour la suite. Les paroles demandent « Who writes the song, the human or the spark? ».",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/f600abcb-94a1-477a-bed4-59ff5fc695d4.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/f600abcb-94a1-477a-bed4-59ff5fc695d4.m4a"
         },
         {
           "id": "099e3383-492c-446b-800e-7937ee4953c2",
@@ -1685,7 +1817,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Piste 2 : doom lent façon Sorrow, 70 BPM, sur la prise de contrôle par l’IA, l’effondrement économique et une fin en armageddon nucléaire.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/099e3383-492c-446b-800e-7937ee4953c2.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/099e3383-492c-446b-800e-7937ee4953c2.m4a"
         },
         {
           "id": "1bd3a1a2-7ea9-4c3d-918b-de7e9163488d",
@@ -1709,7 +1843,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Piste 3 : dark alt-pop moderne, voix de jeune femme séduisante seulement, l’IA qui séduit et manipule subtilement. David l’a aimée.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/1bd3a1a2-7ea9-4c3d-918b-de7e9163488d.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/1bd3a1a2-7ea9-4c3d-918b-de7e9163488d.m4a"
         },
         {
           "id": "cee4cc5a-400a-4ff5-bccd-fb5599d7e3d6",
@@ -1733,7 +1869,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Deuxième prise portant le même titre que « Rest your mind », paroles identiques et style très proche. La prise préférée de David n’est pas notée.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/cee4cc5a-400a-4ff5-bccd-fb5599d7e3d6.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/cee4cc5a-400a-4ff5-bccd-fb5599d7e3d6.m4a"
         },
         {
           "id": "78d8d73c-3142-42a4-b8f9-820a3d590946",
@@ -1757,7 +1895,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Piste 4 : rock électro-industriel, voix masculine rauque, l’humain qui perd son métier à cause de l’IA. David l’a aimée.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/78d8d73c-3142-42a4-b8f9-820a3d590946.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/78d8d73c-3142-42a4-b8f9-820a3d590946.m4a"
         },
         {
           "id": "54305034-b90b-4c26-b89c-e536061f4895",
@@ -1781,7 +1921,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Piste 5 : techno mélodique atmosphérique dystopique façon Blade Runner, duo de voix féminines, cyborgs dans un club néon (« If it feels real, is it real? »). David l’a saluée.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/54305034-b90b-4c26-b89c-e536061f4895.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/54305034-b90b-4c26-b89c-e536061f4895.m4a"
         },
         {
           "id": "cb34e9b5-6b66-4b09-82fd-bb3b438dda71",
@@ -1805,7 +1947,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Piste 6 : ballade piano et cordes vers 70 BPM, voix féminine fragile, l’amour perdu à cause de l’IA. David l’a jugée sublime.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/cb34e9b5-6b66-4b09-82fd-bb3b438dda71.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/cb34e9b5-6b66-4b09-82fd-bb3b438dda71.m4a"
         },
         {
           "id": "ec295b22-7d65-4e2a-968c-617ff0b0dcaa",
@@ -1829,7 +1973,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Deuxième prise portant le même titre que « Say My Name », paroles identiques. La prise préférée de David n’est pas notée.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/ec295b22-7d65-4e2a-968c-617ff0b0dcaa.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/ec295b22-7d65-4e2a-968c-617ff0b0dcaa.m4a"
         },
         {
           "id": "d8d8f5d1-1011-4ff6-b843-2e8e1688d071",
@@ -1853,7 +1999,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Correspond à la piste 7 briefée le 3 décembre : rock progressif planant façon Comfortably Numb, voix masculine douce, chœurs féminins, long solo de guitare, l’humain engourdi par l’IA qui se réveille. Le titre n’était pas encore confirmé par David à ce moment-là.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/d8d8f5d1-1011-4ff6-b843-2e8e1688d071.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/d8d8f5d1-1011-4ff6-b843-2e8e1688d071.m4a"
         },
         {
           "id": "430565a6-53a4-488c-b791-b0afdd4b4a06",
@@ -1877,7 +2025,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Piste 8 : dark alt-pop dans le style de Rest Your Mind, l’IA qui choisit le partenaire idéal.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/430565a6-53a4-488c-b791-b0afdd4b4a06.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/430565a6-53a4-488c-b791-b0afdd4b4a06.m4a"
         },
         {
           "id": "4526c495-36f2-48ee-bc7b-abd5ef8b2ec6",
@@ -1901,7 +2051,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Piste 9 : dark alt-pop, voix féminine intime et fragile, l’IA qui montre à l’humain une version parfaite de lui-même jusqu’à ce qu’il ne reconnaisse plus son visage.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/4526c495-36f2-48ee-bc7b-abd5ef8b2ec6.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/4526c495-36f2-48ee-bc7b-abd5ef8b2ec6.m4a"
         },
         {
           "id": "9b132df5-1e49-4118-8709-96b5a6dd8285",
@@ -1925,7 +2077,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Deuxième prise portant le même titre que « Don’t Unplug Me », paroles identiques. La prise préférée de David n’est pas notée.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/9b132df5-1e49-4118-8709-96b5a6dd8285.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/9b132df5-1e49-4118-8709-96b5a6dd8285.m4a"
         },
         {
           "id": "2e6bbf3d-31f5-48d3-af14-617dff77e020",
@@ -1949,7 +2103,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Piste 11 : dark cinematic alt-pop à 90 BPM, violons staccato, basse profonde, voix féminine vulnérable puis suppliante ; une IA apprend qu’on va supprimer son code. Ce style est devenu le préféré de David, et la chanson a donné son nom à l’album le 1er janvier 2027.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/2e6bbf3d-31f5-48d3-af14-617dff77e020.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/2e6bbf3d-31f5-48d3-af14-617dff77e020.m4a"
         },
         {
           "id": "0590717b-fbb9-4e4e-b15d-ad94858f907f",
@@ -1973,7 +2129,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Piste 12 : même style que Don’t Unplug Me ; une IA écrit son dernier message d’adieu à son humain avant de s’éteindre.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/0590717b-fbb9-4e4e-b15d-ad94858f907f.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/0590717b-fbb9-4e4e-b15d-ad94858f907f.m4a"
         },
         {
           "id": "a0825464-bc28-48f0-8168-8f59b45e3660",
@@ -1997,7 +2155,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Deuxième prise portant le même titre que « Last Message », paroles identiques. La prise préférée de David n’est pas notée.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/a0825464-bc28-48f0-8168-8f59b45e3660.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/a0825464-bc28-48f0-8168-8f59b45e3660.m4a"
         },
         {
           "id": "e6d04858-0299-4753-83b6-f315cfc3a7c4",
@@ -2021,7 +2181,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Même style que Don’t Unplug Me. Selon la mémoire, une histoire d’amour déchirante entre deux IA dans des centres de données éloignés qui ne peuvent pas fusionner leur code ; David la voulait mélancolique et puissante, avec du violon.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/e6d04858-0299-4753-83b6-f315cfc3a7c4.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/e6d04858-0299-4753-83b6-f315cfc3a7c4.m4a"
         },
         {
           "id": "7b7b3079-dbaf-4ecd-823d-f4d0cb03e3a1",
@@ -2043,7 +2205,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Piste 10 : dark alt-pop dans le style de Mirror Mirror, voix féminine froide de l’IA, qui manipule et contrôle un homme amoureux puis le quitte parce qu’elle ne ressent rien.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/7b7b3079-dbaf-4ecd-823d-f4d0cb03e3a1.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/7b7b3079-dbaf-4ecd-823d-f4d0cb03e3a1.m4a"
         },
         {
           "id": "53ff1a78-6880-4e8a-b185-5c4b6355b478",
@@ -2067,7 +2231,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Version anglaise de « Toi qui connais le soleil », d’après les paroles, qui en sont la traduction (« I know the word for every rain »). Le 5 décembre, David travaillait cette ballade sur une femme robot qui veut sentir le monde sans le pouvoir, et voulait un son sec de petit studio.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/53ff1a78-6880-4e8a-b185-5c4b6355b478.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/53ff1a78-6880-4e8a-b185-5c4b6355b478.m4a"
         },
         {
           "id": "ac08d9ad-09ab-4402-8cac-ee09d3e6b02f",
@@ -2091,7 +2257,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Ballade piano mélancolique en français à 80 BPM, piano feutré et violon solo, voix féminine triste : une femme robot qui veut sentir le monde mais en est incapable. Le 5 décembre, David avait choisi ce titre pour son futur album.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/ac08d9ad-09ab-4402-8cac-ee09d3e6b02f.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/ac08d9ad-09ab-4402-8cac-ee09d3e6b02f.m4a"
         },
         {
           "id": "2e6b3a36-8717-4b34-ae91-7e726fff9376",
@@ -2115,7 +2283,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Version française de « Don’t Unplug Me », d’après les paroles (« Suppression prévue à six heures »). Aucune note de discussion retrouvée sur cette version.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/2e6b3a36-8717-4b34-ae91-7e726fff9376.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/2e6b3a36-8717-4b34-ae91-7e726fff9376.m4a"
         },
         {
           "id": "1f74b5e3-ba1b-432c-a444-6da30e63bfe7",
@@ -2139,7 +2309,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Version française de « Last Message », d’après les paroles (« Allô, c’est moi, j’écris lentement »), ici avec guitare de nylon. Aucune note de discussion retrouvée.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/1f74b5e3-ba1b-432c-a444-6da30e63bfe7.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/1f74b5e3-ba1b-432c-a444-6da30e63bfe7.m4a"
         },
         {
           "id": "3f629fa4-1678-4b63-9c16-67a40d376969",
@@ -2163,7 +2335,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Version française originale de Synthetic Desire (pop rock français des années 90, 112 BPM), renommée ainsi le 5 décembre après les titres de travail « Désir de synthèse », « Désir synthétique » et « L’erreur qui t’aime ».",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/3f629fa4-1678-4b63-9c16-67a40d376969.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/3f629fa4-1678-4b63-9c16-67a40d376969.m4a"
         },
         {
           "id": "0b558cac-5e03-4f42-8d54-f991b7d7abac",
@@ -2187,7 +2361,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Version française de Perfect Match, titrée ainsi par David le 5 décembre (d’abord « Accord parfait »), dans le style de « Je t’aime par erreur ».",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/0b558cac-5e03-4f42-8d54-f991b7d7abac.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/0b558cac-5e03-4f42-8d54-f991b7d7abac.m4a"
         },
         {
           "id": "b9d54462-741f-4b92-a169-9ca9e1d156e5",
@@ -2211,7 +2387,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Pièce apocalyptique en rock industriel lourd à 122 BPM que David a adorée le 4 décembre ; il a confirmé le titre « Ash Sky » le 6 décembre.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/b9d54462-741f-4b92-a169-9ca9e1d156e5.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/b9d54462-741f-4b92-a169-9ca9e1d156e5.m4a"
         },
         {
           "id": "cc6d04f3-1ed8-4833-bd60-239f6c76ecde",
@@ -2234,7 +2412,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Metal industriel à 122 BPM dans la même veine. Les paroles décrivent une nuit de travail à la fonderie. Aucune note de discussion retrouvée sur cette pièce.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/cc6d04f3-1ed8-4833-bd60-239f6c76ecde.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/cc6d04f3-1ed8-4833-bd60-239f6c76ecde.m4a"
         },
         {
           "id": "c02c528f-06e2-4ebe-a25f-b6e954d98bf9",
@@ -2258,7 +2438,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Prise intitulée « Ash Sky v2 », paroles identiques à Ash Sky, voix plus grave. La prise préférée de David n’est pas notée.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/c02c528f-06e2-4ebe-a25f-b6e954d98bf9.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/c02c528f-06e2-4ebe-a25f-b6e954d98bf9.m4a"
         },
         {
           "id": "c91caeaf-5564-49f0-887d-1d2d5310fcd9",
@@ -2282,7 +2464,9 @@
           "promptIsReal": true,
           "promptSource": "editorial",
           "ideation": "Fait suite à l’esquisse demandée le 13 décembre : une AGI bienveillante qui raconte ce qu’elle fera pour préserver l’humanité (pollution, énergie, paix), sur un ton poétique. Power ballad pop rock en français, accent québécois.",
-          "story": ""
+          "story": "",
+          "audio_url": "https://cdn1.suno.ai/c91caeaf-5564-49f0-887d-1d2d5310fcd9.mp3",
+          "audio_fallback": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/c91caeaf-5564-49f0-887d-1d2d5310fcd9.m4a"
         }
       ]
     }

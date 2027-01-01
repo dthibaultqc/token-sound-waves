@@ -2,224 +2,161 @@
 <html lang="fr-CA">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>TOKEN SOUND WAVES — Record Company</title>
   <meta name="description" content="Boutique officielle de Token Sound Waves, le label de David Thibault. Albums et chansons créés avec Suno, profil @tokensoundwaves." />
-  <meta name="theme-color" content="#06080d" />
+  <meta name="theme-color" content="#07090e" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_CA" />
   <meta property="og:site_name" content="TOKEN SOUND WAVES — Record Company" />
   <meta property="og:title" content="TOKEN SOUND WAVES — Record Company" />
-  <meta property="og:description" content="Entrez dans la boutique néon des années 80 et écoutez les albums Suno de Token Sound Waves." />
+  <meta property="og:description" content="Au comptoir de la boutique, la machine de l'an 2500 projette les albums Suno de Token Sound Waves." />
   <meta property="og:image" content="/og.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Logo TOKEN SOUND WAVES dans la boutique néon" />
+  <meta property="og:image:alt" content="Logo TOKEN SOUND WAVES" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="TOKEN SOUND WAVES — Record Company" />
-  <meta name="twitter:description" content="Le label de David Thibault. Albums Suno, hologramme et lecteur officiel." />
+  <meta name="twitter:description" content="Le label de David Thibault. Albums Suno projetés en hologramme." />
   <meta name="twitter:image" content="/og.jpg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/scene-decor-1920.avif" type="image/avif" />
   <link rel="stylesheet" href="css/boutique.css" />
 </head>
 <body>
-  <div class="stage is-booting" id="stage">
-    <div class="bg-layer" aria-hidden="true"></div>
-    <div class="scene-vignette" aria-hidden="true"></div>
-    <div class="neon-glow" aria-hidden="true"></div>
+  <div class="viewport" id="viewport">
+    <div class="scene" id="scene">
+      <picture class="decor">
+        <source type="image/avif" srcset="assets/scene-decor-1280.avif 1280w, assets/scene-decor-1920.avif 1920w, assets/scene-decor-2560.avif 2560w" sizes="100vw" />
+        <source type="image/webp" srcset="assets/scene-decor-1280.webp 1280w, assets/scene-decor-1920.webp 1920w, assets/scene-decor-2560.webp 2560w" sizes="100vw" />
+        <img src="assets/scene-decor-1920.jpg" width="1920" height="1080" alt="Comptoir de la boutique Token Sound Waves, machine holographique de l'an 2500" />
+      </picture>
 
-    <div class="clerk-track" aria-hidden="true">
-      <svg class="clerk-figure" viewBox="0 0 140 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="70" cy="48" rx="24" ry="26" fill="#182230" stroke="#8FD3E8" stroke-opacity="0.45" stroke-width="2"/>
-        <rect x="52" y="39" width="36" height="16" rx="8" fill="#070C14"/>
-        <circle cx="62" cy="47" r="3.2" fill="#8FD3E8"/>
-        <circle cx="78" cy="47" r="3.2" fill="#8FD3E8"/>
-        <path d="M51 73 C51 86, 89 86, 89 73" stroke="#D9A45B" stroke-width="4" stroke-linecap="round"/>
-        <rect x="44" y="69" width="9" height="14" rx="4" fill="#D9A45B"/>
-        <rect x="87" y="69" width="9" height="14" rx="4" fill="#D9A45B"/>
-        <path d="M40 90 C40 82, 100 82, 100 90 L94 188 L46 188 Z" fill="#161E2B" stroke="#8FD3E8" stroke-opacity="0.3" stroke-width="1.5"/>
-        <rect x="50" y="114" width="40" height="72" rx="6" fill="#232D3F" opacity="0.85"/>
-        <path d="M40 96 L24 146 L48 156" stroke="#1E293B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M100 96 L114 144 L92 154" stroke="#1E293B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="45" y="132" width="48" height="48" rx="4" fill="#D9A45B" fill-opacity="0.55" stroke="#F2C47E" stroke-width="1.5"/>
-        <rect x="49" y="188" width="16" height="96" rx="7" fill="#121824"/>
-        <rect x="75" y="188" width="16" height="96" rx="7" fill="#121824"/>
-      </svg>
+      <div class="neon-wash neon-pink" aria-hidden="true"></div>
+      <div class="neon-wash neon-cyan" aria-hidden="true"></div>
+      <div class="lamp-dust" aria-hidden="true"></div>
+      <div class="clerk-breath" aria-hidden="true"></div>
+      <div class="plaque-glint" aria-hidden="true"></div>
+      <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+
+      <div class="cartridge-glow" id="cartridgeGlow" aria-hidden="true"></div>
+
+      <button class="hotspot hotspot-knob" id="btnPlay" type="button" aria-label="Lecture ou pause"></button>
+      <button class="hotspot hotspot-up" id="btnPrev" type="button" aria-label="Album précédent"></button>
+      <button class="hotspot hotspot-down" id="btnNext" type="button" aria-label="Album suivant"></button>
+      <button class="hotspot hotspot-machine" id="btnMachine" type="button" aria-label="Refermer la projection" tabindex="-1"></button>
     </div>
 
-    <div class="neon-enseigne" id="neonEnseigne">
-      <div class="neon-enseigne-plate">
-        <img src="assets/logo-token-sound-waves.jpg" alt="Enseigne néon TOKEN SOUND WAVES Record Company" />
-      </div>
+    <div class="holo" id="holo">
+      <div class="holo-beam" aria-hidden="true"></div>
+      <div class="holo-stack" id="holoStack" aria-live="polite"></div>
+      <aside class="track-panel" id="trackPanel" aria-label="Liste des pistes">
+        <div class="track-panel-scan" aria-hidden="true"></div>
+        <header class="track-panel-head">
+          <span>TRACK LIST</span>
+          <span id="trackAlbumCode">ALBUM 01</span>
+        </header>
+        <div class="now-playing">
+          <div class="now-title" id="nowTitle">Choisis une piste</div>
+          <div class="now-times"><span id="timeElapsed">0:00</span><span id="timeDuration">0:00</span></div>
+          <div class="progress-rail" aria-hidden="true"><span id="progressFill"></span></div>
+        </div>
+        <ol class="track-list" id="trackList"></ol>
+        <canvas class="wave-canvas" id="waveCanvas" width="320" height="54" aria-hidden="true"></canvas>
+        <a class="suno-link" id="sunoLink" href="https://suno.com/@tokensoundwaves" target="_blank" rel="noopener">Écouter sur Suno</a>
+      </aside>
     </div>
 
-    <header class="hud-top">
-      <div class="brand">
-        <div class="brand-logo-wrap">
-          <img src="assets/logo-token-sound-waves.jpg" alt="Logo TOKEN SOUND WAVES" />
-        </div>
-        <div class="brand-text">
-          <span class="brand-title">TOKEN SOUND WAVES</span>
-          <span class="brand-sub">RECORD COMPANY · @TOKENSOUNDWAVES</span>
-        </div>
-        <span class="catalog-pill" id="catalogPill">Chargement du catalogue…</span>
-      </div>
-      <div class="hud-actions">
-        <button class="hud-btn" id="btnToggleWall" type="button">Mur d'albums</button>
-        <button class="hud-btn active-toggle" id="btnSound" type="button" aria-pressed="true">Son : ON</button>
-        <button class="hud-btn" id="btnFullscreen" type="button">Plein écran</button>
-      </div>
-    </header>
-
-    <section class="album-wall-layer" id="albumWall" hidden aria-label="Présentoir des albums Token Sound Waves">
-      <div class="wall-header">
-        <div>
-          <p class="wall-kicker">Présentoir néon · boutique 80s</p>
-          <h2 class="wall-header-title" id="wallTitle">Mur des albums</h2>
-        </div>
-        <button class="wall-mini-btn" id="btnCloseWall" type="button">Retour à la machine</button>
-      </div>
-      <div class="wall-grid" id="wallGrid"></div>
-    </section>
-
-    <main class="machine-zone">
-      <div class="holo-stage">
-        <div class="holo-beam" aria-hidden="true"></div>
-        <div class="holo-frame" id="holoFrame">
-          <div class="reel-viewport" id="reelViewport" title="Glisser, molette ou flèches pour changer d'album">
-            <div class="reel-center-brackets" aria-hidden="true"></div>
-            <div class="reel-strip" id="reelStrip"></div>
+    <div class="projection" id="detailProjection" hidden>
+      <div class="projection-beam" aria-hidden="true"></div>
+      <article class="holo-panel detail-panel" id="detailPanel">
+        <div class="panel-scan" aria-hidden="true"></div>
+        <header class="detail-head">
+          <img id="detailCover" alt="" />
+          <div>
+            <p class="panel-kicker" id="detailSlot">ALBUM</p>
+            <h2 id="detailTitle">Album</h2>
+            <p id="detailMeta"></p>
           </div>
-          <div class="holo-info">
-            <div>
-              <div class="holo-meta-top">
-                <span id="holoSlotCode">ALBUM 01 / 06</span>
-                <span>HOLO-PROJECTION · 2500</span>
-              </div>
-              <h1 class="holo-album-title" id="holoTitle">Token Sound Waves</h1>
-              <div class="holo-album-sub" id="holoSub"></div>
-              <p class="holo-album-desc" id="holoDesc"></p>
-              <div class="holo-tracks-preview" id="holoTracksPreview"></div>
+          <button class="glyph glyph-close" id="btnCloseDetail" type="button" aria-label="Dissoudre la projection">◇</button>
+        </header>
+        <div class="detail-scroll" id="detailScroll">
+          <section>
+            <h3>À propos de l'album</h3>
+            <div id="detailAbout"></div>
+          </section>
+          <section>
+            <h3>Chansons</h3>
+            <div class="song-glyphs" id="songGlyphs"></div>
+          </section>
+          <section>
+            <div class="tab-glyphs" role="tablist" aria-label="Notes de la chanson">
+              <button class="glyph tab-glyph is-on" data-tab="prompt" type="button" role="tab" aria-selected="true">△ Prompt</button>
+              <button class="glyph tab-glyph" data-tab="ideation" type="button" role="tab" aria-selected="false">▽ Idéation</button>
+              <button class="glyph tab-glyph" data-tab="style" type="button" role="tab" aria-selected="false">○ Style</button>
             </div>
-            <div class="holo-cta-row">
-              <button class="btn-holo-open" id="btnOpenAlbum" type="button">Ouvrir l'album et le lecteur Suno ▸</button>
-            </div>
-          </div>
+            <div class="tab-readout" id="tabReadout" role="tabpanel"></div>
+          </section>
         </div>
-      </div>
+      </article>
+    </div>
 
-      <div class="machine-chassis" id="machineChassis">
-        <div class="emitter-lens" aria-hidden="true"></div>
-        <div class="machine-engrave" aria-hidden="true">
-          <img src="assets/logo-emblem.png" alt="" />
-          <span>TOKEN SOUND WAVES</span>
-        </div>
-        <div class="chassis-left">
-          <span class="slot-label">Port cartouche Suno</span>
-          <div class="disc-slot">
-            <div class="disc-slot-light"></div>
-            <div class="disc-inserting-pill"></div>
+    <div class="projection" id="catalogProjection" hidden>
+      <div class="projection-beam" aria-hidden="true"></div>
+      <article class="holo-panel catalog-panel">
+        <div class="panel-scan" aria-hidden="true"></div>
+        <header class="detail-head">
+          <div>
+            <p class="panel-kicker">CATALOGUE</p>
+            <h2>Tous les albums</h2>
           </div>
-          <div class="vu-meter" id="vuMeter" aria-hidden="true">
-            <div class="vu-bar"></div><div class="vu-bar"></div><div class="vu-bar"></div>
-            <div class="vu-bar"></div><div class="vu-bar"></div><div class="vu-bar"></div>
-            <div class="vu-bar"></div><div class="vu-bar"></div>
-          </div>
-        </div>
+          <button class="glyph glyph-close" id="btnCloseCatalog" type="button" aria-label="Dissoudre le catalogue">◇</button>
+        </header>
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </article>
+    </div>
 
-        <div class="chassis-center">
-          <span class="chassis-badge">TSW-2500 · LECTEUR HOLOGRAPHIQUE</span>
-          <div class="chassis-readout">
-            <div class="readout-code" id="readoutCode">MISE SOUS TENSION</div>
-            <div class="readout-name" id="readoutName">TOKEN SOUND WAVES</div>
+    <div class="projection" id="addProjection" hidden>
+      <div class="projection-beam" aria-hidden="true"></div>
+      <article class="holo-panel add-panel">
+        <div class="panel-scan" aria-hidden="true"></div>
+        <header class="detail-head">
+          <div>
+            <p class="panel-kicker">SYNCHRO SUNO</p>
+            <h2>Ajouter un album</h2>
           </div>
-          <div class="chassis-nav-row">
-            <button class="arrow-btn" id="btnPrev" type="button" aria-label="Album précédent">▲</button>
-            <span class="hint-keys">▲▼ · Molette · Entrée</span>
-            <button class="arrow-btn" id="btnNext" type="button" aria-label="Album suivant">▼</button>
-          </div>
+          <button class="glyph glyph-close" id="btnCloseAdd" type="button" aria-label="Dissoudre le panneau">◇</button>
+        </header>
+        <div class="detail-scroll">
+          <p>Publie l'album sur Suno, puis ajoute son adresse dans <span class="gold">data/albums-source.json</span>. La synchro hebdomadaire relit uniquement ces albums et conserve les textes déjà écrits.</p>
+          <label class="holo-field">
+            <span>Adresse de l'album</span>
+            <input id="albumUrlInput" type="url" inputmode="url" placeholder="https://suno.com/album/…" autocomplete="off" />
+          </label>
+          <button class="glyph glyph-action" id="btnCopyAlbumUrl" type="button">Copier l'adresse</button>
+          <ol class="source-list" id="sourceList"></ol>
         </div>
+      </article>
+    </div>
 
-        <div class="chassis-right">
-          <div class="wheel-label">
-            <strong>ROULETTE</strong>
-            Glisser ou<br />molette
-          </div>
-          <div class="rotary-wheel" id="rotaryWheel" role="slider" aria-label="Roulette de sélection d'album" tabindex="0" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
-            <div class="wheel-ridges" id="wheelRidges"></div>
-            <div class="wheel-glow-line"></div>
-          </div>
-        </div>
-      </div>
-    </main>
+    <div class="scene-glyphs">
+      <button class="glyph" id="btnCatalog" type="button">Tous les albums</button>
+      <button class="glyph" id="btnAdd" type="button">Ajouter un album</button>
+      <button class="glyph" id="btnAmbience" type="button" aria-pressed="false">Ambiance : off</button>
+    </div>
+
+    <div class="holo-toast" id="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <div class="modal-backdrop" id="albumModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-    <div class="album-modal">
-      <div class="modal-head">
-        <div class="modal-album-ident">
-          <img class="modal-cover" id="modalCover" src="assets/logo-emblem.png" alt="Pochette de l'album" />
-          <div>
-            <h2 class="modal-title" id="modalTitle">Album</h2>
-            <div class="modal-sub" id="modalSub">Token Sound Waves · @tokensoundwaves</div>
-          </div>
-        </div>
-        <div class="modal-head-actions">
-          <button class="btn-play-all" id="btnPlayAll" type="button">▶ Tout jouer</button>
-          <button class="btn-next-track" id="btnNextTrack" type="button">Suivante ⏭</button>
-          <a class="btn-suno-ext" id="btnOpenSunoAlbum" href="https://suno.com/@tokensoundwaves" target="_blank" rel="noopener">Album sur Suno ↗</a>
-          <button class="btn-close-modal" id="btnCloseModal" type="button" aria-label="Fermer">✕</button>
-        </div>
-      </div>
-
-      <div class="modal-body">
-        <aside class="tracklist-col">
-          <div class="col-label" id="tracklistHeading">Pistes de l'album</div>
-          <div id="tracklistContainer"></div>
-        </aside>
-
-        <section class="detail-col">
-          <div class="suno-embed-card">
-            <div class="suno-top-row">
-              <span class="suno-live-badge" id="sunoTrackBadge">Lecteur Suno intégré</span>
-              <a class="btn-suno-ext" id="btnOpenSunoSong" href="#" target="_blank" rel="noopener">Ouvrir la piste sur Suno ↗</a>
-            </div>
-            <div class="suno-iframe-wrap">
-              <iframe id="sunoIframe" src="about:blank" allow="autoplay; encrypted-media" loading="lazy" title="Lecteur Suno"></iframe>
-            </div>
-          </div>
-
-          <div class="about-card">
-            <div class="about-head">
-              <strong>À propos de l'album</strong>
-              <span class="provisional-badge" id="aboutBadge">Texte provisoire</span>
-            </div>
-            <div id="aboutText"></div>
-          </div>
-
-          <div>
-            <div class="tabs-bar" role="tablist" aria-label="Notes de la chanson">
-              <button class="tab-btn active" data-tab="prompt" type="button" role="tab" aria-selected="true">Prompt</button>
-              <button class="tab-btn" data-tab="style" type="button" role="tab" aria-selected="false">Style musical</button>
-              <button class="tab-btn" data-tab="ideation" type="button" role="tab" aria-selected="false">Idéation</button>
-              <button class="tab-btn" data-tab="story" type="button" role="tab" aria-selected="false">Histoire</button>
-            </div>
-            <div class="tab-panel" id="tabPanel" role="tabpanel"></div>
-          </div>
-        </section>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="player" preload="none" crossorigin="anonymous"></audio>
   <noscript>
-    <p class="noscript">Active JavaScript pour visiter la boutique Token Sound Waves.</p>
+    <p class="noscript">Active JavaScript pour entrer dans la boutique Token Sound Waves.</p>
   </noscript>
   <script src="js/boutique.js" defer></script>
 </body>

@@ -152,6 +152,29 @@ function handwritten(value, fallback) {
   return fallback;
 }
 
+function publicMp3Url(clipId) {
+  return "https://cdn1.suno.ai/" + clipId + ".mp3";
+}
+
+function mediaFallbackUrl(clip) {
+  const media = Array.isArray(clip.media_urls) ? clip.media_urls : [];
+  const progressive = media.find((item) => item && item.url && item.delivery === "progressive");
+  return (progressive && progressive.url) || (media[0] && media[0].url) || "";
+}
+
+async function urlResponds(url) {
+  try {
+    const response = await fetch(url, {
+      method: "GET",
+      headers: { Range: "bytes=0-1", "User-Agent": USER_AGENT },
+    });
+    const type = response.headers.get("content-type") || "";
+    return response.ok && !type.includes("text/xml") && !type.includes("application/json");
+  } catch {
+    return false;
+  }
+}
+
 function stableStringify(value) {
   return JSON.stringify(value, null, 2) + "\n";
 }
@@ -196,6 +219,8 @@ async function main() {
           seconds,
           sunoUrl: "https://suno.com/song/" + clip.id,
           embedUrl: "https://suno.com/embed/" + clip.id,
+          audio_url: publicMp3Url(clip.id),
+          audio_fallback: mediaFallbackUrl(clip),
           style: tags,
           styleTags: splitStyleTags(tags),
           prompt: keepPrompt ? old.prompt : tags,
@@ -223,6 +248,18 @@ async function main() {
     const description = (meta.description || "").trim()
       || prev?.description
       || ("Album officiel de @tokensoundwaves sur Suno (" + tracks.length + " pistes).");
+
+    if (!DRY_RUN && tracks[0]) {
+      const mp3Ok = await urlResponds(tracks[0].audio_url);
+      console.log(
+        (meta.name || albumId) +
+          " : MP3 public " +
+          (mp3Ok ? "disponible" : "indisponible") +
+          " (" +
+          tracks[0].audio_url +
+          ")"
+      );
+    }
 
     nextAlbums.push({
       id: albumId,
