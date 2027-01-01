@@ -99,8 +99,14 @@
     tone(420, 0.28, "sine", 0.05, 0.28);
   }
 
+  function hideToast() {
+    toastEl.classList.remove("show");
+    clearTimeout(toastTimer);
+  }
+
   function showToast(message) {
     toastEl.textContent = message;
+    toastEl.classList.toggle("in-modal", modalOpen);
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
@@ -325,6 +331,7 @@
     document.getElementById("tracklistHeading").textContent = "Pistes de l'album (" + album.tracks.length + ")";
     renderParagraphs(document.getElementById("aboutText"), album.about || "Le texte « À propos de l'album » sera publié ici prochainement.");
     document.getElementById("aboutBadge").hidden = !isProvisional(album.about);
+    hideToast();
 
     renderTracklist();
     loadTrack(0, false);
