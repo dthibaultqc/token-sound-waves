@@ -10,7 +10,6 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let albums = [];
-  let sources = [];
   let albumIndex = 0;
   let trackIndex = 0;
   let detailTrack = 0;
@@ -71,24 +70,29 @@
     return Boolean(track && typeof track.audio_url === "string" && track.audio_url.trim());
   }
 
-  function isManual(track) {
-    return Boolean(track && track.source === "manuel");
-  }
-
-  function missingAudioMessage(track) {
-    if (isManual(track)) return "« " + track.title + " » n'a pas encore de fichier audio.";
-    return "« " + track.title + " » n'a pas encore de fichier audio. Écouter sur Suno.";
+  function missingAudioMessage() {
+    return "Bientôt disponible";
   }
 
   function unreadableMessage(track) {
-    if (isManual(track)) return "« " + track.title + " » n'a pas pu être lue.";
-    return "« " + track.title + " » n'a pas pu être lue. Écouter sur Suno.";
+    return "« " + track.title + " » n'a pas pu être lue.";
+  }
+
+  function coverPicture(album, alt) {
+    const jpg = album.cover || "";
+    const webp = album.coverWebp || "";
+    const avif = album.coverAvif || "";
+    return "<picture>" +
+      (avif ? '<source type="image/avif" srcset="' + escapeHtml(avif) + '">' : "") +
+      (webp ? '<source type="image/webp" srcset="' + escapeHtml(webp) + '">' : "") +
+      '<img src="' + escapeHtml(jpg) + '" alt="' + escapeHtml(alt || "") + '">' +
+      "</picture>";
   }
 
   function mergeAlbumTracks(album) {
-    const suno = (album.tracks || []).map((track) => Object.assign({ source: "suno" }, track));
+    const listed = (album.tracks || []).map((track) => Object.assign({ source: track.source || "catalogue" }, track));
     const extra = (album.extra_tracks || []).map((track) => Object.assign({ source: "manuel", prompt: "", ideation: "" }, track));
-    const combined = suno.slice();
+    const combined = listed.slice();
     const placed = extra.filter((track) => Number.isInteger(Number(track.position)) && Number(track.position) >= 1)
       .sort((a, b) => Number(a.position) - Number(b.position));
     const tail = extra.filter((track) => !(Number.isInteger(Number(track.position)) && Number(track.position) >= 1));
@@ -159,9 +163,9 @@
   function renderStack() {
     stack.innerHTML = "";
     if (!albums.length) return;
-    const slots = [-2, -1, 0, 1, 2];
+    const order = albums.length < 2 ? [0] : [0, -1, 1, -2, 2];
     const shown = new Set();
-    slots.forEach((slot) => {
+    order.forEach((slot) => {
       const index = wrap(albumIndex + slot, albums.length);
       if (shown.has(index)) return;
       shown.add(index);
@@ -176,7 +180,7 @@
       card.style.zIndex = String(10 - Math.abs(slot));
       card.innerHTML =
         '<button class="cover-hit" type="button" aria-label="' + escapeHtml(album.title) + '">' +
-        '<img src="' + escapeHtml(album.cover) + '" alt="" />' +
+        coverPicture(album, "") +
         '<span class="scan" aria-hidden="true"></span>' +
         '<span class="card-caption"><strong>' + escapeHtml(album.title) + "</strong><span>" +
         album.tracks.length + " PISTES · " + audioCount(album) + "/" + album.tracks.length + " audio</span></span></button>";
@@ -213,14 +217,16 @@
     const album = currentAlbum();
     document.getElementById("nowTitle").textContent = track ? track.title : "Choisis une piste";
     document.getElementById("timeDuration").textContent = track ? (track.duration || formatTime(track.seconds)) : "0:00";
-    const link = document.getElementById("sunoLink");
-    if (track && isManual(track)) {
-      link.hidden = true;
-      link.removeAttribute("href");
-    } else {
-      link.hidden = false;
-      link.href = track ? (track.sunoUrl || ("https://suno.com/song/" + track.id)) : (album && album.sunoAlbumUrl) || "https://suno.com/@tokensoundwaves";
-    }
+  }
+
+  function endOfStack() {
+    showToast("Fin de la pile.");
+    const card = stack.querySelector(".holo-card.is-active");
+    if (!card || reduceMotion) return;
+    card.classList.remove("is-end");
+    void card.offsetWidth;
+    card.classList.add("is-end");
+    setTimeout(() => card.classList.remove("is-end"), 520);
   }
 
   function pulseCartridge() {
@@ -236,6 +242,10 @@
 
   function changeAlbum(delta) {
     if (!albums.length || spinning || detailOpen || catalogOpen || addOpen) return;
+    if (albums.length < 2) {
+      endOfStack();
+      return;
+    }
     const next = wrap(albumIndex + delta, albums.length);
     if (next === albumIndex) return;
     spinning = true;
@@ -269,7 +279,7 @@
     if (!hasAudio(track)) {
       stopPlayback(true);
       updateNowPlaying();
-      showToast(missingAudioMessage(track));
+      showToast(missingAudioMessage());
       if (fromSkip) {
         const next = nextPlayableIndex(trackIndex, 1);
         if (next >= 0 && next !== trackIndex) playTrack(next, true, true);
@@ -313,11 +323,7 @@
     if (!track || !hasAudio(track) || !player.getAttribute("src") || player.dataset.track !== track.id) {
       const start = track && hasAudio(track) ? trackIndex : nextPlayableIndex(trackIndex - 1, 1);
       if (start < 0) {
-        const album = currentAlbum();
-        const manualOnly = Boolean(album && album.tracks.length && album.tracks.every(isManual));
-        showToast(manualOnly
-          ? "Aucune piste de cet album n'a encore de fichier audio."
-          : "Aucune piste de cet album n'a encore de fichier audio. Écouter sur Suno.");
+        showToast("Bientôt disponible");
         return;
       }
       playTrack(start, true);
@@ -353,6 +359,8 @@
     const track = album.tracks[detailTrack] || album.tracks[0];
     document.getElementById("detailCover").src = album.cover;
     document.getElementById("detailCover").alt = "Pochette de " + album.title;
+    document.getElementById("detailCoverWebp").srcset = album.coverWebp || "";
+    document.getElementById("detailCoverAvif").srcset = album.coverAvif || "";
     document.getElementById("detailSlot").textContent = album.slot || "ALBUM";
     document.getElementById("detailTitle").textContent = album.title;
     document.getElementById("detailMeta").textContent = album.tracks.length + " pistes · Token Sound Waves";
@@ -376,9 +384,8 @@
       btn.setAttribute("aria-selected", on ? "true" : "false");
     });
     const readout = document.getElementById("tabReadout");
-    if (activeTab === "prompt") readout.textContent = track.prompt || "Prompt indisponible pour cette piste.";
-    else if (activeTab === "ideation") readout.textContent = track.ideation || "Texte à venir.";
-    else readout.textContent = track.style || "Style à confirmer.";
+    if (activeTab === "ideation") readout.textContent = track.ideation || "Texte à venir.";
+    else readout.textContent = track.prompt || "Prompt indisponible pour cette piste.";
     document.getElementById("detailScroll").scrollTop = 0;
   }
 
@@ -429,7 +436,7 @@
       card.className = "catalog-card";
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.innerHTML = '<img src="' + escapeHtml(album.cover) + '" alt="" /><span>' + escapeHtml(album.title) + " · " + audioCount(album) + "/" + album.tracks.length + " audio</span>";
+      btn.innerHTML = coverPicture(album, "") + "<span>" + escapeHtml(album.title) + " · " + audioCount(album) + "/" + album.tracks.length + " audio</span>";
       btn.addEventListener("click", () => {
         closeCatalog();
         const delta = index - albumIndex;
@@ -483,8 +490,6 @@
     closeDetail();
     closeCatalog(true);
     addOpen = true;
-    const list = document.getElementById("sourceList");
-    list.innerHTML = sources.map((url) => "<li>" + escapeHtml(url) + "</li>").join("");
     openProjection(document.getElementById("addProjection"));
   }
 
@@ -619,12 +624,65 @@
         el.style.top = "";
         el.style.width = "";
         el.style.height = "";
+        el.style.removeProperty("--cover-size");
       });
       return;
     }
     place(document.querySelector(".holo-beam"), box, 0.462, 0.18, 0.08, 0.42);
-    place(document.querySelector(".holo-stack"), box, 0.358, 0.015, 0.26, 0.58);
     place(document.querySelector(".track-panel"), box, 0.612, 0.165, 0.176, 0.34);
+    fitHoloStack(box);
+  }
+
+  function fitHoloStack(box) {
+    const holoStack = document.querySelector(".holo-stack");
+    if (!holoStack) return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const margin = Math.max(10, Math.round(vh * 0.016));
+    const emitterY = box.top + box.height * 0.598;
+    const gap = Math.max(10, box.height * 0.018);
+    const topLimit = Math.max(margin, box.top + margin);
+    const bottomLimit = Math.min(vh - margin, emitterY - gap);
+    const avail = Math.max(120, bottomLimit - topLimit);
+    const panel = document.querySelector(".track-panel");
+    const panelLeft = panel ? panel.getBoundingClientRect().left : vw;
+    const centerX = box.left + box.width * 0.502;
+    const maxByPanel = Math.max(140, (panelLeft - margin - centerX) * 2 - 16);
+    let size = Math.min(box.width * 0.205, avail * 0.72, vw * 0.34, maxByPanel);
+    size = Math.max(128, size);
+
+    const placeCover = (coverSize) => {
+      const half = coverSize / 2;
+      let centerY = (topLimit + bottomLimit) / 2;
+      centerY = Math.max(topLimit + half, Math.min(bottomLimit - half, centerY));
+      const stackW = coverSize;
+      const stackH = Math.max(coverSize * 1.15, avail);
+      holoStack.style.width = stackW + "px";
+      holoStack.style.height = stackH + "px";
+      holoStack.style.left = (centerX - stackW / 2) + "px";
+      holoStack.style.top = (centerY - stackH / 2) + "px";
+      holoStack.style.setProperty("--cover-size", coverSize + "px");
+    };
+
+    placeCover(size);
+    const hit = holoStack.querySelector(".holo-card.is-active .cover-hit");
+    if (!hit) return;
+    let rect = hit.getBoundingClientRect();
+    const overflow = Math.max(0, topLimit - rect.top, rect.bottom - bottomLimit, margin - rect.left, rect.right - (vw - margin));
+    if (overflow > 0.5) {
+      const scale = Math.min(
+        (bottomLimit - topLimit) / Math.max(rect.height, 1),
+        (Math.min(vw, panelLeft) - margin * 2) / Math.max(rect.width, 1),
+        1
+      );
+      size = Math.max(112, size * Math.min(scale, 0.98));
+      placeCover(size);
+      rect = hit.getBoundingClientRect();
+    }
+    let dy = 0;
+    if (rect.top < topLimit) dy += topLimit - rect.top;
+    if (rect.bottom + dy > bottomLimit) dy -= rect.bottom + dy - bottomLimit;
+    if (dy) holoStack.style.top = (parseFloat(holoStack.style.top) + dy) + "px";
   }
 
   function setAmbience(on) {
@@ -667,9 +725,8 @@
     layoutShift();
     seedParticles();
     try {
-      const [catalogRes, sourceRes, siteRes] = await Promise.all([
+      const [catalogRes, siteRes] = await Promise.all([
         fetch("data/albums.json", { cache: "no-store" }),
-        fetch("data/albums-source.json", { cache: "no-store" }),
         fetch("data/site.json", { cache: "no-store" }),
       ]);
       if (!catalogRes.ok) throw new Error("catalogue");
@@ -677,10 +734,6 @@
       const site = siteRes.ok ? await siteRes.json() : {};
       const hideWithoutAudio = site.hide_without_audio === true;
       albums = visibleAlbums(Array.isArray(catalog.albums) ? catalog.albums : [], hideWithoutAudio);
-      if (sourceRes.ok) {
-        const source = await sourceRes.json();
-        sources = Array.isArray(source.albums) ? source.albums : [];
-      }
     } catch {
       showToast("Le catalogue n'a pas pu être chargé.");
       return;
@@ -736,20 +789,6 @@
       renderDetail();
     });
   });
-  document.getElementById("btnCopyAlbumUrl").addEventListener("click", async () => {
-    const value = document.getElementById("albumUrlInput").value.trim();
-    if (!/^https:\/\/suno\.com\/album\/[0-9a-f-]{36}$/i.test(value)) {
-      showToast("Colle une adresse d'album Suno valide.");
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(value);
-      showToast("Adresse copiée. Ajoute-la dans data/albums-source.json.");
-    } catch {
-      showToast("Copie impossible dans ce navigateur.");
-    }
-  });
-
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       closeTop();
