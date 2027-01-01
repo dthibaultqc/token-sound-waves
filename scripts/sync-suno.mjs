@@ -7,6 +7,7 @@
  * - uniquement les pistes présentes dans chaque album (jamais le catalogue hors album) ;
  * - ne touche jamais aux textes écrits à la main : à propos de l'album, prompt final, idéation, histoire ;
  * - ne touche jamais à audio_url, qui pointe vers un fichier hébergé dans public/audio ;
+ * - ne supprime pas, ne réordonne pas et ne modifie pas albums[].extra_tracks ;
  * - n'écrit les fichiers que s'il y a un changement réel.
  */
 
@@ -148,6 +149,12 @@ function previousTrackMap(album) {
   return map;
 }
 
+function preservedExtraTracks(album) {
+  if (!Array.isArray(album?.extra_tracks)) return [];
+  // Copie fidèle : même contenu, même ordre. La synchro n'y touche pas.
+  return album.extra_tracks.map((track) => JSON.parse(JSON.stringify(track)));
+}
+
 function handwritten(value, fallback) {
   if (typeof value === "string" && value.trim()) return value;
   return fallback;
@@ -241,8 +248,7 @@ async function main() {
       description,
       about: handwritten(prev?.about, PROVISIONAL_ABOUT),
       tracks,
-      // Pistes manuelles : la synchro ne les supprime pas, ne les réordonne pas et ne les modifie pas.
-      extra_tracks: Array.isArray(prev?.extra_tracks) ? prev.extra_tracks : [],
+      extra_tracks: preservedExtraTracks(prev),
     });
   }
 

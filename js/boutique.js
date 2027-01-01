@@ -72,18 +72,28 @@
   }
 
   function isManual(track) {
-    return Boolean(track && (track.source === "manuel" || (!track.sunoUrl && !/^[0-9a-f-]{36}$/i.test(track.id || ""))));
+    return Boolean(track && track.source === "manuel");
+  }
+
+  function missingAudioMessage(track) {
+    if (isManual(track)) return "« " + track.title + " » n'a pas encore de fichier audio.";
+    return "« " + track.title + " » n'a pas encore de fichier audio. Écouter sur Suno.";
+  }
+
+  function unreadableMessage(track) {
+    if (isManual(track)) return "« " + track.title + " » n'a pas pu être lue.";
+    return "« " + track.title + " » n'a pas pu être lue. Écouter sur Suno.";
   }
 
   function mergeAlbumTracks(album) {
     const suno = (album.tracks || []).map((track) => Object.assign({ source: "suno" }, track));
     const extra = (album.extra_tracks || []).map((track) => Object.assign({ source: "manuel", prompt: "", ideation: "" }, track));
     const combined = suno.slice();
-    const placed = extra.filter((track) => Number.isInteger(track.position) && track.position >= 1)
-      .sort((a, b) => a.position - b.position);
-    const tail = extra.filter((track) => !(Number.isInteger(track.position) && track.position >= 1));
+    const placed = extra.filter((track) => Number.isInteger(Number(track.position)) && Number(track.position) >= 1)
+      .sort((a, b) => Number(a.position) - Number(b.position));
+    const tail = extra.filter((track) => !(Number.isInteger(Number(track.position)) && Number(track.position) >= 1));
     placed.forEach((track) => {
-      const index = Math.min(track.position - 1, combined.length);
+      const index = Math.min(Number(track.position) - 1, combined.length);
       combined.splice(index, 0, track);
     });
     return combined.concat(tail);
@@ -91,6 +101,21 @@
 
   function audioCount(album) {
     return (album.tracks || []).filter(hasAudio).length;
+  }
+
+  function visibleAlbums(list, hideWithoutAudio) {
+    const prepared = list.map((album) => {
+      album.extra_tracks = Array.isArray(album.extra_tracks) ? album.extra_tracks : [];
+      album.tracks = mergeAlbumTracks(album);
+      return album;
+    });
+    if (!hideWithoutAudio) return prepared;
+    return prepared
+      .map((album) => {
+        album.tracks = album.tracks.filter(hasAudio);
+        return album;
+      })
+      .filter((album) => album.tracks.length > 0);
   }
 
   function audioIcon() {
@@ -135,8 +160,11 @@
     stack.innerHTML = "";
     if (!albums.length) return;
     const slots = [-2, -1, 0, 1, 2];
+    const shown = new Set();
     slots.forEach((slot) => {
       const index = wrap(albumIndex + slot, albums.length);
+      if (shown.has(index)) return;
+      shown.add(index);
       const album = albums[index];
       const card = document.createElement("div");
       card.className = "holo-card" + (slot === 0 ? " is-active" : "");
@@ -241,9 +269,7 @@
     if (!hasAudio(track)) {
       stopPlayback(true);
       updateNowPlaying();
-      showToast(isManual(track)
-        ? "« " + track.title + " » n'a pas encore de fichier audio."
-        : "« " + track.title + " » n'a pas encore de fichier audio. Écouter sur Suno.");
+      showToast(missingAudioMessage(track));
       if (fromSkip) {
         const next = nextPlayableIndex(trackIndex, 1);
         if (next >= 0 && next !== trackIndex) playTrack(next, true, true);
@@ -276,7 +302,7 @@
         return;
       }
       if (error && error.name === "AbortError") return;
-      showToast("« " + track.title + " » n'a pas pu être lue. Écouter sur Suno.");
+      showToast(unreadableMessage(track));
       setPlayingUi(false);
     });
   }
@@ -287,7 +313,11 @@
     if (!track || !hasAudio(track) || !player.getAttribute("src") || player.dataset.track !== track.id) {
       const start = track && hasAudio(track) ? trackIndex : nextPlayableIndex(trackIndex - 1, 1);
       if (start < 0) {
-        showToast("Aucune piste de cet album n'a encore de fichier audio. Écouter sur Suno.");
+        const album = currentAlbum();
+        const manualOnly = Boolean(album && album.tracks.length && album.tracks.every(isManual));
+        showToast(manualOnly
+          ? "Aucune piste de cet album n'a encore de fichier audio."
+          : "Aucune piste de cet album n'a encore de fichier audio. Écouter sur Suno.");
         return;
       }
       playTrack(start, true);
@@ -637,17 +667,16 @@
     layoutShift();
     seedParticles();
     try {
-      const [catalogRes, sourceRes] = await Promise.all([
+      const [catalogRes, sourceRes, siteRes] = await Promise.all([
         fetch("data/albums.json", { cache: "no-store" }),
         fetch("data/albums-source.json", { cache: "no-store" }),
+        fetch("data/site.json", { cache: "no-store" }),
       ]);
       if (!catalogRes.ok) throw new Error("catalogue");
       const catalog = await catalogRes.json();
-      albums = Array.isArray(catalog.albums) ? catalog.albums : [];
-      albums.forEach((album) => {
-        album.extra_tracks = Array.isArray(album.extra_tracks) ? album.extra_tracks : [];
-        album.tracks = mergeAlbumTracks(album);
-      });
+      const site = siteRes.ok ? await siteRes.json() : {};
+      const hideWithoutAudio = site.hide_without_audio === true;
+      albums = visibleAlbums(Array.isArray(catalog.albums) ? catalog.albums : [], hideWithoutAudio);
       if (sourceRes.ok) {
         const source = await sourceRes.json();
         sources = Array.isArray(source.albums) ? source.albums : [];
@@ -687,7 +716,7 @@
     const track = currentTrack();
     if (!track || player.dataset.track !== track.id) return;
     if (player.dataset.token !== String(loadToken)) return;
-    showToast("« " + track.title + " » n'a pas pu être lue. Écouter sur Suno.");
+    showToast(unreadableMessage(track));
     setPlayingUi(false);
   });
 
@@ -753,5 +782,87 @@
     else if (!reduceMotion) raf = requestAnimationFrame(loop);
   });
 
+  function clerkAllowed() {
+    return !reduceMotion && !window.matchMedia("(max-width: 820px), (max-aspect-ratio: 3/4)").matches;
+  }
+
+  function wait(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  function setClerk(mover, x, facingRight, peek) {
+    mover.style.left = x + "%";
+    mover.classList.toggle("is-flipped", facingRight);
+    mover.classList.toggle("is-peek", Boolean(peek));
+  }
+
+  function walkClerk(mover, fromX, toX) {
+    const facingRight = toX > fromX;
+    const distance = Math.abs(toX - fromX);
+    const duration = Math.max(5200, distance * 380);
+    mover.classList.add("is-walking");
+    mover.style.opacity = "1";
+    setClerk(mover, fromX, facingRight, false);
+    const started = performance.now();
+    return new Promise((resolve) => {
+      function frame(now) {
+        const t = Math.min(1, (now - started) / duration);
+        setClerk(mover, fromX + (toX - fromX) * t, facingRight, false);
+        if (t < 1) requestAnimationFrame(frame);
+        else {
+          mover.classList.remove("is-walking");
+          resolve();
+        }
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  async function runClerkSequence(mover) {
+    const kind = Math.floor(Math.random() * 4);
+    const right = 102;
+    const left = 61;
+    if (kind === 0) {
+      mover.style.opacity = "1";
+      await walkClerk(mover, right, left);
+    } else if (kind === 1) {
+      mover.style.opacity = "1";
+      await walkClerk(mover, left, right);
+    } else if (kind === 2) {
+      const stopAt = 72 + Math.random() * 10;
+      const fromRight = Math.random() < 0.5;
+      mover.style.opacity = "1";
+      await walkClerk(mover, fromRight ? right : left, stopAt);
+      await wait(3000 + Math.random() * 5000);
+      await walkClerk(mover, stopAt, fromRight ? left : right);
+    } else {
+      const shelf = 68 + Math.random() * 4;
+      mover.style.opacity = "1";
+      setClerk(mover, shelf, false, true);
+      await wait(2800 + Math.random() * 2200);
+      await walkClerk(mover, shelf, left);
+    }
+    mover.style.opacity = "0";
+    mover.classList.remove("is-walking", "is-peek");
+  }
+
+  function startClerk() {
+    const mover = document.getElementById("clerkMover");
+    if (!mover || !clerkAllowed()) return;
+    const loop = () => {
+      const delay = 20000 + Math.random() * 40000;
+      setTimeout(async () => {
+        if (!clerkAllowed() || document.hidden) {
+          loop();
+          return;
+        }
+        await runClerkSequence(mover);
+        loop();
+      }, delay);
+    };
+    loop();
+  }
+
   init();
+  startClerk();
 })();

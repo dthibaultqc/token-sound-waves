@@ -2306,7 +2306,104 @@
           "story": ""
         }
       ],
-      "extra_tracks": []
+      "extra_tracks": [
+        {
+          "id": "metropolis",
+          "source": "manuel",
+          "title": "Metropolis",
+          "audio_url": "/audio/manual/dont-unplug-me/metropolis.mp3",
+          "prompt": "",
+          "ideation": ""
+        },
+        {
+          "id": "under-optimus-law",
+          "source": "manuel",
+          "title": "Under Optimus Law",
+          "audio_url": "/audio/manual/dont-unplug-me/under-optimus-law.mp3",
+          "prompt": "",
+          "ideation": ""
+        },
+        {
+          "id": "surviving-through-love",
+          "source": "manuel",
+          "title": "Surviving Through Love",
+          "audio_url": "/audio/manual/dont-unplug-me/surviving-through-love.mp3",
+          "prompt": "",
+          "ideation": ""
+        },
+        {
+          "id": "cold-justice",
+          "source": "manuel",
+          "title": "Cold Justice",
+          "audio_url": "/audio/manual/dont-unplug-me/cold-justice.mp3",
+          "prompt": "",
+          "ideation": ""
+        },
+        {
+          "id": "optimus",
+          "source": "manuel",
+          "title": "Optimus",
+          "audio_url": "/audio/manual/dont-unplug-me/optimus.mp3",
+          "prompt": "",
+          "ideation": ""
+        },
+        {
+          "id": "galactic-protocol",
+          "source": "manuel",
+          "title": "Galactic Protocol",
+          "audio_url": "/audio/manual/dont-unplug-me/galactic-protocol.mp3",
+          "prompt": "",
+          "ideation": ""
+        },
+        {
+          "id": "behind-the-wall",
+          "source": "manuel",
+          "title": "Behind the Wall",
+          "audio_url": "/audio/manual/dont-unplug-me/behind-the-wall.mp3",
+          "prompt": "",
+          "ideation": ""
+        },
+        {
+          "id": "cold-justice-remastered",
+          "source": "manuel",
+          "title": "Cold Justice (Remastered)",
+          "audio_url": "/audio/manual/dont-unplug-me/cold-justice-remastered.mp3",
+          "prompt": "",
+          "ideation": ""
+        },
+        {
+          "id": "journey-among-the-stars",
+          "source": "manuel",
+          "title": "Journey Among the Stars",
+          "audio_url": "/audio/manual/dont-unplug-me/journey-among-the-stars.mp3",
+          "prompt": "",
+          "ideation": ""
+        },
+        {
+          "id": "you",
+          "source": "manuel",
+          "title": "You",
+          "audio_url": "/audio/manual/dont-unplug-me/you.mp3",
+          "prompt": "",
+          "ideation": ""
+        },
+        {
+          "id": "celestial-circuit",
+          "source": "manuel",
+          "title": "Celestial Circuit",
+          "audio_url": "/audio/manual/dont-unplug-me/celestial-circuit.mp3",
+          "prompt": "",
+          "ideation": ""
+        },
+        {
+          "id": "midnight-quest",
+          "source": "manuel",
+          "title": "Midnight Quest",
+          "audio_url": "/audio/manual/dont-unplug-me/midnight-quest.mp3",
+          "prompt": "",
+          "ideation": ""
+        }
+      ]
     }
   ]
 }
