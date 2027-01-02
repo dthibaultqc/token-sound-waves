@@ -24,7 +24,7 @@ Le site est statique. Sur le compte Vercel de David :
 4. Laisse le répertoire de sortie sur la racine (`./`).
 5. Déploie.
 
-Vercel sert alors `index.html`, `data/`, `assets/`, `Songs/`, `css/` et `js/`. [`vercel.json`](vercel.json) met `/Songs/*` en cache longue durée. Chaque push sur `main` redéploie le site. Ne crée pas de dossier `public/` : Vercel ne servirait plus la racine.
+Vercel sert alors `index.html`, `data/`, `assets/`, `Songs/`, `css/` et `js/`. [`vercel.json`](vercel.json) met `/Songs/*` en cache longue durée. [`.vercelignore`](.vercelignore) empêche le déploiement de `archive/`, `scripts/`, `README.md` et des autres fichiers d'outillage. Chaque push sur `main` redéploie le site. Ne crée pas de dossier `public/` : Vercel ne servirait plus la racine.
 
 ## Catalogue
 

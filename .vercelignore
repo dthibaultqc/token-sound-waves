@@ -1,0 +1,14 @@
+# Ne déployer que les fichiers du site.
+/*
+!index.html
+!css
+!js
+!assets
+!data
+!Songs
+!favicon.ico
+!favicon-32.png
+!apple-touch-icon.png
+!icon-512.png
+!og.jpg
+!vercel.json
