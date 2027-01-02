@@ -4,7 +4,6 @@
   const trackList = document.getElementById("trackList");
   const player = document.getElementById("player");
   const toastEl = document.getElementById("toast");
-  const cartridge = document.getElementById("cartridgeGlow");
   const waveCanvas = document.getElementById("waveCanvas");
   const fxCanvas = document.getElementById("fxCanvas");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -18,6 +17,7 @@
   let detailOpen = false;
   let catalogOpen = false;
   let toastTimer = null;
+  let cassetteFlashTimer = null;
   let failSkips = 0;
   let loadToken = 0;
   let wantPlay = false;
@@ -535,15 +535,15 @@
     setTimeout(() => card.classList.remove("is-end"), 520);
   }
 
-  function pulseCartridge() {
+  function flashCassette() {
     if (reduceMotion) return;
-    cartridge.classList.remove("is-insert");
-    cartridge.classList.add("is-eject");
-    setTimeout(() => {
-      cartridge.classList.remove("is-eject");
-      cartridge.classList.add("is-insert");
-      setTimeout(() => cartridge.classList.remove("is-insert"), 520);
-    }, 280);
+    const flash = document.getElementById("cassetteFlash");
+    if (!flash) return;
+    flash.classList.remove("is-flash");
+    void flash.offsetWidth;
+    flash.classList.add("is-flash");
+    clearTimeout(cassetteFlashTimer);
+    cassetteFlashTimer = setTimeout(() => flash.classList.remove("is-flash"), 360);
   }
 
   function changeAlbum(delta) {
@@ -558,7 +558,7 @@
     const wasPlaying = !player.paused && !player.ended;
     albumIndex = next;
     trackIndex = 0;
-    pulseCartridge();
+    flashCassette();
     syncAlbumGlow(false);
     renderStack();
     renderTracks();
@@ -614,7 +614,7 @@
     }).catch((error) => {
       if (token !== loadToken) return;
       if (error && error.name === "NotAllowedError") {
-        showToast("Touche le bouton doré pour lancer la lecture.");
+        showToast("Touche une piste pour lancer la lecture.");
         setPlayingUi(false);
         return;
       }

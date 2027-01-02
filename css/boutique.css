@@ -27,7 +27,8 @@ html, body {
 }
 
 button, input, a { font: inherit; color: inherit; }
-button { background: none; border: 0; cursor: pointer; }
+button { background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus:not(:focus-visible) { outline: none; }
 img { max-width: 100%; display: block; }
 
 .viewport {
@@ -56,7 +57,7 @@ img { max-width: 100%; display: block; }
   object-position: center center;
 }
 
-.neon-wash, .lamp-dust, .clerk-stage, .sign-uv, .fx-canvas, .cartridge-glow {
+.neon-wash, .lamp-dust, .clerk-stage, .sign-uv, .fx-canvas, .cassette-flash {
   position: absolute;
   pointer-events: none;
 }
@@ -244,22 +245,40 @@ img { max-width: 100%; display: block; }
 
 .fx-canvas { inset: 0; width: 100%; height: 100%; transition: opacity 0.8s ease, filter 0.8s ease; }
 
-.cartridge-glow {
-  left: 33.2%;
-  top: 66.2%;
-  width: 16.2%;
-  height: 14.8%;
-  border-radius: 10px;
-  box-shadow: 0 0 0 rgba(var(--album-glow), 0);
-  transition: transform 0.45s ease, box-shadow 0.45s ease, opacity 0.45s ease;
+.cassette-flash {
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  clip-path: polygon(
+    32.08% 68.15%,
+    33.44% 66.85%,
+    35.31% 65.93%,
+    37.08% 65.37%,
+    39.48% 66.30%,
+    42.08% 67.59%,
+    44.17% 68.89%,
+    45.31% 70.00%,
+    45.83% 71.85%,
+    45.73% 76.48%,
+    44.58% 78.52%,
+    41.88% 77.78%,
+    38.33% 76.30%,
+    34.79% 74.63%,
+    32.92% 73.52%,
+    32.08% 72.59%
+  );
 }
-.cartridge-glow.is-eject {
-  transform: translateX(-7%) scale(0.98);
-  box-shadow: 0 0 28px rgba(var(--album-glow), 0.85), inset 0 0 18px rgba(var(--album-glow-hi), 0.45);
+.cassette-flash picture,
+.cassette-flash img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
 }
-.cartridge-glow.is-insert {
-  transform: translateX(0) scale(1);
-  box-shadow: 0 0 34px rgba(var(--album-glow-hi), 0.95), inset 0 0 22px rgba(var(--album-glow-hi), 0.55);
+.cassette-flash.is-flash {
+  animation: cassetteFlash 340ms ease-in-out;
 }
 
 .hotspot {
@@ -935,8 +954,7 @@ body.is-dimmed .sign-uv {
   filter: brightness(1.22) saturate(1.08);
 }
 
-body.is-dimmed .fx-canvas,
-body.is-dimmed .cartridge-glow {
+body.is-dimmed .fx-canvas {
   z-index: 4;
 }
 
@@ -1027,6 +1045,11 @@ body.is-dimmed .viewport {
 @keyframes glyphSweep {
   from { transform: translateX(-130%); }
   to { transform: translateX(130%); }
+}
+@keyframes cassetteFlash {
+  0% { opacity: 0; filter: brightness(1); }
+  38% { opacity: 1; filter: brightness(1.85); }
+  100% { opacity: 0; filter: brightness(1); }
 }
 @keyframes stackEnd {
   0%, 100% { transform: translateY(0); }
@@ -1161,6 +1184,7 @@ body.is-dimmed .viewport {
     transition: none !important;
   }
   .clerk-stage, .lamp-dust, .neon-wash { opacity: 0.7; }
+  .cassette-flash.is-flash { animation: none; opacity: 0; }
   .sign-uv-wash, .sign-uv-pulse { animation: none; opacity: 0.88; }
   .clerk-stage { display: none; }
   body.is-dimmed .lamp-dust,
