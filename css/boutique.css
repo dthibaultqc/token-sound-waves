@@ -346,6 +346,13 @@ img { max-width: 100%; display: block; }
 .holo-beam, .holo-halo, .holo-stack, .track-panel, .projection, .scene-glyphs, .holo-toast {
   position: absolute;
 }
+body.is-projecting .track-panel,
+body.is-projecting .holo-stack,
+body.is-projecting .holo-beam,
+body.is-projecting .holo-halo {
+  visibility: hidden;
+  pointer-events: none;
+}
 
 .holo-halo {
   position: absolute;

@@ -771,6 +771,7 @@
           if (delta) {
             albumIndex = index;
             trackIndex = trackIdx;
+            flashCassette();
             syncAlbumGlow(false);
             renderStack();
             renderTracks();
