@@ -24,8 +24,7 @@
   let audioCtx = null;
   let analyser = null;
   let sourceNode = null;
-  let ambienceOn = false;
-  let ambienceNodes = null;
+  let lightsDimmed = false;
   let waveData = null;
   let particles = [];
   let raf = 0;
@@ -898,8 +897,13 @@
       scene.style.setProperty("--shift-x", "-2%");
       scene.style.setProperty("--shift-y", "-16%");
     } else {
-      scene.style.setProperty("--shift-x", "0%");
-      scene.style.setProperty("--shift-y", "0%");
+      const sceneW = Math.max(vw, vh * 16 / 9);
+      const margin = Math.max(16, Math.round(Math.min(vw, vh) * 0.018));
+      const sceneLeft = (vw - sceneW) / 2;
+      // Keep the left edge, where the sign and its glow sit, inside the viewport.
+      const shiftX = Math.max(0, margin - sceneLeft);
+      scene.style.setProperty("--shift-x", shiftX.toFixed(2) + "px");
+      scene.style.setProperty("--shift-y", "0px");
     }
     layoutOverlays();
   }
@@ -1007,40 +1011,12 @@
     aimHoloCamera(holoStack, centerX, placed.top + placed.height / 2);
   }
 
-  function setAmbience(on) {
-    ambienceOn = on;
+  function setLights(dimmed) {
+    lightsDimmed = dimmed;
+    document.body.classList.toggle("is-dimmed", dimmed);
     const btn = document.getElementById("btnAmbience");
-    btn.textContent = on ? "Ambiance : on" : "Ambiance : off";
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
-    if (!on) {
-      if (ambienceNodes) {
-        ambienceNodes.gain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05);
-      }
-      return;
-    }
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    audioCtx = audioCtx || new AC();
-    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-    if (!ambienceNodes) {
-      const buffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < data.length; i += 1) data[i] = (Math.random() * 2 - 1) * 0.04;
-      const src = audioCtx.createBufferSource();
-      src.buffer = buffer;
-      src.loop = true;
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = 420;
-      const gain = audioCtx.createGain();
-      gain.gain.value = 0;
-      src.connect(filter);
-      filter.connect(gain);
-      gain.connect(audioCtx.destination);
-      src.start();
-      ambienceNodes = { gain };
-    }
-    ambienceNodes.gain.gain.setTargetAtTime(0.035, audioCtx.currentTime, 0.08);
+    btn.textContent = dimmed ? "Lumières : tamisées" : "Lumières : allumées";
+    btn.setAttribute("aria-pressed", dimmed ? "true" : "false");
   }
 
   async function init() {
@@ -1104,7 +1080,7 @@
   document.getElementById("btnCloseDetail").addEventListener("click", closeDetail);
   document.getElementById("btnCatalog").addEventListener("click", () => (catalogOpen ? closeCatalog() : openCatalog()));
   document.getElementById("btnCloseCatalog").addEventListener("click", () => closeCatalog());
-  document.getElementById("btnAmbience").addEventListener("click", () => setAmbience(!ambienceOn));
+  document.getElementById("btnAmbience").addEventListener("click", () => setLights(!lightsDimmed));
   document.querySelectorAll(".tab-glyph").forEach((btn) => {
     btn.addEventListener("click", () => {
       activeTab = btn.dataset.tab;
@@ -1232,8 +1208,9 @@
           return;
         }
         const dips = Math.random() < 0.4 ? 3 : 1 + Math.floor(Math.random() * 2);
+        const dimBoost = lightsDimmed ? 0.08 : 0;
         for (let i = 0; i < dips; i += 1) {
-          setNeon(0.22 + Math.random() * 0.28);
+          setNeon(0.22 + Math.random() * 0.28 - dimBoost);
           await wait(35 + Math.random() * 80);
           setNeon(0.62 + Math.random() * 0.3);
           await wait(28 + Math.random() * 60);
