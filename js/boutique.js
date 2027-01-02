@@ -383,8 +383,7 @@
   }
 
   function setPlayingUi(playing) {
-    document.getElementById("btnPlay").classList.toggle("is-live", playing);
-    document.getElementById("btnPlay").setAttribute("aria-pressed", playing ? "true" : "false");
+    document.body.classList.toggle("is-playing", playing);
   }
 
   function renderStack() {
@@ -910,12 +909,10 @@
   }
 
   function keepMachineControlsVisible() {
-    const play = document.getElementById("btnPlay");
-    const next = document.getElementById("btnNext");
-    if (!play || !next) return;
+    const knob = document.getElementById("btnKnob");
+    if (!knob) return;
     const margin = 10;
-    const right = Math.max(play.getBoundingClientRect().right, next.getBoundingClientRect().right);
-    const overflow = right - (window.innerWidth - margin);
+    const overflow = knob.getBoundingClientRect().right - (window.innerWidth - margin);
     if (overflow > 0) {
       scene.style.setProperty("--shift-x", "calc(-2% - " + overflow.toFixed(2) + "px)");
     }
@@ -1109,9 +1106,7 @@
     setPlayingUi(false);
   });
 
-  document.getElementById("btnPlay").addEventListener("click", togglePlay);
-  document.getElementById("btnPrev").addEventListener("click", () => changeAlbum(-1));
-  document.getElementById("btnNext").addEventListener("click", () => changeAlbum(1));
+  document.getElementById("btnKnob").addEventListener("click", () => changeAlbum(1));
   document.getElementById("btnMachine").addEventListener("click", closeTop);
   document.getElementById("btnCloseDetail").addEventListener("click", closeDetail);
   document.getElementById("btnCatalog").addEventListener("click", () => (catalogOpen ? closeCatalog() : openCatalog()));
