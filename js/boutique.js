@@ -386,7 +386,19 @@
     document.body.classList.toggle("is-playing", playing);
   }
 
+  function globeIsOn() {
+    return Boolean(window.HoloGlobe && window.HoloGlobe.isActive());
+  }
+
   function renderStack() {
+    if (globeIsOn()) {
+      const album = currentAlbum();
+      if (album) {
+        stack.setAttribute("aria-label", album.title);
+        window.HoloGlobe.setAlbum(album, false);
+      }
+      return;
+    }
     stack.innerHTML = "";
     if (!albums.length) return;
     const order = albums.length < 2 ? [0] : [0, -1, 1, -2, 2];
@@ -703,6 +715,7 @@
     const on = detailOpen || catalogOpen;
     scene.classList.toggle("is-projecting", on);
     document.body.classList.toggle("is-projecting", on);
+    if (window.HoloGlobe) window.HoloGlobe.setPaused(on || document.hidden);
   }
 
   function openProjection(el) {
@@ -936,6 +949,7 @@
       scene.style.setProperty("--shift-y", "0px");
     }
     layoutOverlays();
+    if (window.HoloGlobe) window.HoloGlobe.resize();
   }
 
   function place(el, box, left, top, width, height) {
@@ -1017,7 +1031,7 @@
     placeCover(size);
     holoStack.style.setProperty("--depth", Math.max(12, Math.round(size * 0.07)) + "px");
     holoStack.style.setProperty("--cover-size", size + "px");
-    const hit = holoStack.querySelector(".holo-card.is-active");
+    const hit = holoStack.querySelector(".holo-globe") || holoStack.querySelector(".holo-card.is-active");
     if (!hit) return;
     let rect = hit.getBoundingClientRect();
     // WebKit can report a transformed cover box far outside the viewport.
@@ -1053,9 +1067,21 @@
     btn.setAttribute("aria-pressed", dimmed ? "true" : "false");
   }
 
+  function waitForGlobe() {
+    if (window.HoloGlobe) return Promise.resolve();
+    return new Promise((resolve) => {
+      const timer = setTimeout(resolve, 8000);
+      window.addEventListener("hologlobe-ready", () => {
+        clearTimeout(timer);
+        resolve();
+      }, { once: true });
+    });
+  }
+
   async function init() {
     layoutShift();
     seedParticles();
+    await waitForGlobe();
     try {
       const [catalogRes, siteRes] = await Promise.all([
         fetch("data/albums.json", { cache: "no-store" }),
@@ -1070,9 +1096,24 @@
       showToast("Le catalogue n'a pas pu être chargé.");
       return;
     }
+    if (window.HoloGlobe) {
+      const started = await window.HoloGlobe.start(stack, {
+        reduceMotion,
+        label: currentAlbum() ? currentAlbum().title : "Globe holographique",
+        onActivate: () => openDetail(),
+        onFallback: () => renderStack(),
+      });
+      if (started) {
+        if (holoSpinRaf) cancelAnimationFrame(holoSpinRaf);
+        holoSpinRaf = 0;
+        window.HoloGlobe.preload(albums);
+        window.HoloGlobe.setPaused(document.hidden);
+      }
+    }
     renderStack();
     renderTracks();
     layoutOverlays();
+    if (window.HoloGlobe) window.HoloGlobe.resize();
     syncAlbumGlow(true);
     prepareAlbumGlows();
     if (!reduceMotion) raf = requestAnimationFrame(loop);
@@ -1138,7 +1179,10 @@
   window.addEventListener("pointermove", moveHoloDrag);
   window.addEventListener("pointerup", endHoloDrag);
   window.addEventListener("pointercancel", endHoloDrag);
-  window.addEventListener("resize", layoutShift);
+  window.addEventListener("resize", () => {
+    layoutShift();
+    if (window.HoloGlobe) window.HoloGlobe.resize();
+  });
   window.addEventListener("load", layoutShift);
   if (window.ResizeObserver) {
     const sceneResize = new ResizeObserver(() => layoutShift());
@@ -1147,6 +1191,7 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) cancelAnimationFrame(raf);
     else if (!reduceMotion) raf = requestAnimationFrame(loop);
+    if (window.HoloGlobe) window.HoloGlobe.setPaused(document.hidden || detailOpen || catalogOpen);
   });
 
   function clerkAllowed() {
@@ -1262,5 +1307,5 @@
   init();
   startClerk();
   startNeon();
-  if (!reduceMotion) holoSpinRaf = requestAnimationFrame(spinHolo);
+  if (!reduceMotion && !globeIsOn()) holoSpinRaf = requestAnimationFrame(spinHolo);
 })();

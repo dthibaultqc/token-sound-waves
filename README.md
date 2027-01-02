@@ -1,6 +1,6 @@
 # TOKEN SOUND WAVES — Record Company
 
-Site officiel du label de David Thibault. La page d'accueil est la scène de la boutique : on se tient au comptoir, devant la machine de l'an 2500. L'hologramme projette la pochette, et le panneau TRACK LIST lance la lecture des fichiers hébergés sur le site.
+Site officiel du label de David Thibault. La page d'accueil est la scène de la boutique : on se tient au comptoir, devant la machine de l'an 2500. L'hologramme projette un globe texturé de l'album, et le panneau TRACK LIST lance la lecture des fichiers hébergés sur le site. Si WebGL est indisponible, la pochette plate reste affichée.
 
 Les albums publiés sont **Don't Unplug Me**, puis **Cold Justice**.
 
@@ -68,7 +68,15 @@ Puis lance :
 node scripts/import-audio.mjs
 ```
 
-Le script crée l'album s'il n'existe pas, écrit la pochette et les `audio_url` dans `data/albums.json`, et encode les chemins. Pour un album déjà présent, il conserve l'ordre et les identifiants des pistes, met à jour les fichiers audio, et ajoute à la suite tout fichier nouveau. Les pistes sans fichier restent dans le catalogue.
+Le script crée l'album s'il n'existe pas, écrit la pochette et les `audio_url` dans `data/albums.json`, et encode les chemins. Pour un album déjà présent, il conserve l'ordre et les identifiants des pistes, met à jour les fichiers audio, et ajoute à la suite tout fichier nouveau. Les pistes sans fichier restent dans le catalogue. Il régénère ensuite `Songs/<Album>/globe.webp`, la texture du globe, avec `scripts/build-globe-textures.mjs`.
+
+Pour ne refaire que les textures :
+
+```bash
+node scripts/build-globe-textures.mjs
+```
+
+Le script lit `cover-untitled.jpg` s'il est dans le dossier de l'album. Sinon il part de `cover.jpg` et masque le titre déjà imprimé, puis réécrit le titre en Outfit Light, hébergée dans `assets/fonts/`. La régénération demande Playwright avec Chromium ; le site publié n'en a pas besoin.
 
 Pour ne traiter qu'un album :
 
