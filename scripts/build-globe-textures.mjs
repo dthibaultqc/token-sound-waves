@@ -486,11 +486,11 @@ function liftCoverForGlobe(canvas) {
   const mid = samples.length ? samples[Math.floor(samples.length * 0.55)] / 255 : 0.4;
   // Dark album art vanishes on the semi-transparent globe. Lift shadows
   // and midtones, and keep true blacks and bright faces intact.
-  const gamma = mid < 0.42 ? 0.66 : 0.84;
-  const gain = mid < 0.42 ? 1.24 : 1.06;
+  const gamma = mid < 0.42 ? 0.54 : 0.80;
+  const gain = mid < 0.42 ? 1.38 : 1.08;
   for (let i = 0; i < data.length; i += 4) {
     const lum = luma(data[i], data[i + 1], data[i + 2]);
-    if (lum < 14) continue;
+    if (lum < 8) continue;
     for (let c = 0; c < 3; c++) {
       const lifted = Math.pow(data[i + c] / 255, gamma) * gain * 255;
       data[i + c] = Math.min(255, Math.round(lifted));

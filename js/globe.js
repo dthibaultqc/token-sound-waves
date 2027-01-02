@@ -29,8 +29,9 @@ const backFragmentShader = `
   void main() {
     vec3 tex = mix(texture2D(uMap, vUv).rgb, texture2D(uMapNext, vUv).rgb, uMix);
     float lum = dot(tex, vec3(0.299, 0.587, 0.114));
+    vec3 lifted = pow(max(tex, vec3(0.0)), vec3(0.84)) * 1.12;
     vec3 cyan = vec3(0.47, 0.90, 1.0);
-    vec3 col = mix(tex * 0.7, tex * 0.45 + cyan * (0.24 + lum * 0.30), 0.55);
+    vec3 col = mix(lifted * 0.7, lifted * 0.45 + cyan * (0.24 + lum * 0.30), 0.55);
     float scan = 0.93 + 0.07 * sin(vLocalPos.y * 150.0 + uTime * 2.0);
     col *= scan;
     float bottomGlow = smoothstep(0.05, -1.0, vLocalPos.y);
@@ -59,10 +60,11 @@ const frontFragmentShader = `
 
     vec3 tex = mix(texture2D(uMap, vUv).rgb, texture2D(uMapNext, vUv).rgb, uMix);
     float lum = dot(tex, vec3(0.299, 0.587, 0.114));
-    vec3 boosted = pow(max(tex, vec3(0.0)), vec3(0.90)) * 1.18;
+    vec3 boosted = pow(max(tex, vec3(0.0)), vec3(0.82)) * 1.22;
     // Dark armour and night scenes stay readable through the glass.
-    float shadow = 1.0 - smoothstep(0.04, 0.46, lum);
-    boosted += tex * shadow * 0.72;
+    float shadow = 1.0 - smoothstep(0.03, 0.54, lum);
+    boosted += tex * shadow * 1.12;
+    boosted += vec3(0.03, 0.05, 0.07) * shadow * smoothstep(0.02, 0.18, lum);
 
     vec3 cyan = vec3(0.47, 0.90, 1.0);
     vec3 cyanHi = vec3(0.76, 0.97, 1.0);
@@ -81,7 +83,9 @@ const frontFragmentShader = `
     float scan = 0.945 + 0.055 * sin(vLocalPos.y * 170.0 - uTime * 2.5);
     col *= scan;
 
-    float baseAlpha = mix(0.58, 0.86, smoothstep(0.03, 0.62, lum));
+    // Empty globe stays glassy; cover art stays dense enough to read.
+    float art = smoothstep(0.03, 0.22, lum);
+    float baseAlpha = mix(0.54, 0.88, art);
     float alpha = clamp(baseAlpha + fresnel * 0.32 + tightRim * 0.20 + bottomLight * 0.08, 0.0, 0.95);
     gl_FragColor = vec4(col, alpha);
   }
@@ -342,6 +346,7 @@ async function start(host, options) {
       antialias: !mobileLayout(),
       alpha: true,
       premultipliedAlpha: false,
+      preserveDrawingBuffer: true,
       powerPreference: "low-power",
     });
   } catch {
