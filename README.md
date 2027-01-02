@@ -24,7 +24,7 @@ Le site est statique. Sur le compte Vercel de David :
 4. Laisse le répertoire de sortie sur la racine (`./`).
 5. Déploie.
 
-Vercel sert alors `index.html`, `data/`, `assets/`, `public/`, `css/` et `js/`. [`vercel.json`](vercel.json) expose `/audio/*` et met ces fichiers en cache longue durée. Chaque push sur `main` redéploie le site.
+Vercel sert alors `index.html`, `data/`, `assets/`, `audio/`, `covers/`, `css/` et `js/`. [`vercel.json`](vercel.json) met `/audio/*` en cache longue durée. Chaque push sur `main` redéploie le site.
 
 ## Catalogue
 
@@ -32,7 +32,7 @@ Les données affichées vivent dans [`data/albums.json`](data/albums.json). Ce f
 
 Le réglage [`data/site.json`](data/site.json) contient `"hide_without_audio": true`. Tant qu'il est actif, le site masque tout album sans aucune piste audio, et masque dans les albums visibles les pistes sans fichier. Rien n'est supprimé des données. Dès qu'une piste reçoit un fichier audio, elle réapparaît. Pour tout réafficher, passe `hide_without_audio` à `false`. Une piste sans fichier affiche alors « Bientôt disponible ».
 
-Les pochettes sont dans [`public/covers`](public/covers), en AVIF, WebP et JPEG.
+Les pochettes sont dans [`covers`](covers), en AVIF, WebP et JPEG.
 
 ## Ajouter des fichiers audio
 
@@ -42,7 +42,7 @@ Dépose les MP3 dans un dossier, puis lance :
 node scripts/import-audio.mjs --album "Don't Unplug Me" --dir ./mp3
 ```
 
-Le script lit chaque fichier. Si le tag comment contient `id=<uuid>` et que cet identifiant correspond à une piste de l'album, le fichier est copié dans `public/audio` et `audio_url` est rempli. Sinon, une piste manuelle est créée : le titre vient du nom du fichier. Les fichiers sont copiés sans réencodage.
+Le script lit chaque fichier. Si le tag comment contient `id=<uuid>` et que cet identifiant correspond à une piste de l'album, le fichier est copié dans `audio` et `audio_url` est rempli. Sinon, une piste manuelle est créée : le titre vient du nom du fichier. Les fichiers sont copiés sans réencodage.
 
 Pour créer un album :
 
@@ -50,7 +50,7 @@ Pour créer un album :
 node scripts/import-audio.mjs --album "Nouvel album" --dir ./mp3 --cover ./pochette.jpg --create
 ```
 
-La pochette est écrite dans `public/covers` en JPEG, WebP et AVIF. `ffmpeg` et Pillow doivent être disponibles.
+La pochette est écrite dans `covers` en JPEG, WebP et AVIF. `ffmpeg` et Pillow doivent être disponibles.
 
 ## Albums retirés
 
@@ -71,4 +71,4 @@ L'onglet Histoire reste masqué tant que `story` est vide.
 
 Musique et pochette : Token Sound Waves.  
 Décor : scène de la boutique, sans hologramme ni robot figé, agrandie en Lanczos (`assets/scene-decor-*`). Le commis marche parfois dans l'allée du fond (`assets/robot-marche.png`), derrière les bacs. Il est absent si `prefers-reduced-motion` est actif, et sur mobile.  
-Lecture : fichiers hébergés dans `public/audio`, joués par le lecteur holographique du site.
+Lecture : fichiers hébergés dans `audio`, joués par le lecteur holographique du site.

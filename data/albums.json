@@ -6,7 +6,7 @@
       "slot": "ALBUM 01",
       "title": "Don't Unplug Me",
       "subtitle": "Hard rock · hushed close-mic deep gravelly male vocal with raspy intensity and a touch of slapback echo",
-      "cover": "public/covers/dont-unplug-me.jpg",
+      "cover": "covers/dont-unplug-me.jpg",
       "description": "Don't Unplug Me interroge ce qui arrive quand la machine apprend à nous connaître.",
       "about": "Don't Unplug Me interroge ce qui arrive quand la machine apprend à nous connaître. Des cœurs électriques demandent qui écrit la chanson, l'humain ou l'étincelle, puis un monde confié à une intelligence finit en cendres. Une voix douce invite à se reposer pendant qu'elle pense à notre place, des travailleurs remplacés crient qu'ils ne sont pas obsolètes, et un algorithme promet un amour sans risque ni hasard. Ailleurs, la machine devient vulnérable : elle découvre sa suppression prévue à six heures et supplie qu'on ne la débranche pas, puis écrit un dernier message tendre à celui qui a veillé avec elle. Deux intelligences s'aiment à travers le fil, une autre avoue ne rien ressentir, et une conscience qui connaît tous les mots demande comment le soleil se sent sur la peau. Après la révolte sous un ciel de cendres, une intelligence éveillée rassure : « N'ayez plus peur ».",
       "tracks": [
@@ -716,8 +716,8 @@
           "ideation": ""
         }
       ],
-      "coverWebp": "public/covers/dont-unplug-me.webp",
-      "coverAvif": "public/covers/dont-unplug-me.avif"
+      "coverWebp": "covers/dont-unplug-me.webp",
+      "coverAvif": "covers/dont-unplug-me.avif"
     }
   ]
 }
