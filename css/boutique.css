@@ -277,8 +277,14 @@ img { max-width: 100%; display: block; }
   object-fit: cover;
   object-position: center center;
 }
+.cassette-flash img {
+  filter: brightness(1);
+}
 .cassette-flash.is-flash {
   animation: cassetteFlash 340ms ease-in-out;
+}
+.cassette-flash.is-flash img {
+  animation: cassetteFlashBright 340ms ease-in-out;
 }
 
 .hotspot {
@@ -1054,9 +1060,14 @@ body.is-dimmed .viewport {
   to { transform: translateX(130%); }
 }
 @keyframes cassetteFlash {
-  0% { opacity: 0; filter: brightness(1); }
-  38% { opacity: 1; filter: brightness(1.85); }
-  100% { opacity: 0; filter: brightness(1); }
+  0% { opacity: 0; }
+  38% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes cassetteFlashBright {
+  0% { filter: brightness(1); }
+  38% { filter: brightness(1.85); }
+  100% { filter: brightness(1); }
 }
 @keyframes stackEnd {
   0%, 100% { transform: translateY(0); }
@@ -1191,7 +1202,9 @@ body.is-dimmed .viewport {
     transition: none !important;
   }
   .clerk-stage, .lamp-dust, .neon-wash { opacity: 0.7; }
-  .cassette-flash.is-flash { animation: none; opacity: 0; }
+  .cassette-flash.is-flash,
+  .cassette-flash.is-flash img { animation: none; }
+  .cassette-flash.is-flash { opacity: 0; }
   .sign-uv-wash, .sign-uv-pulse { animation: none; opacity: 0.88; }
   .clerk-stage { display: none; }
   body.is-dimmed .lamp-dust,
