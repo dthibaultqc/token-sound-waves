@@ -393,6 +393,20 @@ body.is-projecting .holo-halo {
   pointer-events: none;
   overflow: visible;
 }
+.holo-globe {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--cover-size, 280px);
+  height: var(--cover-size, 280px);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  display: block;
+}
+.holo-globe.is-dragging { cursor: grabbing; }
+.holo-stack.is-globe .holo-card { display: none; }
 
 .holo-card {
   position: absolute;

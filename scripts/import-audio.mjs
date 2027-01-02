@@ -247,6 +247,12 @@ async function main() {
   if (!selected.length) throw new Error(only ? "Dossier introuvable : Songs/" + only : "Aucun dossier dans Songs/.");
   for (const folder of selected) await syncAlbum(catalog, folder);
   await writeFile(CATALOG_PATH, JSON.stringify(catalog, null, 2) + "\n");
+  const textureArgs = ["scripts/build-globe-textures.mjs"];
+  if (only) textureArgs.push("--album", only);
+  const textures = spawnSync(process.execPath, textureArgs, { cwd: ROOT, stdio: "inherit" });
+  if (textures.status !== 0) {
+    console.warn("Textures du globe non régénérées. Lance : node scripts/build-globe-textures.mjs");
+  }
 }
 
 main().catch((error) => {
