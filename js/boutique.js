@@ -410,15 +410,12 @@
           '<div class="holo-case" id="holoCase">' +
           '<div class="holo-face holo-front">' +
           '<button class="cover-hit" type="button" aria-label="' + escapeHtml(album.title) + '">' +
-          coverPicture(album, "") +
-          '<span class="scan" aria-hidden="true"></span>' +
-          '<span class="card-caption"><strong>' + escapeHtml(album.title) + "</strong><span>" +
-          album.tracks.length + " PISTES · " + audioCount(album) + "/" + album.tracks.length + " audio</span></span></button>" +
+          coverPicture(album, album.title) +
+          '<span class="scan" aria-hidden="true"></span></button>' +
           '<span class="holo-spec" aria-hidden="true"></span></div>' +
           '<div class="holo-face holo-back" aria-hidden="true">' +
           coverPicture(album, "") +
-          "<strong>" + escapeHtml(album.title) + "</strong><span>" +
-          album.tracks.length + " PISTES</span></div>" +
+          "</div>" +
           '<i class="holo-edge holo-edge-left" aria-hidden="true"></i>' +
           '<i class="holo-edge holo-edge-right" aria-hidden="true"></i>' +
           '<i class="holo-edge holo-edge-top" aria-hidden="true"></i>' +
@@ -428,10 +425,8 @@
         card.style.transform = "translate(-50%, -50%) translateY(" + y + "%) translateZ(" + z + "px) rotateX(" + rot + "deg) scale(" + scale + ")";
         card.innerHTML =
           '<button class="cover-hit" type="button" aria-label="' + escapeHtml(album.title) + '">' +
-          coverPicture(album, "") +
-          '<span class="scan" aria-hidden="true"></span>' +
-          '<span class="card-caption"><strong>' + escapeHtml(album.title) + "</strong><span>" +
-          album.tracks.length + " PISTES · " + audioCount(album) + "/" + album.tracks.length + " audio</span></span></button>";
+          coverPicture(album, album.title) +
+          '<span class="scan" aria-hidden="true"></span></button>';
       }
       card.querySelector("button").addEventListener("click", () => {
         if (holoDragged) {
@@ -890,12 +885,25 @@
     raf = requestAnimationFrame(loop);
   }
 
+  function keepMachineControlsVisible() {
+    const play = document.getElementById("btnPlay");
+    const next = document.getElementById("btnNext");
+    if (!play || !next) return;
+    const margin = 10;
+    const right = Math.max(play.getBoundingClientRect().right, next.getBoundingClientRect().right);
+    const overflow = right - (window.innerWidth - margin);
+    if (overflow > 0) {
+      scene.style.setProperty("--shift-x", "calc(-2% - " + overflow.toFixed(2) + "px)");
+    }
+  }
+
   function layoutShift() {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     if (vw / vh < 0.85) {
       scene.style.setProperty("--shift-x", "-2%");
-      scene.style.setProperty("--shift-y", "-16%");
+      scene.style.setProperty("--shift-y", "0%");
+      keepMachineControlsVisible();
     } else {
       const sceneW = Math.max(vw, vh * 16 / 9);
       const margin = Math.max(16, Math.round(Math.min(vw, vh) * 0.018));
