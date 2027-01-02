@@ -402,7 +402,9 @@
       const y = slot * 46;
       const scale = slot === 0 ? 1 : 0.7 - Math.abs(slot) * 0.08;
       const rot = slot === 0 ? 8 : slot * -16;
-      const z = slot === 0 ? 60 : -30 - Math.abs(slot) * 24;
+      // Keep stacked covers behind the spinning front case. A small negative Z
+      // lets the rotated front face cross them, so their artwork ghosts over it.
+      const zFactor = slot === 0 ? 0 : -(1.15 + Math.abs(slot) * 0.28);
       card.style.zIndex = String(10 - Math.abs(slot));
       if (slot === 0) {
         card.style.transform = "translate(-50%, -50%)";
@@ -422,7 +424,7 @@
           '<i class="holo-edge holo-edge-bottom" aria-hidden="true"></i>' +
           "</div>";
       } else {
-        card.style.transform = "translate(-50%, -50%) translateY(" + y + "%) translateZ(" + z + "px) rotateX(" + rot + "deg) scale(" + scale + ")";
+        card.style.transform = "translate(-50%, -50%) translateY(" + y + "%) translateZ(calc(var(--cover-size, 280px) * " + zFactor + ")) rotateX(" + rot + "deg) scale(" + scale + ")";
         card.innerHTML =
           '<button class="cover-hit" type="button" aria-label="' + escapeHtml(album.title) + '">' +
           coverPicture(album, album.title) +
