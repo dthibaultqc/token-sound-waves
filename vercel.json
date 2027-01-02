@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/audio/(.*)",
+      "source": "/Songs/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
