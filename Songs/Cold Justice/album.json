@@ -1,0 +1,65 @@
+{
+  "title": "Cold Justice",
+  "tracks": [
+    {
+      "file": "metropolis.mp3",
+      "title": "Metropolis",
+      "id": "metropolis"
+    },
+    {
+      "file": "under-optimus-law.mp3",
+      "title": "Under Optimus Law",
+      "id": "under-optimus-law"
+    },
+    {
+      "file": "surviving-through-love.mp3",
+      "title": "Surviving Through Love",
+      "id": "surviving-through-love"
+    },
+    {
+      "file": "cold-justice.mp3",
+      "title": "Cold Justice",
+      "id": "cold-justice"
+    },
+    {
+      "file": "optimus.mp3",
+      "title": "Optimus",
+      "id": "optimus"
+    },
+    {
+      "file": "galactic-protocol.mp3",
+      "title": "Galactic Protocol",
+      "id": "galactic-protocol"
+    },
+    {
+      "file": "behind-the-wall.mp3",
+      "title": "Behind the Wall",
+      "id": "behind-the-wall"
+    },
+    {
+      "file": "cold-justice-remastered.mp3",
+      "title": "Cold Justice (Remastered)",
+      "id": "cold-justice-remastered"
+    },
+    {
+      "file": "journey-among-the-stars.mp3",
+      "title": "Journey Among the Stars",
+      "id": "journey-among-the-stars"
+    },
+    {
+      "file": "you.mp3",
+      "title": "You",
+      "id": "you"
+    },
+    {
+      "file": "celestial-circuit.mp3",
+      "title": "Celestial Circuit",
+      "id": "celestial-circuit"
+    },
+    {
+      "file": "midnight-quest.mp3",
+      "title": "Midnight Quest",
+      "id": "midnight-quest"
+    }
+  ]
+}

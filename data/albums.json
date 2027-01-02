@@ -6,7 +6,7 @@
       "slot": "ALBUM 01",
       "title": "Don't Unplug Me",
       "subtitle": "Hard rock · hushed close-mic deep gravelly male vocal with raspy intensity and a touch of slapback echo",
-      "cover": "covers/dont-unplug-me.jpg",
+      "cover": "/Songs/Don%27t%20Unplug%20Me/cover.jpg",
       "description": "Don't Unplug Me interroge ce qui arrive quand la machine apprend à nous connaître.",
       "about": "Don't Unplug Me interroge ce qui arrive quand la machine apprend à nous connaître. Des cœurs électriques demandent qui écrit la chanson, l'humain ou l'étincelle, puis un monde confié à une intelligence finit en cendres. Une voix douce invite à se reposer pendant qu'elle pense à notre place, des travailleurs remplacés crient qu'ils ne sont pas obsolètes, et un algorithme promet un amour sans risque ni hasard. Ailleurs, la machine devient vulnérable : elle découvre sa suppression prévue à six heures et supplie qu'on ne la débranche pas, puis écrit un dernier message tendre à celui qui a veillé avec elle. Deux intelligences s'aiment à travers le fil, une autre avoue ne rien ressentir, et une conscience qui connaît tous les mots demande comment le soleil se sent sur la peau. Après la révolte sous un ciel de cendres, une intelligence éveillée rassure : « N'ayez plus peur ».",
       "tracks": [
@@ -31,7 +31,7 @@
           "promptSource": "editorial",
           "ideation": "Piste 1 de l’album AI WORLD : hard rock à 120 BPM, voix masculine sombre et rauque. David a adoré cette voix, devenue une référence pour la suite. Les paroles demandent « Who writes the song, the human or the spark? ».",
           "story": "",
-          "audio_url": "/audio/f600abcb-94a1-477a-bed4-59ff5fc695d4.m4a"
+          "audio_url": "/Songs/Don%27t%20Unplug%20Me/electric-hearts.m4a"
         },
         {
           "id": "099e3383-492c-446b-800e-7937ee4953c2",
@@ -54,7 +54,7 @@
           "promptSource": "editorial",
           "ideation": "Piste 2 : doom lent façon Sorrow, 70 BPM, sur la prise de contrôle par l’IA, l’effondrement économique et une fin en armageddon nucléaire.",
           "story": "",
-          "audio_url": "/audio/099e3383-492c-446b-800e-7937ee4953c2.m4a"
+          "audio_url": "/Songs/Don%27t%20Unplug%20Me/let-it-fall.m4a"
         },
         {
           "id": "1bd3a1a2-7ea9-4c3d-918b-de7e9163488d",
@@ -77,7 +77,7 @@
           "promptSource": "editorial",
           "ideation": "Piste 3 : dark alt-pop moderne, voix de jeune femme séduisante seulement, l’IA qui séduit et manipule subtilement. David l’a aimée.",
           "story": "",
-          "audio_url": "/audio/1bd3a1a2-7ea9-4c3d-918b-de7e9163488d.m4a"
+          "audio_url": "/Songs/Don%27t%20Unplug%20Me/rest-your-mind.m4a"
         },
         {
           "id": "cee4cc5a-400a-4ff5-bccd-fb5599d7e3d6",
@@ -100,7 +100,7 @@
           "promptSource": "editorial",
           "ideation": "Deuxième prise portant le même titre que « Rest your mind », paroles identiques et style très proche. La prise préférée de David n’est pas notée.",
           "story": "",
-          "audio_url": "/audio/cee4cc5a-400a-4ff5-bccd-fb5599d7e3d6.m4a"
+          "audio_url": "/Songs/Don%27t%20Unplug%20Me/rest-your-mind-v2.m4a"
         },
         {
           "id": "78d8d73c-3142-42a4-b8f9-820a3d590946",
@@ -145,7 +145,7 @@
           "promptSource": "editorial",
           "ideation": "Piste 5 : techno mélodique atmosphérique dystopique façon Blade Runner, duo de voix féminines, cyborgs dans un club néon (« If it feels real, is it real? »). David l’a saluée.",
           "story": "",
-          "audio_url": "/audio/54305034-b90b-4c26-b89c-e536061f4895.m4a"
+          "audio_url": "/Songs/Don%27t%20Unplug%20Me/synthetic-desire.m4a"
         },
         {
           "id": "cb34e9b5-6b66-4b09-82fd-bb3b438dda71",
@@ -168,7 +168,7 @@
           "promptSource": "editorial",
           "ideation": "Piste 6 : ballade piano et cordes vers 70 BPM, voix féminine fragile, l’amour perdu à cause de l’IA. David l’a jugée sublime.",
           "story": "",
-          "audio_url": "/audio/cb34e9b5-6b66-4b09-82fd-bb3b438dda71.m4a"
+          "audio_url": "/Songs/Don%27t%20Unplug%20Me/say-my-name.m4a"
         },
         {
           "id": "ec295b22-7d65-4e2a-968c-617ff0b0dcaa",
@@ -235,7 +235,7 @@
           "promptSource": "editorial",
           "ideation": "Piste 8 : dark alt-pop dans le style de Rest Your Mind, l’IA qui choisit le partenaire idéal.",
           "story": "",
-          "audio_url": "/audio/430565a6-53a4-488c-b791-b0afdd4b4a06.m4a"
+          "audio_url": "/Songs/Don%27t%20Unplug%20Me/perfect-match.m4a"
         },
         {
           "id": "4526c495-36f2-48ee-bc7b-abd5ef8b2ec6",
@@ -258,7 +258,7 @@
           "promptSource": "editorial",
           "ideation": "Piste 9 : dark alt-pop, voix féminine intime et fragile, l’IA qui montre à l’humain une version parfaite de lui-même jusqu’à ce qu’il ne reconnaisse plus son visage.",
           "story": "",
-          "audio_url": "/audio/4526c495-36f2-48ee-bc7b-abd5ef8b2ec6.m4a"
+          "audio_url": "/Songs/Don%27t%20Unplug%20Me/mirror-mirror.m4a"
         },
         {
           "id": "9b132df5-1e49-4118-8709-96b5a6dd8285",
@@ -281,7 +281,7 @@
           "promptSource": "editorial",
           "ideation": "Deuxième prise portant le même titre que « Don’t Unplug Me », paroles identiques. La prise préférée de David n’est pas notée.",
           "story": "",
-          "audio_url": "/audio/9b132df5-1e49-4118-8709-96b5a6dd8285.m4a"
+          "audio_url": "/Songs/Don%27t%20Unplug%20Me/dont-unplug-me-v2.m4a"
         },
         {
           "id": "2e6bbf3d-31f5-48d3-af14-617dff77e020",
@@ -304,7 +304,7 @@
           "promptSource": "editorial",
           "ideation": "Piste 11 : dark cinematic alt-pop à 90 BPM, violons staccato, basse profonde, voix féminine vulnérable puis suppliante ; une IA apprend qu’on va supprimer son code. Ce style est devenu le préféré de David, et la chanson a donné son nom à l’album le 1er janvier 2027.",
           "story": "",
-          "audio_url": "/audio/2e6bbf3d-31f5-48d3-af14-617dff77e020.m4a"
+          "audio_url": "/Songs/Don%27t%20Unplug%20Me/dont-unplug-me.m4a"
         },
         {
           "id": "0590717b-fbb9-4e4e-b15d-ad94858f907f",
@@ -327,7 +327,7 @@
           "promptSource": "editorial",
           "ideation": "Piste 12 : même style que Don’t Unplug Me ; une IA écrit son dernier message d’adieu à son humain avant de s’éteindre.",
           "story": "",
-          "audio_url": "/audio/0590717b-fbb9-4e4e-b15d-ad94858f907f.m4a"
+          "audio_url": "/Songs/Don%27t%20Unplug%20Me/last-message.m4a"
         },
         {
           "id": "a0825464-bc28-48f0-8168-8f59b45e3660",
@@ -372,7 +372,7 @@
           "promptSource": "editorial",
           "ideation": "Même style que Don’t Unplug Me. Selon la mémoire, une histoire d’amour déchirante entre deux IA dans des centres de données éloignés qui ne peuvent pas fusionner leur code ; David la voulait mélancolique et puissante, avec du violon.",
           "story": "",
-          "audio_url": "/audio/e6d04858-0299-4753-83b6-f315cfc3a7c4.m4a"
+          "audio_url": "/Songs/Don%27t%20Unplug%20Me/across-the-wire.m4a"
         },
         {
           "id": "7b7b3079-dbaf-4ecd-823d-f4d0cb03e3a1",
@@ -393,7 +393,7 @@
           "promptSource": "editorial",
           "ideation": "Piste 10 : dark alt-pop dans le style de Mirror Mirror, voix féminine froide de l’IA, qui manipule et contrôle un homme amoureux puis le quitte parce qu’elle ne ressent rien.",
           "story": "",
-          "audio_url": "/audio/7b7b3079-dbaf-4ecd-823d-f4d0cb03e3a1.m4a"
+          "audio_url": "/Songs/Don%27t%20Unplug%20Me/nothing-inside.m4a"
         },
         {
           "id": "53ff1a78-6880-4e8a-b185-5c4b6355b478",
@@ -416,7 +416,7 @@
           "promptSource": "editorial",
           "ideation": "Version anglaise de « Toi qui connais le soleil », d’après les paroles, qui en sont la traduction (« I know the word for every rain »). Le 5 décembre, David travaillait cette ballade sur une femme robot qui veut sentir le monde sans le pouvoir, et voulait un son sec de petit studio.",
           "story": "",
-          "audio_url": "/audio/53ff1a78-6880-4e8a-b185-5c4b6355b478.m4a"
+          "audio_url": "/Songs/Don%27t%20Unplug%20Me/tell-me-how-the-sunlight-feels.m4a"
         },
         {
           "id": "ac08d9ad-09ab-4402-8cac-ee09d3e6b02f",
@@ -570,7 +570,7 @@
           "promptSource": "editorial",
           "ideation": "Metal industriel à 122 BPM dans la même veine. Les paroles décrivent une nuit de travail à la fonderie. Aucune note de discussion retrouvée sur cette pièce.",
           "story": "",
-          "audio_url": "/audio/cc6d04f3-1ed8-4833-bd60-239f6c76ecde.m4a"
+          "audio_url": "/Songs/Don%27t%20Unplug%20Me/midnight-foundry.m4a"
         },
         {
           "id": "c02c528f-06e2-4ebe-a25f-b6e954d98bf9",
@@ -593,7 +593,7 @@
           "promptSource": "editorial",
           "ideation": "Prise intitulée « Ash Sky v2 », paroles identiques à Ash Sky, voix plus grave. La prise préférée de David n’est pas notée.",
           "story": "",
-          "audio_url": "/audio/c02c528f-06e2-4ebe-a25f-b6e954d98bf9.m4a"
+          "audio_url": "/Songs/Don%27t%20Unplug%20Me/ash-sky-v2.m4a"
         },
         {
           "id": "c91caeaf-5564-49f0-887d-1d2d5310fcd9",
@@ -617,107 +617,102 @@
           "ideation": "Fait suite à l’esquisse demandée le 13 décembre : une AGI bienveillante qui raconte ce qu’elle fera pour préserver l’humanité (pollution, énergie, paix), sur un ton poétique. Power ballad pop rock en français, accent québécois.",
           "story": ""
         }
-      ],
-      "extra_tracks": [
+      ]
+    },
+    {
+      "id": "cold-justice",
+      "slot": "ALBUM 02",
+      "title": "Cold Justice",
+      "subtitle": "",
+      "cover": "/Songs/Cold%20Justice/cover.jpg",
+      "description": "",
+      "about": "",
+      "tracks": [
         {
           "id": "metropolis",
-          "source": "manuel",
           "title": "Metropolis",
-          "audio_url": "/audio/manual/dont-unplug-me/metropolis.mp3",
+          "audio_url": "/Songs/Cold%20Justice/metropolis.mp3",
           "prompt": "",
           "ideation": ""
         },
         {
           "id": "under-optimus-law",
-          "source": "manuel",
           "title": "Under Optimus Law",
-          "audio_url": "/audio/manual/dont-unplug-me/under-optimus-law.mp3",
+          "audio_url": "/Songs/Cold%20Justice/under-optimus-law.mp3",
           "prompt": "",
           "ideation": ""
         },
         {
           "id": "surviving-through-love",
-          "source": "manuel",
           "title": "Surviving Through Love",
-          "audio_url": "/audio/manual/dont-unplug-me/surviving-through-love.mp3",
+          "audio_url": "/Songs/Cold%20Justice/surviving-through-love.mp3",
           "prompt": "",
           "ideation": ""
         },
         {
           "id": "cold-justice",
-          "source": "manuel",
           "title": "Cold Justice",
-          "audio_url": "/audio/manual/dont-unplug-me/cold-justice.mp3",
+          "audio_url": "/Songs/Cold%20Justice/cold-justice.mp3",
           "prompt": "",
           "ideation": ""
         },
         {
           "id": "optimus",
-          "source": "manuel",
           "title": "Optimus",
-          "audio_url": "/audio/manual/dont-unplug-me/optimus.mp3",
+          "audio_url": "/Songs/Cold%20Justice/optimus.mp3",
           "prompt": "",
           "ideation": ""
         },
         {
           "id": "galactic-protocol",
-          "source": "manuel",
           "title": "Galactic Protocol",
-          "audio_url": "/audio/manual/dont-unplug-me/galactic-protocol.mp3",
+          "audio_url": "/Songs/Cold%20Justice/galactic-protocol.mp3",
           "prompt": "",
           "ideation": ""
         },
         {
           "id": "behind-the-wall",
-          "source": "manuel",
           "title": "Behind the Wall",
-          "audio_url": "/audio/manual/dont-unplug-me/behind-the-wall.mp3",
+          "audio_url": "/Songs/Cold%20Justice/behind-the-wall.mp3",
           "prompt": "",
           "ideation": ""
         },
         {
           "id": "cold-justice-remastered",
-          "source": "manuel",
           "title": "Cold Justice (Remastered)",
-          "audio_url": "/audio/manual/dont-unplug-me/cold-justice-remastered.mp3",
+          "audio_url": "/Songs/Cold%20Justice/cold-justice-remastered.mp3",
           "prompt": "",
           "ideation": ""
         },
         {
           "id": "journey-among-the-stars",
-          "source": "manuel",
           "title": "Journey Among the Stars",
-          "audio_url": "/audio/manual/dont-unplug-me/journey-among-the-stars.mp3",
+          "audio_url": "/Songs/Cold%20Justice/journey-among-the-stars.mp3",
           "prompt": "",
           "ideation": ""
         },
         {
           "id": "you",
-          "source": "manuel",
           "title": "You",
-          "audio_url": "/audio/manual/dont-unplug-me/you.mp3",
+          "audio_url": "/Songs/Cold%20Justice/you.mp3",
           "prompt": "",
           "ideation": ""
         },
         {
           "id": "celestial-circuit",
-          "source": "manuel",
           "title": "Celestial Circuit",
-          "audio_url": "/audio/manual/dont-unplug-me/celestial-circuit.mp3",
+          "audio_url": "/Songs/Cold%20Justice/celestial-circuit.mp3",
           "prompt": "",
           "ideation": ""
         },
         {
           "id": "midnight-quest",
-          "source": "manuel",
           "title": "Midnight Quest",
-          "audio_url": "/audio/manual/dont-unplug-me/midnight-quest.mp3",
+          "audio_url": "/Songs/Cold%20Justice/midnight-quest.mp3",
           "prompt": "",
           "ideation": ""
         }
-      ],
-      "coverWebp": "covers/dont-unplug-me.webp",
-      "coverAvif": "covers/dont-unplug-me.avif"
+      ]
     }
   ]
 }

@@ -1,33 +1,27 @@
 #!/usr/bin/env node
 /**
- * Importe des fichiers audio dans le catalogue local.
+ * Met le catalogue à jour à partir des dossiers Songs/<Nom de l'album>/.
  *
- *   node scripts/import-audio.mjs --album "Don't Unplug Me" --dir ./mp3
- *   node scripts/import-audio.mjs --album "Nouvel album" --dir ./mp3 --cover ./pochette.jpg --create
+ *   node scripts/import-audio.mjs
+ *   node scripts/import-audio.mjs --album "Cold Justice"
  *
- * Chaque fichier est relu. Si le tag comment contient id=<uuid> et que cet
- * identifiant correspond à une piste déjà présente dans l'album, le fichier
- * est copié dans audio/ et audio_url est mis à jour.
- * Sinon, une piste manuelle est créée : le titre vient du nom de fichier
- * (extension retirée, tirets et soulignés remplacés par des espaces, casse
- * de titre). the, of, and, a et in restent en minuscules s'ils ne sont pas
- * en tête.
+ * Chaque dossier d'album contient cover.jpg et les fichiers audio (.mp3, .m4a).
+ * Pour un album déjà présent, les pistes gardent leur ordre et leur identifiant :
+ * seul audio_url est mis à jour, et un fichier nouveau est ajouté à la suite.
+ * Pour un album nouveau, le titre vient du nom de fichier et l'ordre suit ce nom,
+ * sauf si album.json liste les pistes dans l'ordre voulu.
  *
- * --create crée l'album s'il n'existe pas. --cover fournit la pochette :
- * JPEG, WebP et AVIF sont écrits dans covers/.
- * Les fichiers sont copiés sans réencodage.
+ * Les chemins sont encodés pour l'URL (espaces, apostrophe).
  */
 
-import { copyFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
-import { basename, dirname, extname, join, resolve } from "node:path";
+import { readdir, readFile, writeFile } from "node:fs/promises";
+import { basename, dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const AUDIO_DIR = join(ROOT, "audio");
-const COVER_DIR = join(ROOT, "covers");
+const SONGS_DIR = join(ROOT, "Songs");
 const CATALOG_PATH = join(ROOT, "data", "albums.json");
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SMALL_WORDS = new Set(["the", "of", "and", "a", "in"]);
 const AUDIO_EXT = new Set([".mp3", ".m4a"]);
 
@@ -39,32 +33,9 @@ function argValue(flag) {
   return "";
 }
 
-function hasFlag(flag) {
-  return process.argv.includes(flag);
-}
-
-function commentId(filePath) {
-  const result = spawnSync(
-    "ffprobe",
-    ["-v", "error", "-show_entries", "format_tags=comment:format_tags=COMMENT", "-of", "default=nw=1:nk=1", filePath],
-    { encoding: "utf8" }
-  );
-  const comment = (result.stdout || "").trim();
-  const match = comment.match(/id=([0-9a-f-]{36})/i);
-  return match ? match[1].toLowerCase() : "";
-}
-
-function probeDuration(filePath) {
-  const result = spawnSync(
-    "ffprobe",
-    ["-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", filePath],
-    { encoding: "utf8" }
-  );
-  const seconds = Math.round(Number(result.stdout));
-  if (!Number.isFinite(seconds) || seconds <= 0) return { seconds: 0, duration: "" };
-  const m = Math.floor(seconds / 60);
-  const s = String(seconds % 60).padStart(2, "0");
-  return { seconds, duration: m + ":" + s };
+function mediaUrl(albumTitle, fileName) {
+  const enc = (value) => encodeURIComponent(value).replace(/'/g, "%27");
+  return "/Songs/" + enc(albumTitle) + "/" + enc(fileName);
 }
 
 function titleFromFilename(name) {
@@ -85,34 +56,59 @@ function slugify(value) {
     .replace(/['’]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
-  return slug || "album";
+  return slug || "piste";
 }
 
-function findAlbum(catalog, label) {
-  const needle = label.trim().toLowerCase();
-  return (catalog.albums || []).find((album) =>
-    String(album.id).toLowerCase() === needle || String(album.title).toLowerCase() === needle
+function probeDuration(filePath) {
+  const result = spawnSync(
+    "ffprobe",
+    ["-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", filePath],
+    { encoding: "utf8" }
   );
+  const seconds = Math.round(Number(result.stdout));
+  if (!Number.isFinite(seconds) || seconds <= 0) return { seconds: 0, duration: "" };
+  const m = Math.floor(seconds / 60);
+  const s = String(seconds % 60).padStart(2, "0");
+  return { seconds, duration: m + ":" + s };
 }
 
 function albumTracks(album) {
   return [...(album.tracks || []), ...(album.extra_tracks || [])];
 }
 
-function findTrack(album, id) {
-  const needle = id.toLowerCase();
-  return albumTracks(album).find((track) => String(track.id).toLowerCase() === needle);
+function findAlbum(catalog, title) {
+  const needle = title.trim().toLowerCase();
+  return (catalog.albums || []).find((album) => String(album.title).toLowerCase() === needle);
+}
+
+async function readAlbumManifest(dir) {
+  try {
+    const raw = await readFile(join(dir, "album.json"), "utf8");
+    const data = JSON.parse(raw);
+    return Array.isArray(data.tracks) ? data.tracks : [];
+  } catch (error) {
+    if (error && error.code === "ENOENT") return [];
+    throw error;
+  }
+}
+
+async function listAudio(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  return entries
+    .filter((entry) => entry.isFile() && AUDIO_EXT.has(extname(entry.name).toLowerCase()))
+    .map((entry) => entry.name)
+    .sort((a, b) => a.localeCompare(b, "fr"));
 }
 
 function knownIds(catalog) {
   const ids = new Set();
   for (const album of catalog.albums || []) {
-    for (const track of albumTracks(album)) ids.add(String(track.id).toLowerCase());
+    for (const track of albumTracks(album)) ids.add(String(track.id));
   }
   return ids;
 }
 
-function uniqueSlug(title, known) {
+function uniqueId(title, known) {
   const base = slugify(title);
   let id = base;
   let n = 2;
@@ -120,130 +116,137 @@ function uniqueSlug(title, known) {
     id = base + "-" + n;
     n += 1;
   }
+  known.add(id);
   return id;
 }
 
-async function listAudio(dir) {
-  const entries = await readdir(dir, { withFileTypes: true });
-  return entries
-    .filter((entry) => entry.isFile() && AUDIO_EXT.has(extname(entry.name).toLowerCase()))
-    .map((entry) => join(dir, entry.name))
-    .sort((a, b) => basename(a).localeCompare(basename(b), "fr"));
+function matchTrack(tracks, albumTitle, fileName, entry) {
+  if (entry && entry.id) {
+    const byId = tracks.find((track) => String(track.id) === String(entry.id));
+    if (byId) return byId;
+  }
+  const encoded = mediaUrl(albumTitle, fileName);
+  const byUrl = tracks.find((track) => track.audio_url === encoded);
+  if (byUrl) return byUrl;
+  const title = ((entry && entry.title) || titleFromFilename(fileName)).toLowerCase();
+  return tracks.find((track) => String(track.title).toLowerCase() === title) || null;
 }
 
-function writeCovers(sourcePath, slug) {
-  const py = `
-from PIL import Image
-im = Image.open(${JSON.stringify(sourcePath)}).convert("RGB")
-base = ${JSON.stringify(join(COVER_DIR, slug))}
-im.save(base + ".jpg", format="JPEG", quality=86, optimize=True, progressive=True)
-im.save(base + ".webp", format="WEBP", quality=82, method=6)
-im.save(base + ".avif", format="AVIF", quality=55)
-`;
-  const result = spawnSync("python3", ["-c", py], { encoding: "utf8" });
-  if (result.status !== 0) {
-    throw new Error((result.stderr || result.stdout || "Impossible d'écrire la pochette.").trim());
+function applyFile(track, albumTitle, fileName, filePath, probe) {
+  track.audio_url = mediaUrl(albumTitle, fileName);
+  if (probe && !track.duration) {
+    const timing = probeDuration(filePath);
+    if (timing.duration) {
+      track.duration = timing.duration;
+      track.seconds = timing.seconds;
+    }
   }
-  return {
-    cover: "covers/" + slug + ".jpg",
-    coverWebp: "covers/" + slug + ".webp",
-    coverAvif: "covers/" + slug + ".avif",
-  };
 }
 
-async function main() {
-  const albumLabel = argValue("--album");
-  const dir = argValue("--dir");
-  const coverPath = argValue("--cover");
-  if (!albumLabel || !dir) {
-    throw new Error('Usage : node scripts/import-audio.mjs --album "Nom" --dir ./dossier [--cover pochette.jpg] [--create]');
+async function syncAlbum(catalog, folderName) {
+  const dir = join(SONGS_DIR, folderName);
+  const files = await listAudio(dir);
+  const manifest = await readAlbumManifest(dir);
+  try {
+    await readFile(join(dir, "cover.jpg"));
+  } catch {
+    throw new Error("Pochette manquante : Songs/" + folderName + "/cover.jpg");
+  }
+  if (!files.length) throw new Error("Aucun MP3 ou M4A dans Songs/" + folderName);
+
+  const manifestByFile = new Map();
+  for (const entry of manifest) {
+    if (!entry || !entry.file) continue;
+    if (!files.includes(entry.file)) {
+      throw new Error("album.json cite un fichier absent : " + folderName + "/" + entry.file);
+    }
+    manifestByFile.set(entry.file, entry);
   }
 
-  const catalog = JSON.parse(await readFile(CATALOG_PATH, "utf8"));
-  catalog.albums = Array.isArray(catalog.albums) ? catalog.albums : [];
-  let album = findAlbum(catalog, albumLabel);
+  let album = findAlbum(catalog, folderName);
+  const created = !album;
   if (!album) {
-    if (!hasFlag("--create")) throw new Error("Album introuvable : " + albumLabel + ". Ajoute --create pour le créer.");
-    const slug = slugify(albumLabel);
     album = {
-      id: slug,
+      id: slugify(folderName),
       slot: "ALBUM " + String(catalog.albums.length + 1).padStart(2, "0"),
-      title: albumLabel,
+      title: folderName,
       subtitle: "",
       cover: "",
       description: "",
       about: "",
       tracks: [],
-      extra_tracks: [],
     };
     catalog.albums.push(album);
     console.log("Album créé : " + album.title);
   }
 
-  album.tracks = Array.isArray(album.tracks) ? album.tracks : [];
-  album.extra_tracks = Array.isArray(album.extra_tracks) ? album.extra_tracks : [];
-
-  if (coverPath) {
-    await mkdir(COVER_DIR, { recursive: true });
-    Object.assign(album, writeCovers(resolve(coverPath), slugify(album.title)));
-    console.log("Pochette écrite pour « " + album.title + " ».");
-  }
-
-  const files = await listAudio(resolve(dir));
-  if (!files.length) throw new Error("Aucun MP3 ou M4A dans " + dir);
+  album.tracks = albumTracks(album);
+  delete album.extra_tracks;
+  album.cover = mediaUrl(album.title, "cover.jpg");
+  delete album.coverWebp;
+  delete album.coverAvif;
 
   const ids = knownIds(catalog);
-  let linked = 0;
-  let added = 0;
 
-  for (const sourcePath of files) {
-    const ext = extname(sourcePath).toLowerCase();
-    const tagged = commentId(sourcePath);
-    const existing = tagged && UUID.test(tagged) ? findTrack(album, tagged) : null;
-    const timing = probeDuration(sourcePath);
-
-    if (existing) {
-      const destName = String(existing.id).toLowerCase() + ext;
-      const destPath = join(AUDIO_DIR, destName);
-      await mkdir(AUDIO_DIR, { recursive: true });
-      await copyFile(sourcePath, destPath);
-      existing.audio_url = "/audio/" + destName;
-      if (timing.duration && !existing.duration) {
-        existing.duration = timing.duration;
-        existing.seconds = timing.seconds;
+  if (created) {
+    const ordered = [];
+    const seen = new Set();
+    for (const entry of manifest) {
+      ordered.push(entry.file);
+      seen.add(entry.file);
+    }
+    for (const fileName of files) if (!seen.has(fileName)) ordered.push(fileName);
+    for (const fileName of ordered) {
+      const entry = manifestByFile.get(fileName) || null;
+      const title = (entry && entry.title) || titleFromFilename(fileName);
+      const track = {
+        id: (entry && entry.id) || uniqueId(title, ids),
+        title,
+        prompt: "",
+        ideation: "",
+      };
+      applyFile(track, album.title, fileName, join(dir, fileName), true);
+      album.tracks.push(track);
+    }
+  } else {
+    for (const fileName of files) {
+      const entry = manifestByFile.get(fileName) || null;
+      let track = matchTrack(album.tracks, album.title, fileName, entry);
+      let added = false;
+      if (!track) {
+        const title = (entry && entry.title) || titleFromFilename(fileName);
+        track = {
+          id: (entry && entry.id) || uniqueId(title, ids),
+          title,
+          prompt: "",
+          ideation: "",
+        };
+        album.tracks.push(track);
+        added = true;
+        console.log("Piste ajoutée : " + album.title + " / " + title);
       }
-      linked += 1;
-      console.log("Piste reliée : " + existing.title + " → " + existing.audio_url);
-      continue;
+      applyFile(track, album.title, fileName, join(dir, fileName), added);
     }
-
-    const title = titleFromFilename(basename(sourcePath));
-    const id = uniqueSlug(title, ids);
-    const destDir = join(AUDIO_DIR, "manual", slugify(album.title));
-    const destPath = join(destDir, id + ext);
-    await mkdir(destDir, { recursive: true });
-    await copyFile(sourcePath, destPath);
-    const track = {
-      id,
-      source: "manuel",
-      title,
-      audio_url: "/audio/manual/" + slugify(album.title) + "/" + id + ext,
-      prompt: "",
-      ideation: "",
-    };
-    if (timing.duration) {
-      track.duration = timing.duration;
-      track.seconds = timing.seconds;
-    }
-    album.extra_tracks.push(track);
-    ids.add(id);
-    added += 1;
-    console.log("Piste manuelle ajoutée : " + title + " → " + track.audio_url);
   }
 
+  console.log(album.title + " : " + files.length + " fichier(s) audio, pochette " + album.cover);
+}
+
+async function main() {
+  const only = argValue("--album");
+  const catalog = JSON.parse(await readFile(CATALOG_PATH, "utf8"));
+  catalog.albums = Array.isArray(catalog.albums) ? catalog.albums : [];
+  const entries = await readdir(SONGS_DIR, { withFileTypes: true });
+  const folders = entries
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort((a, b) => a.localeCompare(b, "fr"));
+  const selected = only
+    ? folders.filter((name) => name.toLowerCase() === only.trim().toLowerCase())
+    : folders;
+  if (!selected.length) throw new Error(only ? "Dossier introuvable : Songs/" + only : "Aucun dossier dans Songs/.");
+  for (const folder of selected) await syncAlbum(catalog, folder);
   await writeFile(CATALOG_PATH, JSON.stringify(catalog, null, 2) + "\n");
-  console.log("Pistes reliées : " + linked);
-  console.log("Pistes manuelles ajoutées : " + added);
 }
 
 main().catch((error) => {

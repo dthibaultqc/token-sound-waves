@@ -455,7 +455,10 @@
     document.getElementById("detailSlot").textContent = album.slot || "ALBUM";
     document.getElementById("detailTitle").textContent = album.title;
     document.getElementById("detailMeta").textContent = album.tracks.length + " pistes · Token Sound Waves";
-    renderParagraphs(document.getElementById("detailAbout"), album.about || "");
+    const about = String(album.about || "").trim();
+    const aboutSection = document.getElementById("detailAboutSection");
+    aboutSection.hidden = !about;
+    renderParagraphs(document.getElementById("detailAbout"), about);
     const songs = document.getElementById("songGlyphs");
     songs.innerHTML = "";
     album.tracks.forEach((item, i) => {
