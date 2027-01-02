@@ -279,7 +279,13 @@ img { max-width: 100%; display: block; }
   height: 13.89%;
   border-radius: 50%;
   cursor: pointer;
-  transition: box-shadow 0.18s ease, transform 0.12s ease, background 0.18s ease;
+  background: transparent;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+  appearance: none;
 }
 .hotspot-machine {
   left: 30%;
@@ -295,19 +301,19 @@ img { max-width: 100%; display: block; }
   box-shadow: 0 0 18px rgba(140, 230, 255, 0.35);
 }
 .hotspot-knob:hover,
-.hotspot-knob:focus-visible {
-  background: radial-gradient(ellipse at 50% 46%, rgba(255, 220, 150, 0.16), rgba(120, 220, 255, 0.08) 62%, transparent 74%);
-  box-shadow:
-    0 0 0 1px rgba(228, 192, 122, 0.42),
-    0 0 16px rgba(140, 230, 255, 0.34),
-    0 0 22px rgba(228, 192, 122, 0.26);
+.hotspot-knob:active,
+.hotspot-knob:focus {
+  background: transparent;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  transform: none;
 }
-.hotspot-knob:active {
-  transform: scale(0.975);
-  background: radial-gradient(ellipse at 50% 46%, rgba(255, 220, 150, 0.24), rgba(120, 220, 255, 0.1) 64%, transparent 76%);
-  box-shadow:
-    0 0 0 1px rgba(255, 226, 170, 0.62),
-    0 0 12px rgba(228, 192, 122, 0.48);
+.hotspot-knob:focus-visible {
+  outline: 2px solid rgba(185, 243, 255, 0.9);
+  outline-offset: 3px;
+  box-shadow: none;
+  background: transparent;
 }
 
 .holo {
