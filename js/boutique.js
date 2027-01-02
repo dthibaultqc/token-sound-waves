@@ -897,8 +897,13 @@
       scene.style.setProperty("--shift-x", "-2%");
       scene.style.setProperty("--shift-y", "-16%");
     } else {
-      scene.style.setProperty("--shift-x", "0%");
-      scene.style.setProperty("--shift-y", "0%");
+      const sceneW = Math.max(vw, vh * 16 / 9);
+      const margin = Math.max(16, Math.round(Math.min(vw, vh) * 0.018));
+      const sceneLeft = (vw - sceneW) / 2;
+      // Keep the left edge, where the sign and its glow sit, inside the viewport.
+      const shiftX = Math.max(0, margin - sceneLeft);
+      scene.style.setProperty("--shift-x", shiftX.toFixed(2) + "px");
+      scene.style.setProperty("--shift-y", "0px");
     }
     layoutOverlays();
   }
