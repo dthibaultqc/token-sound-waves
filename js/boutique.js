@@ -38,6 +38,13 @@
   let holoSpinAt = 0;
   let holoSpinRaf = 0;
   let holoSpinPrev = 0;
+  const DEFAULT_GLOW = { r: 120, g: 230, b: 255 };
+  const GLOW_MS = 1000;
+  let glowNow = { r: 120, g: 230, b: 255 };
+  let glowFrom = { r: 120, g: 230, b: 255 };
+  let glowTo = { r: 120, g: 230, b: 255 };
+  let glowStarted = 0;
+  let glowRaf = 0;
 
   function escapeHtml(value) {
     return String(value ?? "")
@@ -84,6 +91,219 @@
 
   function unreadableMessage(track) {
     return "« " + track.title + " » n'a pas pu être lue.";
+  }
+
+  function clampByte(value) {
+    return Math.max(0, Math.min(255, Math.round(value)));
+  }
+
+  function rgbToHsl(r, g, b) {
+    const rf = r / 255;
+    const gf = g / 255;
+    const bf = b / 255;
+    const max = Math.max(rf, gf, bf);
+    const min = Math.min(rf, gf, bf);
+    const light = (max + min) / 2;
+    const delta = max - min;
+    if (delta < 1e-6) return { h: 0, s: 0, l: light };
+    const sat = light > 0.5 ? delta / (2 - max - min) : delta / (max + min);
+    let hue = 0;
+    if (max === rf) hue = ((gf - bf) / delta) % 6;
+    else if (max === gf) hue = (bf - rf) / delta + 2;
+    else hue = (rf - gf) / delta + 4;
+    hue *= 60;
+    if (hue < 0) hue += 360;
+    return { h: hue, s: sat, l: light };
+  }
+
+  function hslToRgb(h, s, l) {
+    const hue = ((h % 360) + 360) % 360;
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const x = c * (1 - Math.abs((hue / 60) % 2 - 1));
+    const m = l - c / 2;
+    let rf = 0;
+    let gf = 0;
+    let bf = 0;
+    if (hue < 60) { rf = c; gf = x; }
+    else if (hue < 120) { rf = x; gf = c; }
+    else if (hue < 180) { gf = c; bf = x; }
+    else if (hue < 240) { gf = x; bf = c; }
+    else if (hue < 300) { rf = x; bf = c; }
+    else { rf = c; bf = x; }
+    return {
+      r: clampByte((rf + m) * 255),
+      g: clampByte((gf + m) * 255),
+      b: clampByte((bf + m) * 255),
+    };
+  }
+
+  function liftGlow(color) {
+    const hsl = rgbToHsl(color.r, color.g, color.b);
+    if (hsl.s < 0.12) return { r: DEFAULT_GLOW.r, g: DEFAULT_GLOW.g, b: DEFAULT_GLOW.b };
+    const sat = Math.min(0.92, Math.max(0.62, hsl.s * 1.12));
+    const light = Math.min(0.66, Math.max(0.52, hsl.l < 0.42 ? 0.56 : hsl.l));
+    return hslToRgb(hsl.h, sat, light);
+  }
+
+  function lightenGlow(color, amount) {
+    return {
+      r: clampByte(color.r + (255 - color.r) * amount),
+      g: clampByte(color.g + (255 - color.g) * amount),
+      b: clampByte(color.b + (255 - color.b) * amount),
+    };
+  }
+
+  function parseAccent(value) {
+    const text = String(value || "").trim();
+    const hex = text.match(/^#([0-9a-f]{6})$/i);
+    if (hex) {
+      const n = parseInt(hex[1], 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+    const rgb = text.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})/i);
+    if (!rgb) return null;
+    return { r: clampByte(rgb[1]), g: clampByte(rgb[2]), b: clampByte(rgb[3]) };
+  }
+
+  function writeGlow(color) {
+    const hi = lightenGlow(color, 0.42);
+    const root = document.documentElement;
+    root.style.setProperty("--album-glow", color.r + ", " + color.g + ", " + color.b);
+    root.style.setProperty("--album-glow-hi", hi.r + ", " + hi.g + ", " + hi.b);
+    glowNow = { r: color.r, g: color.g, b: color.b };
+  }
+
+  function stepGlow(now) {
+    if (!glowStarted) return;
+    const t = Math.min(1, (now - glowStarted) / GLOW_MS);
+    const eased = t * (2 - t);
+    writeGlow({
+      r: glowFrom.r + (glowTo.r - glowFrom.r) * eased,
+      g: glowFrom.g + (glowTo.g - glowFrom.g) * eased,
+      b: glowFrom.b + (glowTo.b - glowFrom.b) * eased,
+    });
+    if (t >= 1) {
+      glowStarted = 0;
+      glowRaf = 0;
+      return;
+    }
+    glowRaf = requestAnimationFrame(stepGlow);
+  }
+
+  function setAlbumGlow(color, instant) {
+    const next = color || DEFAULT_GLOW;
+    glowTo = { r: next.r, g: next.g, b: next.b };
+    if (instant || reduceMotion) {
+      if (glowRaf) cancelAnimationFrame(glowRaf);
+      glowRaf = 0;
+      glowStarted = 0;
+      writeGlow(glowTo);
+      return;
+    }
+    glowFrom = { r: glowNow.r, g: glowNow.g, b: glowNow.b };
+    glowStarted = performance.now();
+    if (glowRaf) cancelAnimationFrame(glowRaf);
+    glowRaf = requestAnimationFrame(stepGlow);
+  }
+
+  function dominantCoverColor(image) {
+    const size = 160;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return null;
+    ctx.drawImage(image, 0, 0, size, size);
+    const pixels = ctx.getImageData(0, 0, size, size).data;
+    const buckets = Array.from({ length: 24 }, () => ({ r: 0, g: 0, b: 0, n: 0, chroma: 0, sat: 0, y: 0 }));
+    for (let i = 0; i < pixels.length; i += 4) {
+      const r = pixels[i];
+      const g = pixels[i + 1];
+      const b = pixels[i + 2];
+      const rf = r / 255;
+      const gf = g / 255;
+      const bf = b / 255;
+      const y = 0.2126 * rf + 0.7152 * gf + 0.0722 * bf;
+      if (y < 0.12 || y > 0.92) continue;
+      const hsl = rgbToHsl(r, g, b);
+      const chroma = Math.max(rf, gf, bf) - Math.min(rf, gf, bf);
+      if (hsl.s < 0.32 || chroma < 0.16) continue;
+      if (hsl.l < 0.22 || hsl.l > 0.86) continue;
+      const bucket = buckets[Math.floor(hsl.h / 15) % 24];
+      bucket.r += r;
+      bucket.g += g;
+      bucket.b += b;
+      bucket.n += 1;
+      bucket.chroma += chroma;
+      bucket.sat += hsl.s;
+      bucket.y += y;
+    }
+    let best = -1;
+    let bestScore = 0;
+    const minCount = Math.max(8, Math.round(size * size * 0.002));
+    for (let i = 0; i < buckets.length; i += 1) {
+      const bucket = buckets[i];
+      if (bucket.n < minCount) continue;
+      const presence = bucket.n + 0.5 * buckets[(i + 1) % 24].n + 0.5 * buckets[(i + 23) % 24].n;
+      const chroma = bucket.chroma / bucket.n;
+      const sat = bucket.sat / bucket.n;
+      const y = bucket.y / bucket.n;
+      const score = Math.pow(chroma, 1.2) * Math.pow(sat, 1.1) * (0.4 + y) * Math.log(1 + presence);
+      if (score > bestScore) {
+        bestScore = score;
+        best = i;
+      }
+    }
+    if (best < 0 || bestScore <= 0) return null;
+    let r = 0;
+    let g = 0;
+    let b = 0;
+    let weight = 0;
+    [best, (best + 1) % 24, (best + 23) % 24].forEach((index, order) => {
+      const bucket = buckets[index];
+      if (bucket.n < 1) return;
+      const share = order === 0 ? 1 : 0.35;
+      r += bucket.r * share;
+      g += bucket.g * share;
+      b += bucket.b * share;
+      weight += bucket.n * share;
+    });
+    if (weight <= 0) return null;
+    return liftGlow({ r: r / weight, g: g / weight, b: b / weight });
+  }
+
+  function loadCoverImage(url) {
+    return new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error("cover"));
+      image.src = url;
+    });
+  }
+
+  async function resolveAlbumGlow(album) {
+    const forced = parseAccent(album && album.accent);
+    if (forced) return forced;
+    if (!album || !album.cover) return { r: DEFAULT_GLOW.r, g: DEFAULT_GLOW.g, b: DEFAULT_GLOW.b };
+    try {
+      const image = await loadCoverImage(album.cover);
+      return dominantCoverColor(image) || { r: DEFAULT_GLOW.r, g: DEFAULT_GLOW.g, b: DEFAULT_GLOW.b };
+    } catch {
+      return { r: DEFAULT_GLOW.r, g: DEFAULT_GLOW.g, b: DEFAULT_GLOW.b };
+    }
+  }
+
+  function syncAlbumGlow(instant) {
+    const album = currentAlbum();
+    const color = album && album._glow ? album._glow : DEFAULT_GLOW;
+    setAlbumGlow(color, instant);
+  }
+
+  async function prepareAlbumGlows() {
+    await Promise.all(albums.map(async (album) => {
+      album._glow = await resolveAlbumGlow(album);
+    }));
+    syncAlbumGlow(false);
   }
 
   function coverPicture(album, alt) {
@@ -344,6 +564,7 @@
     albumIndex = next;
     trackIndex = 0;
     pulseCartridge();
+    syncAlbumGlow(false);
     renderStack();
     renderTracks();
     stopPlayback(false);
@@ -549,6 +770,7 @@
           if (delta) {
             albumIndex = index;
             trackIndex = trackIdx;
+            syncAlbumGlow(false);
             renderStack();
             renderTracks();
           }
@@ -641,7 +863,7 @@
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(now / 4000);
-    ctx.strokeStyle = "rgba(150, 230, 255, 0.28)";
+    ctx.strokeStyle = "rgba(" + glowNow.r + ", " + glowNow.g + ", " + glowNow.b + ", 0.28)";
     ctx.lineWidth = Math.max(1, w * 0.0012);
     for (let i = 0; i < 3; i += 1) {
       ctx.beginPath();
@@ -655,7 +877,8 @@
       if (p.y < 0.12) p.y = 0.58;
       const x = (p.x + Math.sin(p.a) * 0.01) * w;
       const y = p.y * h;
-      ctx.fillStyle = "rgba(190, 245, 255, 0.75)";
+      const hi = lightenGlow(glowNow, 0.42);
+      ctx.fillStyle = "rgba(" + hi.r + ", " + hi.g + ", " + hi.b + ", 0.75)";
       ctx.beginPath();
       ctx.arc(x, y, p.r * (w / 1280), 0, Math.PI * 2);
       ctx.fill();
@@ -692,6 +915,7 @@
   function layoutOverlays() {
     const box = scene.getBoundingClientRect();
     const mobile = window.innerWidth / window.innerHeight < 0.85 || window.innerWidth <= 820;
+    place(document.querySelector(".holo-halo"), box, 0.36, 0.42, 0.28, 0.28);
     place(document.querySelector(".holo-beam"), box, 0.462, 0.18, 0.08, 0.42);
     if (mobile) {
       const panel = document.querySelector(".track-panel");
@@ -839,6 +1063,8 @@
     renderStack();
     renderTracks();
     layoutOverlays();
+    syncAlbumGlow(true);
+    prepareAlbumGlows();
     if (!reduceMotion) raf = requestAnimationFrame(loop);
     else {
       drawFx(0);

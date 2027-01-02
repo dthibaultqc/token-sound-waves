@@ -34,6 +34,8 @@ Le réglage [`data/site.json`](data/site.json) contient `"hide_without_audio": t
 
 Si un album n'a pas de texte `about`, la section « À propos de l'album » reste masquée.
 
+Au chargement, le site lit `cover.jpg` et en tire une couleur vive. Le faisceau, le halo et la lueur de la machine prennent cette couleur, avec une transition d'environ une seconde quand on change d'album. Le néon rose du logo et les néons UV de l'enseigne restent inchangés. Si l'extraction échoue, la machine garde sa teinte cyan actuelle. Pour forcer une couleur, ajoute un champ `accent` sur l'album dans `data/albums.json`, par exemple `"accent": "#3ec8ff"`.
+
 ## Ajouter un album
 
 Un album correspond à un dossier, comme dans le Drive :
