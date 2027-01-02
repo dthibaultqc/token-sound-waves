@@ -38,6 +38,11 @@
         <img src="assets/scene-decor-1920.jpg" width="1920" height="1080" alt="Comptoir de la boutique Token Sound Waves, machine holographique de l'an 2500" />
       </picture>
 
+      <div class="neon-tube" aria-hidden="true">
+        <span class="neon-tube-glow"></span>
+        <span class="neon-tube-core"></span>
+        <span class="neon-tube-dim"></span>
+      </div>
       <div class="neon-wash neon-pink" aria-hidden="true"></div>
       <div class="neon-wash neon-cyan" aria-hidden="true"></div>
       <div class="lamp-dust" aria-hidden="true"></div>
@@ -46,7 +51,24 @@
           <img src="assets/robot-marche.png" alt="" />
         </div>
       </div>
-      <div class="plaque-glint" aria-hidden="true"></div>
+      <div class="sign-uv" aria-hidden="true">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <filter id="uvBloom" x="-40%" y="-50%" width="180%" height="200%">
+              <feGaussianBlur stdDeviation="12" />
+            </filter>
+            <filter id="uvSoft" x="-25%" y="-35%" width="150%" height="170%">
+              <feGaussianBlur stdDeviation="3.2" />
+            </filter>
+          </defs>
+          <ellipse class="sign-uv-wash" cx="268" cy="818" rx="310" ry="122" filter="url(#uvBloom)" />
+          <g class="sign-uv-pulse">
+            <path class="sign-uv-bloom" d="M28 758 L504 726 Q520 724 522 740 L530 856 Q530 872 514 874 L22 906 Q8 906 8 890 L14 774 Q14 758 28 758 Z" />
+            <path class="sign-uv-halo" d="M28 758 L504 726 Q520 724 522 740 L530 856 Q530 872 514 874 L22 906 Q8 906 8 890 L14 774 Q14 758 28 758 Z" />
+            <path class="sign-uv-core" d="M28 758 L504 726 Q520 724 522 740 L530 856 Q530 872 514 874 L22 906 Q8 906 8 890 L14 774 Q14 758 28 758 Z" />
+          </g>
+        </svg>
+      </div>
       <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
 
       <div class="cartridge-glow" id="cartridgeGlow" aria-hidden="true"></div>
