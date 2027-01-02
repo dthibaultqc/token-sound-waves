@@ -30,7 +30,7 @@
   let particles = [];
   let raf = 0;
   let holoYaw = -28;
-  let holoTilt = 8;
+  let holoTilt = -6;
   let holoDragging = false;
   let holoDragged = false;
   let holoLastX = 0;
@@ -689,24 +689,32 @@
   function layoutOverlays() {
     const box = scene.getBoundingClientRect();
     const mobile = window.innerWidth / window.innerHeight < 0.85 || window.innerWidth <= 820;
-    if (mobile) {
-      ["holo-beam", "holo-stack", "track-panel"].forEach((cls) => {
-        const el = document.querySelector("." + cls);
-        if (!el) return;
-        el.style.left = "";
-        el.style.top = "";
-        el.style.width = "";
-        el.style.height = "";
-        el.style.removeProperty("--cover-size");
-      });
-      return;
-    }
     place(document.querySelector(".holo-beam"), box, 0.462, 0.18, 0.08, 0.42);
-    place(document.querySelector(".track-panel"), box, 0.612, 0.165, 0.176, 0.34);
-    fitHoloStack(box);
+    if (mobile) {
+      const panel = document.querySelector(".track-panel");
+      if (panel) {
+        panel.style.left = "";
+        panel.style.top = "";
+        panel.style.width = "";
+        panel.style.height = "";
+      }
+    } else {
+      place(document.querySelector(".track-panel"), box, 0.612, 0.165, 0.176, 0.34);
+    }
+    fitHoloStack(box, mobile);
   }
 
-  function fitHoloStack(box) {
+  function aimHoloCamera(holoStack, centerX, centerY) {
+    const stackRect = holoStack.getBoundingClientRect();
+    const originX = centerX - stackRect.left;
+    const originY = centerY - stackRect.top;
+    holoStack.style.setProperty("--holo-origin-x", originX.toFixed(2) + "px");
+    holoStack.style.setProperty("--holo-origin-y", originY.toFixed(2) + "px");
+    const holoCase = document.getElementById("holoCase");
+    if (holoCase) holoCase.style.transformOrigin = "50% 50%";
+  }
+
+  function fitHoloStack(box, mobile) {
     const holoStack = document.querySelector(".holo-stack");
     if (!holoStack) return;
     const vw = window.innerWidth;
@@ -715,13 +723,18 @@
     const emitterY = box.top + box.height * 0.598;
     const gap = Math.max(10, box.height * 0.018);
     const topLimit = Math.max(margin, box.top + margin);
-    const bottomLimit = Math.min(vh - margin, emitterY - gap);
-    const avail = Math.max(120, bottomLimit - topLimit);
     const panel = document.querySelector(".track-panel");
-    const panelLeft = panel ? panel.getBoundingClientRect().left : vw;
-    const centerX = box.left + box.width * 0.502;
+    const panelTop = mobile && panel ? panel.getBoundingClientRect().top : vh;
+    const bottomLimit = Math.min(vh - margin, emitterY - gap, mobile ? panelTop - gap : vh);
+    const avail = Math.max(120, bottomLimit - topLimit);
+    const beam = document.querySelector(".holo-beam");
+    const beamRect = beam ? beam.getBoundingClientRect() : null;
+    const centerX = beamRect ? beamRect.left + beamRect.width / 2 : box.left + box.width * 0.502;
+    const panelLeft = !mobile && panel ? panel.getBoundingClientRect().left : vw;
     const maxByPanel = Math.max(140, (panelLeft - margin - centerX) * 2 - 16);
-    let size = Math.min(box.width * 0.205, avail * 0.72, vw * 0.34, maxByPanel);
+    let size = mobile
+      ? Math.min(vw * 0.62, avail * 0.78, 320)
+      : Math.min(box.width * 0.205, avail * 0.72, vw * 0.34, maxByPanel);
     size = Math.max(128, size);
 
     const placeCover = (coverSize) => {
@@ -734,12 +747,14 @@
       holoStack.style.height = stackH + "px";
       holoStack.style.left = (centerX - stackW / 2) + "px";
       holoStack.style.top = (centerY - stackH / 2) + "px";
+      holoStack.style.transform = "none";
       holoStack.style.setProperty("--cover-size", coverSize + "px");
+      holoStack.style.setProperty("--holo-perspective", Math.round(coverSize * 5.4) + "px");
+      aimHoloCamera(holoStack, centerX, centerY);
     };
 
     placeCover(size);
-    const depth = Math.max(14, Math.round(size * 0.085));
-    holoStack.style.setProperty("--depth", depth + "px");
+    holoStack.style.setProperty("--depth", Math.max(12, Math.round(size * 0.07)) + "px");
     holoStack.style.setProperty("--cover-size", size + "px");
     const hit = holoStack.querySelector(".holo-card.is-active");
     if (!hit) return;
@@ -755,12 +770,14 @@
       placeCover(size);
       rect = hit.getBoundingClientRect();
     }
-    holoStack.style.setProperty("--depth", Math.max(14, Math.round(size * 0.085)) + "px");
+    holoStack.style.setProperty("--depth", Math.max(12, Math.round(size * 0.07)) + "px");
     holoStack.style.setProperty("--cover-size", size + "px");
     let dy = 0;
     if (rect.top < topLimit) dy += topLimit - rect.top;
     if (rect.bottom + dy > bottomLimit) dy -= rect.bottom + dy - bottomLimit;
     if (dy) holoStack.style.top = (parseFloat(holoStack.style.top) + dy) + "px";
+    const placed = holoStack.getBoundingClientRect();
+    aimHoloCamera(holoStack, centerX, placed.top + placed.height / 2);
   }
 
   function setAmbience(on) {
