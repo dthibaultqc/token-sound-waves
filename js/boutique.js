@@ -515,7 +515,7 @@
       trackList.appendChild(li);
     });
     const active = trackList.querySelector(".is-active");
-    if (active) active.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+    if (active && !catalogOpen && !detailOpen) active.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
     updateNowPlaying();
   }
 
@@ -700,16 +700,22 @@
     document.getElementById("detailScroll").scrollTop = 0;
   }
 
+  function syncProjecting() {
+    const on = detailOpen || catalogOpen;
+    scene.classList.toggle("is-projecting", on);
+    document.body.classList.toggle("is-projecting", on);
+  }
+
   function openProjection(el) {
     el.hidden = false;
-    scene.classList.add("is-projecting");
+    syncProjecting();
   }
 
   function closeProjection(el, done) {
     const panel = el.querySelector(".holo-panel");
     if (!panel || reduceMotion) {
       el.hidden = true;
-      if (!detailOpen && !catalogOpen) scene.classList.remove("is-projecting");
+      syncProjecting();
       if (done) done();
       return;
     }
@@ -717,7 +723,7 @@
     setTimeout(() => {
       panel.classList.remove("is-leaving");
       el.hidden = true;
-      if (!detailOpen && !catalogOpen) scene.classList.remove("is-projecting");
+      syncProjecting();
       if (done) done();
     }, 520);
   }
@@ -781,19 +787,35 @@
     });
   }
 
+  function resetCatalogScroll() {
+    const grid = document.getElementById("catalogGrid");
+    if (!grid) return;
+    grid.scrollTop = 0;
+    grid.querySelectorAll(".catalog-tracks").forEach((list) => {
+      list.scrollTop = 0;
+    });
+  }
+
   function openCatalog() {
     closeDetail();
     catalogOpen = true;
     renderCatalog();
     openProjection(document.getElementById("catalogProjection"));
+    resetCatalogScroll();
+    requestAnimationFrame(() => {
+      resetCatalogScroll();
+      requestAnimationFrame(resetCatalogScroll);
+    });
   }
 
   function closeCatalog(immediate) {
     if (!catalogOpen && !immediate) return;
     catalogOpen = false;
     const el = document.getElementById("catalogProjection");
-    if (immediate) el.hidden = true;
-    else closeProjection(el);
+    if (immediate) {
+      el.hidden = true;
+      syncProjecting();
+    } else closeProjection(el);
   }
 
   function closeTop() {
@@ -1000,6 +1022,10 @@
     const hit = holoStack.querySelector(".holo-card.is-active");
     if (!hit) return;
     let rect = hit.getBoundingClientRect();
+    // WebKit can report a transformed cover box far outside the viewport.
+    // Correcting against that measurement throws the stack off-screen.
+    const rectLooksReal = rect.width > 40 && rect.height > 40 && rect.height < size * 2.4 && rect.bottom > -vh && rect.top < vh * 2;
+    if (!rectLooksReal) return;
     const overflow = Math.max(0, topLimit - rect.top, rect.bottom - bottomLimit, margin - rect.left, rect.right - (vw - margin));
     if (overflow > 0.5) {
       const scale = Math.min(
@@ -1117,6 +1143,11 @@
   window.addEventListener("pointerup", endHoloDrag);
   window.addEventListener("pointercancel", endHoloDrag);
   window.addEventListener("resize", layoutShift);
+  window.addEventListener("load", layoutShift);
+  if (window.ResizeObserver) {
+    const sceneResize = new ResizeObserver(() => layoutShift());
+    sceneResize.observe(scene);
+  }
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) cancelAnimationFrame(raf);
     else if (!reduceMotion) raf = requestAnimationFrame(loop);

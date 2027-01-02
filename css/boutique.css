@@ -852,6 +852,7 @@ img { max-width: 100%; display: block; }
   border-radius: 50%;
   font-size: 18px;
 }
+.glyph-close-label { display: none; }
 .tab-readout {
   margin-top: 0.7em;
   white-space: pre-wrap;
@@ -860,7 +861,8 @@ img { max-width: 100%; display: block; }
 .catalog-grid {
   flex: 1 1 auto;
   min-height: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   align-content: flex-start;
 }
 .catalog-card {
@@ -1108,11 +1110,62 @@ body.is-dimmed .viewport {
     background: rgba(4, 16, 26, 0.72);
     backdrop-filter: blur(12px);
   }
+  body.is-projecting .track-panel {
+    display: none;
+  }
+  .projection {
+    z-index: 12;
+  }
   .detail-panel, .catalog-panel {
-    left: 4%;
-    top: 5%;
-    width: 92%;
-    height: 58%;
+    left: 3%;
+    top: calc(3.4rem + env(safe-area-inset-top, 0px));
+    width: 94%;
+    height: auto;
+    bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px));
+    max-height: none;
+    background: linear-gradient(180deg, rgba(6, 28, 42, 0.94), rgba(3, 14, 24, 0.92));
+  }
+  .catalog-panel .detail-head {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+  .catalog-panel .glyph-close {
+    width: auto;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 0.7em;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35em;
+    font-size: 15px;
+  }
+  .catalog-panel .glyph-close-label {
+    display: inline;
+    font-family: var(--font-display);
+    letter-spacing: 0.08em;
+  }
+  .catalog-grid {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 1.15em;
+    padding-bottom: 0.6em;
+  }
+  .catalog-card {
+    width: 100%;
+    max-height: none;
+    min-height: auto;
+    flex: 0 0 auto;
+  }
+  .catalog-tracks {
+    overflow: visible;
+    flex: none;
+    min-height: auto;
+    max-height: none;
   }
   .scene-glyphs {
     position: fixed;
