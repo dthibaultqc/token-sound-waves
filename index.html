@@ -38,6 +38,11 @@
         <img src="assets/scene-decor-1920.jpg" width="1920" height="1080" alt="Comptoir de la boutique Token Sound Waves, machine holographique de l'an 2500" />
       </picture>
 
+      <div class="neon-tube" aria-hidden="true">
+        <span class="neon-tube-glow"></span>
+        <span class="neon-tube-core"></span>
+        <span class="neon-tube-dim"></span>
+      </div>
       <div class="neon-wash neon-pink" aria-hidden="true"></div>
       <div class="neon-wash neon-cyan" aria-hidden="true"></div>
       <div class="lamp-dust" aria-hidden="true"></div>
@@ -46,7 +51,24 @@
           <img src="assets/robot-marche.png" alt="" />
         </div>
       </div>
-      <div class="plaque-glint" aria-hidden="true"></div>
+      <div class="sign-uv" aria-hidden="true">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <filter id="uvBloom" x="-40%" y="-50%" width="180%" height="200%">
+              <feGaussianBlur stdDeviation="12" />
+            </filter>
+            <filter id="uvSoft" x="-25%" y="-35%" width="150%" height="170%">
+              <feGaussianBlur stdDeviation="3.2" />
+            </filter>
+          </defs>
+          <ellipse class="sign-uv-wash" cx="278" cy="835" rx="300" ry="155" filter="url(#uvBloom)" />
+          <g class="sign-uv-pulse">
+            <path class="sign-uv-bloom" d="M 41.34 967.19 L 27.83 779.54 C 23.98 765.06 31.69 755.82 48.12 755.23 L 499.59 706.30 C 508.39 704.73 513.35 708.77 512.65 716.96 L 527.85 877.77 C 530.07 886.12 525.69 891.99 516.31 893.21 L 61.34 982.48 C 48.10 985.83 40.50 980.02 41.34 967.19 Z" />
+            <path class="sign-uv-halo" d="M 41.34 967.19 L 27.83 779.54 C 23.98 765.06 31.69 755.82 48.12 755.23 L 499.59 706.30 C 508.39 704.73 513.35 708.77 512.65 716.96 L 527.85 877.77 C 530.07 886.12 525.69 891.99 516.31 893.21 L 61.34 982.48 C 48.10 985.83 40.50 980.02 41.34 967.19 Z" />
+            <path class="sign-uv-core" d="M 41.34 967.19 L 27.83 779.54 C 23.98 765.06 31.69 755.82 48.12 755.23 L 499.59 706.30 C 508.39 704.73 513.35 708.77 512.65 716.96 L 527.85 877.77 C 530.07 886.12 525.69 891.99 516.31 893.21 L 61.34 982.48 C 48.10 985.83 40.50 980.02 41.34 967.19 Z" />
+          </g>
+        </svg>
+      </div>
       <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
 
       <div class="cartridge-glow" id="cartridgeGlow" aria-hidden="true"></div>

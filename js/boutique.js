@@ -29,6 +29,15 @@
   let waveData = null;
   let particles = [];
   let raf = 0;
+  let holoYaw = -28;
+  let holoTilt = 8;
+  let holoDragging = false;
+  let holoDragged = false;
+  let holoLastX = 0;
+  let holoLastY = 0;
+  let holoSpinAt = 0;
+  let holoSpinRaf = 0;
+  let holoSpinPrev = 0;
 
   function escapeHtml(value) {
     return String(value ?? "")
@@ -175,20 +184,103 @@
       const scale = slot === 0 ? 1 : 0.7 - Math.abs(slot) * 0.08;
       const rot = slot === 0 ? 8 : slot * -16;
       const z = slot === 0 ? 60 : -30 - Math.abs(slot) * 24;
-      card.style.transform = "translate(-50%, -50%) translateY(" + y + "%) translateZ(" + z + "px) rotateX(" + rot + "deg) scale(" + scale + ")";
       card.style.zIndex = String(10 - Math.abs(slot));
-      card.innerHTML =
-        '<button class="cover-hit" type="button" aria-label="' + escapeHtml(album.title) + '">' +
-        coverPicture(album, "") +
-        '<span class="scan" aria-hidden="true"></span>' +
-        '<span class="card-caption"><strong>' + escapeHtml(album.title) + "</strong><span>" +
-        album.tracks.length + " PISTES · " + audioCount(album) + "/" + album.tracks.length + " audio</span></span></button>";
+      if (slot === 0) {
+        card.style.transform = "translate(-50%, -50%)";
+        card.innerHTML =
+          '<div class="holo-case" id="holoCase">' +
+          '<div class="holo-face holo-front">' +
+          '<button class="cover-hit" type="button" aria-label="' + escapeHtml(album.title) + '">' +
+          coverPicture(album, "") +
+          '<span class="scan" aria-hidden="true"></span>' +
+          '<span class="card-caption"><strong>' + escapeHtml(album.title) + "</strong><span>" +
+          album.tracks.length + " PISTES · " + audioCount(album) + "/" + album.tracks.length + " audio</span></span></button>" +
+          '<span class="holo-spec" aria-hidden="true"></span></div>' +
+          '<div class="holo-face holo-back" aria-hidden="true">' +
+          coverPicture(album, "") +
+          "<strong>" + escapeHtml(album.title) + "</strong><span>" +
+          album.tracks.length + " PISTES</span></div>" +
+          '<i class="holo-edge holo-edge-left" aria-hidden="true"></i>' +
+          '<i class="holo-edge holo-edge-right" aria-hidden="true"></i>' +
+          '<i class="holo-edge holo-edge-top" aria-hidden="true"></i>' +
+          '<i class="holo-edge holo-edge-bottom" aria-hidden="true"></i>' +
+          "</div>";
+      } else {
+        card.style.transform = "translate(-50%, -50%) translateY(" + y + "%) translateZ(" + z + "px) rotateX(" + rot + "deg) scale(" + scale + ")";
+        card.innerHTML =
+          '<button class="cover-hit" type="button" aria-label="' + escapeHtml(album.title) + '">' +
+          coverPicture(album, "") +
+          '<span class="scan" aria-hidden="true"></span>' +
+          '<span class="card-caption"><strong>' + escapeHtml(album.title) + "</strong><span>" +
+          album.tracks.length + " PISTES · " + audioCount(album) + "/" + album.tracks.length + " audio</span></span></button>";
+      }
       card.querySelector("button").addEventListener("click", () => {
+        if (holoDragged) {
+          holoDragged = false;
+          return;
+        }
         if (slot === 0) openDetail();
         else changeAlbum(index - albumIndex > albums.length / 2 ? index - albumIndex - albums.length : index - albumIndex);
       });
       stack.appendChild(card);
     });
+    bindHoloCase();
+    applyHoloPose();
+  }
+
+  function applyHoloPose() {
+    const holoCase = document.getElementById("holoCase");
+    if (!holoCase) return;
+    holoCase.style.setProperty("--yaw", holoYaw.toFixed(2) + "deg");
+    holoCase.style.setProperty("--tilt", holoTilt.toFixed(2) + "deg");
+    const spec = Math.sin(holoYaw * Math.PI / 180) * 46;
+    holoCase.style.setProperty("--spec", spec.toFixed(2) + "%");
+  }
+
+  function bindHoloCase() {
+    const holoCase = document.getElementById("holoCase");
+    if (!holoCase || holoCase.dataset.bound === "1") return;
+    holoCase.dataset.bound = "1";
+    holoCase.addEventListener("pointerdown", (event) => {
+      if (event.button != null && event.button !== 0) return;
+      holoDragging = true;
+      holoDragged = false;
+      holoLastX = event.clientX;
+      holoLastY = event.clientY;
+      holoCase.classList.add("is-dragging");
+      event.preventDefault();
+    });
+  }
+
+  function moveHoloDrag(event) {
+    if (!holoDragging) return;
+    const dx = event.clientX - holoLastX;
+    const dy = event.clientY - holoLastY;
+    if (Math.abs(dx) + Math.abs(dy) > 3) holoDragged = true;
+    holoYaw += dx * 0.45;
+    holoTilt = Math.max(-28, Math.min(28, holoTilt - dy * 0.28));
+    holoLastX = event.clientX;
+    holoLastY = event.clientY;
+    applyHoloPose();
+  }
+
+  function endHoloDrag() {
+    if (!holoDragging) return;
+    holoDragging = false;
+    const holoCase = document.getElementById("holoCase");
+    if (holoCase) holoCase.classList.remove("is-dragging");
+    holoSpinAt = performance.now() + 700;
+  }
+
+  function spinHolo(now) {
+    if (!holoSpinPrev) holoSpinPrev = now;
+    const dt = Math.min(0.05, (now - holoSpinPrev) / 1000);
+    holoSpinPrev = now;
+    if (!holoDragging && !reduceMotion && now >= holoSpinAt) {
+      holoYaw += dt * 14;
+      applyHoloPose();
+    }
+    holoSpinRaf = requestAnimationFrame(spinHolo);
   }
 
   function renderTracks() {
@@ -646,7 +738,10 @@
     };
 
     placeCover(size);
-    const hit = holoStack.querySelector(".holo-card.is-active .cover-hit");
+    const depth = Math.max(14, Math.round(size * 0.085));
+    holoStack.style.setProperty("--depth", depth + "px");
+    holoStack.style.setProperty("--cover-size", size + "px");
+    const hit = holoStack.querySelector(".holo-card.is-active");
     if (!hit) return;
     let rect = hit.getBoundingClientRect();
     const overflow = Math.max(0, topLimit - rect.top, rect.bottom - bottomLimit, margin - rect.left, rect.right - (vw - margin));
@@ -660,6 +755,8 @@
       placeCover(size);
       rect = hit.getBoundingClientRect();
     }
+    holoStack.style.setProperty("--depth", Math.max(14, Math.round(size * 0.085)) + "px");
+    holoStack.style.setProperty("--cover-size", size + "px");
     let dy = 0;
     if (rect.top < topLimit) dy += topLimit - rect.top;
     if (rect.bottom + dy > bottomLimit) dy -= rect.bottom + dy - bottomLimit;
@@ -784,16 +881,9 @@
     }
   });
 
-  if (!reduceMotion) {
-    window.addEventListener("pointermove", (event) => {
-      const x = (event.clientX / window.innerWidth - 0.5) * 10;
-      const y = (event.clientY / window.innerHeight - 0.5) * 8;
-      scene.style.setProperty("--px", x.toFixed(2) + "px");
-      scene.style.setProperty("--py", y.toFixed(2) + "px");
-      layoutOverlays();
-    });
-  }
-
+  window.addEventListener("pointermove", moveHoloDrag);
+  window.addEventListener("pointerup", endHoloDrag);
+  window.addEventListener("pointercancel", endHoloDrag);
   window.addEventListener("resize", layoutShift);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) cancelAnimationFrame(raf);
@@ -881,6 +971,36 @@
     loop();
   }
 
+  function setNeon(level) {
+    scene.style.setProperty("--neon-level", String(level));
+  }
+
+  function startNeon() {
+    setNeon(1);
+    if (reduceMotion) return;
+    const loopNeon = () => {
+      const delay = 1800 + Math.random() * 4600;
+      setTimeout(async () => {
+        if (document.hidden) {
+          loopNeon();
+          return;
+        }
+        const dips = Math.random() < 0.4 ? 3 : 1 + Math.floor(Math.random() * 2);
+        for (let i = 0; i < dips; i += 1) {
+          setNeon(0.22 + Math.random() * 0.28);
+          await wait(35 + Math.random() * 80);
+          setNeon(0.62 + Math.random() * 0.3);
+          await wait(28 + Math.random() * 60);
+        }
+        setNeon(1);
+        loopNeon();
+      }, delay);
+    };
+    loopNeon();
+  }
+
   init();
   startClerk();
+  startNeon();
+  if (!reduceMotion) holoSpinRaf = requestAnimationFrame(spinHolo);
 })();
